@@ -1,0 +1,15 @@
+# Cursor Rules
+Always read and follow AGENTS.md before making any changes in this repository.
+Required context files to read before editing code:
+- CONTEXT.md
+- PROBLEM.md
+- DESIGN.md
+- ARCHITECTURE.md
+- DECISIONS.md
+- TESTING.md
+
+Key constraints:
+- Zero-framework vanilla HTML/CSS/ES modules bundled with Vite (`npm run build` must pass).
+- Single data source: `src/scripts/data/projects.js`.
+- Keep `src/scripts/modules/toast.js` disabled (no-op) per user preference.
+- Never stage unrelated local files (`last_run_date.txt`, `outreach_history.json`, `scripts/startup_outreach.ps1`).
