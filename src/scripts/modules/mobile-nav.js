@@ -1,83 +1,109 @@
 /**
- * Mobile Navigation Drawer Module
- * Provides seamless navigation on smartphones and tablets
+ * Mobile Navigation Drawer Controller
+ * Handles open/close transitions, Escape key, viewport resize auto-close,
+ * focus restoration, and reference-counted scroll locking.
  */
+
+import { setBodyScrollLock } from "./dom-utils.js";
+
+const LOCK_KEY = "mobile-nav";
 
 export function initMobileNav() {
   const toggleBtn = document.getElementById("mobile-menu-toggle");
+  const closeBtn = document.getElementById("mobile-nav-close");
   const drawer = document.getElementById("mobile-nav-drawer");
   const backdrop = document.getElementById("mobile-nav-backdrop");
-  const navItems = document.querySelectorAll(".mobile-nav-item");
-  const resumeTrigger = document.getElementById("mobile-resume-trigger");
 
-  function openNav() {
-    if (drawer && toggleBtn && backdrop) {
-      drawer.classList.add("open");
+  if (!drawer || !backdrop) return;
+
+  let lastFocusedEl = null;
+
+  function isOpen() {
+    return drawer.classList.contains("open");
+  }
+
+  function openMobileNav() {
+    if (isOpen()) return;
+    lastFocusedEl = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    drawer.classList.add("open");
+    backdrop.classList.add("open");
+    drawer.setAttribute("aria-hidden", "false");
+    if (toggleBtn) {
       toggleBtn.classList.add("active");
       toggleBtn.setAttribute("aria-expanded", "true");
-      backdrop.classList.add("open");
-      document.body.style.overflow = "hidden";
+    }
+    setBodyScrollLock(LOCK_KEY, true);
+    if (closeBtn) {
+      window.requestAnimationFrame(() => closeBtn.focus({ preventScroll: true }));
     }
   }
 
-  function closeNav() {
-    if (drawer && toggleBtn && backdrop) {
-      drawer.classList.remove("open");
+  function closeMobileNav() {
+    if (!isOpen()) return;
+    drawer.classList.remove("open");
+    backdrop.classList.remove("open");
+    drawer.setAttribute("aria-hidden", "true");
+    if (toggleBtn) {
       toggleBtn.classList.remove("active");
       toggleBtn.setAttribute("aria-expanded", "false");
-      backdrop.classList.remove("open");
-      document.body.style.overflow = "";
     }
+    setBodyScrollLock(LOCK_KEY, false);
+    if (lastFocusedEl && lastFocusedEl.isConnected) {
+      lastFocusedEl.focus({ preventScroll: true });
+    }
+    lastFocusedEl = null;
   }
-
-  // Expose to window for external click handlers
-  window.closeMobileNav = closeNav;
-  window.openMobileNav = openNav;
 
   if (toggleBtn) {
     toggleBtn.addEventListener("click", (e) => {
       e.stopPropagation();
-      const isOpen = drawer && drawer.classList.contains("open");
-      if (isOpen) {
-        closeNav();
-      } else {
-        openNav();
-      }
+      if (isOpen()) closeMobileNav();
+      else openMobileNav();
     });
   }
 
-  if (backdrop) {
-    backdrop.addEventListener("click", closeNav);
+  if (closeBtn) {
+    closeBtn.addEventListener("click", closeMobileNav);
   }
 
-  // Close nav on clicking any internal navigation anchor
-  navItems.forEach(item => {
-    item.addEventListener("click", () => {
-      closeNav();
-    });
+  backdrop.addEventListener("click", closeMobileNav);
+
+  drawer.querySelectorAll('a[href^="#"], .mobile-nav-link').forEach((link) => {
+    link.addEventListener("click", () => closeMobileNav());
   });
 
-  // Resume trigger button in mobile drawer
-  if (resumeTrigger) {
-    resumeTrigger.addEventListener("click", () => {
-      closeNav();
+  drawer.querySelectorAll("[data-open-resume], #mobile-resume-trigger").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      closeMobileNav();
+      const track = btn.getAttribute("data-open-resume") || "fullstack";
       if (typeof window.openResumeModal === "function") {
-        window.openResumeModal();
+        window.openResumeModal(track);
       }
     });
-  }
+  });
 
-  // Close with Escape key
-  window.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && drawer && drawer.classList.contains("open")) {
-      closeNav();
+  drawer.querySelectorAll("[data-cmdk-open], #mobile-cmdk-trigger").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      closeMobileNav();
+      if (typeof window.openCommandPalette === "function") {
+        window.openCommandPalette();
+      }
+    });
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && isOpen()) {
+      e.preventDefault();
+      closeMobileNav();
     }
   });
 
-  // Automatically close mobile menu if viewport resized to desktop
   window.addEventListener("resize", () => {
-    if (window.innerWidth > 860 && drawer && drawer.classList.contains("open")) {
-      closeNav();
+    if (window.innerWidth > 860 && isOpen()) {
+      closeMobileNav();
     }
   });
+
+  window.openMobileNav = openMobileNav;
+  window.closeMobileNav = closeMobileNav;
 }

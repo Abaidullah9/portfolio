@@ -1,9 +1,9 @@
 /**
- * Toast Notification Utility
+ * Toast Notification Utility (ADR-004)
+ * Strictly disabled no-op — never display toast popups.
+ * Inline button confirmations are used instead for clipboard copy feedback.
  */
 
-let toastTimeout;
-
 export function showToast() {
-  // Permanently disabled: notifications never displayed per user preference
+  // Intentional no-op per ADR-004.
 }

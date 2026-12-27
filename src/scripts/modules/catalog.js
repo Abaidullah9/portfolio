@@ -1,415 +1,496 @@
 /**
- * Catalog Module
- * Faithful recreation of Litho Template Marketplace Catalog
- * Dual Modes: Cards Grid & Split View with Keyboard navigation
+ * Verified Systems Registry (16-Project Catalog)
+ * Supports Cards Grid and keyboard-navigable Split Master-Detail views,
+ * search, sorting, category filtering, and virtual "ai-systems" Role Lens filter.
  */
 
 import { PROJECTS_DATA } from "../data/projects.js";
+import { escapeHtml, formatCategoryLabel, formatDateShort, isSafeUrl, safeUrl } from "./dom-utils.js";
 
-export function initCatalog() {
-  const pluginGrid = document.getElementById("plugin-grid");
-  const catalogSplit = document.getElementById("catalog-split");
-  const splitGrid = document.getElementById("split-grid");
-  const splitCard = document.getElementById("split-card");
-  const splitStatsBody = document.getElementById("split-stats-body");
-  const searchInput = document.getElementById("search-input");
-  const searchClear = document.getElementById("search-clear");
-  const sortSelect = document.getElementById("sort-select");
-  const categoryFilters = document.getElementById("category-filters");
-  const clearFiltersBtn = document.getElementById("clear-filters");
-  const pluginCount = document.getElementById("plugin-count");
-  const viewCardsBtn = document.querySelector('[data-view="cards"]');
-  const viewSplitBtn = document.querySelector('[data-view="split"]');
+const CATEGORIES = [
+  { id: "all", label: "All Systems" },
+  { id: "fullstack", label: "Full-Stack" },
+  { id: "backend", label: "Backend & APIs" },
+  { id: "systems", label: "Systems & Compilers" },
+  { id: "ai", label: "AI & ML" },
+  { id: "mobile", label: "Flutter & Mobile" }
+];
 
-  let currentCategory = "all";
-  let searchQuery = "";
-  let currentSort = "featured";
-  let currentView = "cards";
-  let activeSplitIndex = 0;
+let currentCategory = "all";
+let searchQuery = "";
+let currentSort = "featured";
+let currentView = "cards";
+let activeSplitIndex = 0;
+let roleMatchIds = new Set();
+let initialized = false;
 
-  const CATEGORIES = [
-    { id: "all", label: "All Works" },
-    { id: "fullstack", label: "Full-Stack" },
-    { id: "backend", label: "Backend & APIs" },
-    { id: "systems", label: "Systems & C++" },
-    { id: "ai", label: "AI & Utilities" }
-  ];
+function matchesCategory(project, category) {
+  if (!category || category === "all") return true;
+  if (category === "ai-systems") {
+    return project.category === "ai" || project.category === "systems";
+  }
+  return project.category === category;
+}
 
-  // Render category buttons
-  if (categoryFilters) {
-    categoryFilters.innerHTML = CATEGORIES.map(c => `
-      <button type="button" class="cat-pill ${c.id === 'all' ? 'active' : ''}" data-cat="${c.id}">
-        ${c.label}
-      </button>
-    `).join("");
+function getFilteredProjects() {
+  let list = [...PROJECTS_DATA];
 
-    categoryFilters.addEventListener("click", (e) => {
-      const btn = e.target.closest(".cat-pill");
-      if (!btn) return;
-      categoryFilters.querySelectorAll(".cat-pill").forEach(p => p.classList.remove("active"));
-      btn.classList.add("active");
-      currentCategory = btn.dataset.cat;
-      activeSplitIndex = 0;
-      render();
+  if (currentCategory !== "all") {
+    list = list.filter((p) => matchesCategory(p, currentCategory));
+  }
+
+  const q = searchQuery.toLowerCase().trim();
+  if (q) {
+    list = list.filter((p) => {
+      const hay = [
+        p.name,
+        p.subtitle,
+        p.description,
+        p.kind,
+        p.category,
+        p.status,
+        p.problem,
+        p.architectureSummary,
+        ...(Array.isArray(p.tags) ? p.tags : [])
+      ]
+        .filter(Boolean)
+        .join(" ")
+        .toLowerCase();
+      return hay.includes(q);
     });
   }
 
-  // Filter & Sort Data
-  function getFilteredProjects() {
-    let list = [...PROJECTS_DATA];
-
-    if (currentCategory !== "all") {
-      list = list.filter(p => p.category === currentCategory);
+  list.sort((a, b) => {
+    if (currentSort === "featured") {
+      if (a.featured && !b.featured) return -1;
+      if (!a.featured && b.featured) return 1;
+      return (b.metrics?.productionReadiness || 0) - (a.metrics?.productionReadiness || 0);
     }
-
-    if (searchQuery.trim()) {
-      const q = searchQuery.toLowerCase().trim();
-      list = list.filter(p => {
-        const matchName = p.name.toLowerCase().includes(q);
-        const matchSub = (p.subtitle || "").toLowerCase().includes(q);
-        const matchDesc = p.description.toLowerCase().includes(q);
-        const matchTags = p.tags.some(t => t.toLowerCase().includes(q));
-        const matchKind = (p.kind || "").toLowerCase().includes(q);
-        return matchName || matchSub || matchDesc || matchTags || matchKind;
-      });
+    if (currentSort === "updated") {
+      return String(b.updated || "").localeCompare(String(a.updated || ""));
     }
+    if (currentSort === "name") {
+      return String(a.name || "").localeCompare(String(b.name || ""));
+    }
+    if (currentSort === "complexity") {
+      const sumA =
+        (a.metrics?.backendComplexity || 0) +
+        (a.metrics?.databaseArchitecture || 0) +
+        (a.metrics?.systemsLogic || 0);
+      const sumB =
+        (b.metrics?.backendComplexity || 0) +
+        (b.metrics?.databaseArchitecture || 0) +
+        (b.metrics?.systemsLogic || 0);
+      return sumB - sumA;
+    }
+    return 0;
+  });
 
-    // Sort
-    list.sort((a, b) => {
-      if (currentSort === "featured") {
-        if (a.featured && !b.featured) return -1;
-        if (!a.featured && b.featured) return 1;
-        return (b.metrics?.productionReadiness || 0) - (a.metrics?.productionReadiness || 0);
-      }
-      if (currentSort === "updated") {
-        return new Date(b.updated) - new Date(a.updated);
-      }
-      if (currentSort === "name") {
-        return a.name.localeCompare(b.name);
-      }
-      if (currentSort === "complexity") {
-        const sumA = (a.metrics?.backendComplexity || 0) + (a.metrics?.systemsLogic || 0);
-        const sumB = (b.metrics?.backendComplexity || 0) + (b.metrics?.systemsLogic || 0);
-        return sumB - sumA;
-      }
-      return 0;
-    });
+  return list;
+}
 
-    return list;
+function syncCategoryPills() {
+  const pillsContainer = document.getElementById("category-pills");
+  if (!pillsContainer) return;
+
+  pillsContainer.querySelectorAll(".cat-pill").forEach((pill) => {
+    const cat = pill.getAttribute("data-cat");
+    const isActive =
+      currentCategory === "ai-systems"
+        ? cat === "ai" || cat === "systems"
+        : cat === currentCategory;
+    pill.classList.toggle("is-active", isActive);
+    pill.setAttribute("aria-pressed", String(isActive));
+  });
+}
+
+function buildMetricBarsHtml(metrics) {
+  const m = metrics || {
+    backendComplexity: 80,
+    databaseArchitecture: 78,
+    testCoverage: 75,
+    systemsLogic: 80,
+    productionReadiness: 85
+  };
+
+  const rows = [
+    ["Backend & API", m.backendComplexity],
+    ["Database & Storage", m.databaseArchitecture],
+    ["Testing & QA", m.testCoverage],
+    ["Systems Logic", m.systemsLogic],
+    ["Production Readiness", m.productionReadiness]
+  ].filter(([, val]) => Number.isFinite(val));
+
+  return `
+    <div class="metric-bars">
+      ${rows
+        .map(
+          ([label, val]) => `
+            <div class="metric-bar-row">
+              <div class="metric-bar-head">
+                <span>${escapeHtml(label)}</span>
+                <strong>${Math.max(0, Math.min(100, Math.round(val)))}%</strong>
+              </div>
+              <div class="metric-bar-track">
+                <div class="metric-bar-fill" style="width: ${Math.max(0, Math.min(100, Math.round(val)))}%;"></div>
+              </div>
+            </div>
+          `
+        )
+        .join("")}
+    </div>
+  `;
+}
+
+function renderCards(projects) {
+  const grid = document.getElementById("plugin-grid");
+  if (!grid) return;
+
+  if (projects.length === 0) {
+    grid.innerHTML = `
+      <div class="catalog-empty">
+        <h3>No matching systems found</h3>
+        <p>Try a different keyword, stack tag, or clear the active category filter.</p>
+        <button type="button" class="btn btn-primary btn-sm" id="catalog-empty-reset">Reset Filters</button>
+      </div>
+    `;
+    const resetBtn = document.getElementById("catalog-empty-reset");
+    if (resetBtn) {
+      resetBtn.addEventListener("click", resetFilters);
+    }
+    return;
   }
 
-  // Render Cards Grid View
-  function renderCards(projects) {
-    if (!pluginGrid) return;
-
-    if (projects.length === 0) {
-      pluginGrid.innerHTML = `
-        <div style="grid-column: 1 / -1; padding: 48px 24px; text-align: center; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius-md);">
-          <h3 style="font-family: var(--mono); font-size: 1.1rem; color: var(--heading); margin-bottom: 8px;">No projects found</h3>
-          <p style="font-size: 0.9rem; color: var(--muted); margin-bottom: 16px;">Try another search term or reset active filters.</p>
-          <button type="button" class="button market-primary" id="empty-reset-btn">Reset Filters</button>
-        </div>
-      `;
-      const resetBtn = document.getElementById("empty-reset-btn");
-      if (resetBtn) {
-        resetBtn.addEventListener("click", resetFilters);
-      }
-      return;
-    }
-
-    pluginGrid.innerHTML = projects.map(p => {
-      const isLive = !!p.liveUrl;
-      const statusClass = isLive ? "live" : (p.featured ? "featured" : "");
-      const liveBtn = p.liveUrl ? `
-        <a href="${p.liveUrl}" target="_blank" rel="noreferrer" class="btn-card-action primary">
-          Live Demo ↗
-        </a>
-      ` : "";
-      const githubBtn = p.githubUrl ? `
-        <a href="${p.githubUrl}" target="_blank" rel="noreferrer" class="btn-card-action" title="View Source on GitHub">
-          GitHub ↗
-        </a>
-      ` : "";
+  grid.innerHTML = projects
+    .map((p) => {
+      const isLive = isSafeUrl(p.liveUrl);
+      const hasGithub = isSafeUrl(p.githubUrl);
+      const isRoleMatch = roleMatchIds.size > 0 && roleMatchIds.has(p.id);
+      const tags = Array.isArray(p.tags) ? p.tags.slice(0, 5) : [];
 
       return `
-        <article class="plugin-card" data-id="${p.id}">
-          <div class="card-top">
-            <span class="card-status ${statusClass}">${p.status || (isLive ? 'LIVE' : 'VERIFIED')}</span>
-            <span class="card-updated">${p.updated}</span>
-          </div>
-          <h4>${p.name}</h4>
-          <div class="card-subtitle">${p.subtitle || p.kind}</div>
-          <p>${p.description}</p>
-          <div class="card-tags">
-            ${p.tags.slice(0, 5).map(t => `<span class="tech-tag">${t}</span>`).join("")}
-          </div>
-          <div class="card-actions">
-            <div class="card-links">
-              ${liveBtn}
-              ${githubBtn}
+        <article class="project-card ${isRoleMatch ? "is-role-match" : ""}" data-project-id="${escapeHtml(p.id)}">
+          <div class="project-card-top">
+            <div class="flagship-badges">
+              ${isLive ? `<span class="badge badge-live">LIVE</span>` : `<span class="badge badge-cat">${escapeHtml(formatCategoryLabel(p.category))}</span>`}
+              ${p.testCount ? `<span class="badge badge-proof">${escapeHtml(p.testCount)}</span>` : ""}
             </div>
-            <button type="button" class="btn-card-action" onclick="window.openProjectModal('${p.id}')">
-              Inspect ⓘ
-            </button>
+            <span class="project-date">${escapeHtml(formatDateShort(p.updated))}</span>
+          </div>
+
+          <h3 class="project-title">${escapeHtml(p.name)}</h3>
+          <p class="project-sub">${escapeHtml(p.subtitle || p.kind || "")}</p>
+          <p class="project-desc">${escapeHtml(p.description)}</p>
+
+          <div class="flagship-tags">
+            ${tags.map((t) => `<span class="skill-chip">${escapeHtml(t)}</span>`).join("")}
+          </div>
+
+          <div class="project-card-actions">
+            <div class="project-links">
+              ${isLive ? `<a class="btn btn-primary btn-sm" href="${escapeHtml(safeUrl(p.liveUrl))}" target="_blank" rel="noopener noreferrer">Live ↗</a>` : ""}
+              ${
+                p.repoPrivate
+                  ? `<a class="btn btn-ghost btn-sm" href="#contact" title="Private repository — request code walkthrough">Request Code</a>`
+                  : hasGithub
+                    ? `<a class="btn btn-secondary btn-sm" href="${escapeHtml(safeUrl(p.githubUrl))}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>`
+                    : ""
+              }
+            </div>
+            <button type="button" class="btn btn-ghost btn-sm" data-open-project="${escapeHtml(p.id)}">Inspect →</button>
           </div>
         </article>
       `;
-    }).join("");
+    })
+    .join("");
+}
+
+function renderSplit(projects) {
+  const splitList = document.getElementById("split-list");
+  const splitDetail = document.getElementById("split-detail");
+  if (!splitList || !splitDetail) return;
+
+  if (projects.length === 0) {
+    splitList.innerHTML = `<div class="catalog-empty"><p>No matching projects.</p></div>`;
+    splitDetail.innerHTML = "";
+    return;
   }
 
-  // Render Split View Mode
-  function renderSplit(projects) {
-    if (!splitGrid || !splitCard || !splitStatsBody) return;
+  if (activeSplitIndex >= projects.length) {
+    activeSplitIndex = 0;
+  }
 
-    if (projects.length === 0) {
-      splitGrid.innerHTML = `<div style="padding: 24px; color: var(--muted); font-family: var(--mono); font-size: 12px;">No matching projects.</div>`;
-      splitCard.innerHTML = "";
-      splitStatsBody.innerHTML = "";
-      return;
-    }
+  const activeProject = projects[activeSplitIndex];
 
-    if (activeSplitIndex >= projects.length) {
-      activeSplitIndex = 0;
-    }
-
-    const activeProject = projects[activeSplitIndex];
-
-    // Left Panel List
-    splitGrid.innerHTML = projects.map((p, idx) => `
-      <div class="split-item ${idx === activeSplitIndex ? 'active' : ''}" data-idx="${idx}" data-id="${p.id}" tabindex="0" role="option" aria-selected="${idx === activeSplitIndex}">
-        <div class="split-item-info">
-          <h5>${p.name}</h5>
-          <span>${p.tags.slice(0, 3).join(" • ")}</span>
-        </div>
-        <div class="split-item-meta">
-          <div style="color: ${p.liveUrl ? 'var(--accent)' : 'var(--faint)'}; font-weight: 600;">
-            ${p.liveUrl ? '● LIVE' : 'VERIFIED'}
+  splitList.innerHTML = projects
+    .map((p, idx) => {
+      const isActive = idx === activeSplitIndex;
+      const isLive = isSafeUrl(p.liveUrl);
+      const isMatch = roleMatchIds.size > 0 && roleMatchIds.has(p.id);
+      return `
+        <button
+          type="button"
+          class="split-item ${isActive ? "is-active" : ""} ${isMatch ? "is-role-match" : ""}"
+          data-idx="${idx}"
+          data-project-id="${escapeHtml(p.id)}"
+          role="option"
+          aria-selected="${isActive}"
+        >
+          <div class="split-item-main">
+            <strong>${escapeHtml(p.name)}</strong>
+            <span>${escapeHtml((p.tags || []).slice(0, 3).join(" · "))}</span>
           </div>
-          <div style="font-size: 9px; margin-top: 2px;">${p.updated}</div>
-        </div>
-      </div>
-    `).join("");
-
-    // Right Panel Detail Card
-    const liveLink = activeProject.liveUrl ? `
-      <a href="${activeProject.liveUrl}" target="_blank" rel="noreferrer" class="button market-primary">Live Application ↗</a>
-    ` : "";
-    const githubLink = activeProject.githubUrl ? `
-      <a href="${activeProject.githubUrl}" target="_blank" rel="noreferrer" class="button publish-primary">GitHub Repository ↗</a>
-    ` : "";
-
-    splitCard.innerHTML = `
-      <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px;">
-        <span class="card-status ${activeProject.liveUrl ? 'live' : 'featured'}">${activeProject.status || 'VERIFIED'}</span>
-        <span style="font-family: var(--mono); font-size: 11px; color: var(--faint);">${activeProject.kind}</span>
-      </div>
-      <h3 style="font-size: 1.45rem; color: var(--heading); margin-bottom: 4px;">${activeProject.name}</h3>
-      <div style="font-family: var(--mono); font-size: 12px; color: var(--accent); margin-bottom: 14px;">${activeProject.subtitle}</div>
-      <p style="font-size: 0.92rem; line-height: 1.6; color: var(--muted); margin-bottom: 16px;">
-        ${activeProject.description}
-      </p>
-      <div class="tag-list" style="margin-bottom: 20px;">
-        ${activeProject.tags.map(t => `<span class="tech-tag">${t}</span>`).join("")}
-      </div>
-      <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; padding-top: 16px; border-top: 1px solid var(--line-soft);">
-        ${liveLink}
-        ${githubLink}
-        <button type="button" class="button" onclick="window.openProjectModal('${activeProject.id}')">
-          Architecture Breakdown ⓘ
+          <div class="split-item-meta">
+            <span class="${isLive ? "term-ok" : "term-muted"}">${isLive ? "LIVE" : escapeHtml(formatCategoryLabel(p.category))}</span>
+            <small>${escapeHtml(formatDateShort(p.updated))}</small>
+          </div>
         </button>
-      </div>
-    `;
+      `;
+    })
+    .join("");
 
-    // Right Panel Standing Metrics & Stats Bar (Signature Litho Split Stats)
-    const m = activeProject.metrics || {
-      backendComplexity: 85,
-      databaseArchitecture: 80,
-      testCoverage: 80,
-      systemsLogic: 85,
-      productionReadiness: 90
-    };
+  const isLive = isSafeUrl(activeProject.liveUrl);
+  const hasSecondaryLive = isSafeUrl(activeProject.secondaryLiveUrl);
+  const hasGithub = isSafeUrl(activeProject.githubUrl);
+  const archEntries = activeProject.architecture ? Object.entries(activeProject.architecture) : [];
 
-    splitStatsBody.innerHTML = `
-      <div class="stat-metric-row">
-        <div class="stat-label-bar">
-          <span>Backend & API Architecture</span>
-          <strong>${m.backendComplexity}%</strong>
-        </div>
-        <div class="split-stat-bar"><i style="width: ${m.backendComplexity}%;"></i></div>
+  splitDetail.innerHTML = `
+    <div class="split-detail-top">
+      <div class="flagship-badges">
+        ${isLive ? `<span class="badge badge-live">${escapeHtml(activeProject.status || "LIVE")}</span>` : `<span class="badge badge-cat">${escapeHtml(activeProject.status || "VERIFIED")}</span>`}
+        ${activeProject.testCount && !/\btests?\b/i.test(activeProject.status || "") ? `<span class="badge badge-proof">${escapeHtml(activeProject.testCount)}</span>` : ""}
       </div>
-      <div class="stat-metric-row">
-        <div class="stat-label-bar">
-          <span>Database & Persistence Engineering</span>
-          <strong>${m.databaseArchitecture}%</strong>
-        </div>
-        <div class="split-stat-bar"><i style="width: ${m.databaseArchitecture}%;"></i></div>
-      </div>
-      <div class="stat-metric-row">
-        <div class="stat-label-bar">
-          <span>Systems Logic & Algorithms</span>
-          <strong>${m.systemsLogic}%</strong>
-        </div>
-        <div class="split-stat-bar"><i style="width: ${m.systemsLogic}%;"></i></div>
-      </div>
-      <div class="stat-metric-row">
-        <div class="stat-label-bar">
-          <span>Production Readiness & Scalability</span>
-          <strong>${m.productionReadiness}%</strong>
-        </div>
-        <div class="split-stat-bar"><i style="width: ${m.productionReadiness}%;"></i></div>
-      </div>
-    `;
-  }
+      <span class="project-date">${escapeHtml(activeProject.kind || formatCategoryLabel(activeProject.category))}</span>
+    </div>
 
-  // Switch View Mode (Cards vs. Split)
-  function setViewMode(mode) {
-    currentView = mode;
-    if (viewCardsBtn && viewSplitBtn) {
-      viewCardsBtn.setAttribute("aria-pressed", mode === "cards");
-      viewSplitBtn.setAttribute("aria-pressed", mode === "split");
+    <h3 class="split-detail-title">${escapeHtml(activeProject.name)}</h3>
+    <p class="split-detail-sub">${escapeHtml(activeProject.subtitle || "")}</p>
+    <p class="split-detail-desc">${escapeHtml(activeProject.description)}</p>
+
+    <div class="flagship-tags">
+      ${(activeProject.tags || []).map((t) => `<span class="skill-chip">${escapeHtml(t)}</span>`).join("")}
+    </div>
+
+    ${
+      archEntries.length > 0
+        ? `<div class="split-arch-box">
+            <h4>Architecture Specifications</h4>
+            <dl class="modal-arch-dl">
+              ${archEntries
+                .map(
+                  ([k, v]) => `
+                    <dt>${escapeHtml(k)}</dt>
+                    <dd>${escapeHtml(v)}</dd>
+                  `
+                )
+                .join("")}
+            </dl>
+          </div>`
+        : ""
     }
 
-    if (mode === "cards") {
-      if (pluginGrid) {
-        pluginGrid.hidden = false;
-        pluginGrid.style.display = "";
+    <div class="split-metrics-box">
+      <h4>Engineering Rubric Breakdown</h4>
+      ${buildMetricBarsHtml(activeProject.metrics)}
+    </div>
+
+    <div class="flagship-actions">
+      ${isLive ? `<a class="btn btn-primary btn-sm" href="${escapeHtml(safeUrl(activeProject.liveUrl))}" target="_blank" rel="noopener noreferrer">Live App ↗</a>` : ""}
+      ${hasSecondaryLive ? `<a class="btn btn-secondary btn-sm" href="${escapeHtml(safeUrl(activeProject.secondaryLiveUrl))}" target="_blank" rel="noopener noreferrer">Marketplace ↗</a>` : ""}
+      ${
+        activeProject.repoPrivate
+          ? `<a class="btn btn-ghost btn-sm" href="#contact" title="Private repository — request code walkthrough">Request Code</a>`
+          : hasGithub
+            ? `<a class="btn btn-secondary btn-sm" href="${escapeHtml(safeUrl(activeProject.githubUrl))}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>`
+            : ""
       }
-      if (catalogSplit) {
-        catalogSplit.hidden = true;
-        catalogSplit.style.display = "none";
-      }
-    } else {
-      if (pluginGrid) {
-        pluginGrid.hidden = true;
-        pluginGrid.style.display = "none";
-      }
-      if (catalogSplit) {
-        catalogSplit.hidden = false;
-        catalogSplit.style.display = "grid";
-      }
-    }
-    render();
+      <button type="button" class="btn btn-ghost btn-sm" data-open-project="${escapeHtml(activeProject.id)}">Full Deep-Dive →</button>
+    </div>
+  `;
+}
+
+function updateViewVisibility() {
+  const grid = document.getElementById("plugin-grid");
+  const split = document.getElementById("catalog-split");
+  const viewCardsBtn = document.getElementById("view-cards-btn");
+  const viewSplitBtn = document.getElementById("view-split-btn");
+
+  const isSplit = currentView === "split";
+  if (viewCardsBtn) {
+    viewCardsBtn.classList.toggle("is-active", !isSplit);
+    viewCardsBtn.setAttribute("aria-pressed", String(!isSplit));
+  }
+  if (viewSplitBtn) {
+    viewSplitBtn.classList.toggle("is-active", isSplit);
+    viewSplitBtn.setAttribute("aria-pressed", String(isSplit));
   }
 
-  if (viewCardsBtn) viewCardsBtn.addEventListener("click", () => setViewMode("cards"));
-  if (viewSplitBtn) viewSplitBtn.addEventListener("click", () => setViewMode("split"));
+  if (grid) grid.hidden = isSplit;
+  if (split) split.hidden = !isSplit;
+}
 
-  // Event handlers for Split View Item selection
-  if (splitGrid) {
-    splitGrid.addEventListener("click", (e) => {
-      const item = e.target.closest(".split-item");
-      if (!item) return;
-      activeSplitIndex = parseInt(item.dataset.idx, 10);
-      render();
-    });
+function renderCatalog() {
+  const projects = getFilteredProjects();
+  const countEl = document.getElementById("catalog-count");
+  if (countEl) {
+    countEl.textContent =
+      projects.length === PROJECTS_DATA.length
+        ? `${projects.length}`
+        : `${projects.length} of ${PROJECTS_DATA.length}`;
+  }
 
-    // Keyboard navigation (Arrow Up, Arrow Down)
-    splitGrid.addEventListener("keydown", (e) => {
-      const projects = getFilteredProjects();
-      if (e.key === "ArrowDown") {
-        e.preventDefault();
-        activeSplitIndex = Math.min(projects.length - 1, activeSplitIndex + 1);
-        render();
-      } else if (e.key === "ArrowUp") {
-        e.preventDefault();
-        activeSplitIndex = Math.max(0, activeSplitIndex - 1);
-        render();
-      } else if (e.key === "Enter") {
-        const p = projects[activeSplitIndex];
-        if (p) window.openProjectModal(p.id);
-      }
+  syncCategoryPills();
+  renderCards(projects);
+  renderSplit(projects);
+}
+
+function resetFilters() {
+  currentCategory = "all";
+  searchQuery = "";
+  activeSplitIndex = 0;
+
+  const searchInput = document.getElementById("catalog-search");
+  if (searchInput) searchInput.value = "";
+  renderCatalog();
+}
+
+export function setCatalogCategory(cat) {
+  currentCategory = cat || "all";
+  activeSplitIndex = 0;
+  renderCatalog();
+}
+
+export function setCatalogRoleMatch(ids) {
+  roleMatchIds = ids instanceof Set ? ids : new Set(Array.isArray(ids) ? ids : []);
+  renderCatalog();
+}
+
+export function focusCatalogSearch() {
+  const searchInput = document.getElementById("catalog-search");
+  if (!searchInput) return;
+  searchInput.scrollIntoView({ behavior: "smooth", block: "center" });
+  searchInput.focus();
+}
+
+export function initCatalog() {
+  if (initialized) return;
+  initialized = true;
+
+  const pillsContainer = document.getElementById("category-pills");
+  const searchInput = document.getElementById("catalog-search");
+  const sortSelect = document.getElementById("catalog-sort");
+  const viewCardsBtn = document.getElementById("view-cards-btn");
+  const viewSplitBtn = document.getElementById("view-split-btn");
+  const grid = document.getElementById("plugin-grid");
+  const splitList = document.getElementById("split-list");
+  const splitDetail = document.getElementById("split-detail");
+
+  if (pillsContainer) {
+    pillsContainer.innerHTML = CATEGORIES.map(
+      (c) => `
+        <button
+          type="button"
+          class="cat-pill ${c.id === "all" ? "is-active" : ""}"
+          data-cat="${escapeHtml(c.id)}"
+          aria-pressed="${c.id === "all"}"
+        >
+          ${escapeHtml(c.label)}
+        </button>
+      `
+    ).join("");
+
+    pillsContainer.addEventListener("click", (e) => {
+      const btn = e.target.closest(".cat-pill");
+      if (!btn) return;
+      setCatalogCategory(btn.getAttribute("data-cat"));
     });
   }
 
-  // Search input handling
   if (searchInput) {
     searchInput.addEventListener("input", (e) => {
       searchQuery = e.target.value;
-      if (searchClear) {
-        if (searchQuery.length > 0) {
-          searchClear.classList.add("visible");
-        } else {
-          searchClear.classList.remove("visible");
-        }
-      }
       activeSplitIndex = 0;
-      render();
+      renderCatalog();
     });
-
-    // Global shortcut Ctrl+K to focus search
-    window.addEventListener("keydown", (e) => {
-      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
-        e.preventDefault();
-        searchInput.focus();
-        searchInput.scrollIntoView({ behavior: "smooth", block: "center" });
-      }
-      if (e.key === "Escape" && document.activeElement === searchInput) {
-        resetSearch();
+    searchInput.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && searchInput.value) {
+        e.stopPropagation();
+        searchQuery = "";
+        searchInput.value = "";
+        activeSplitIndex = 0;
+        renderCatalog();
       }
     });
-  }
-
-  if (searchClear) {
-    searchClear.addEventListener("click", resetSearch);
-  }
-
-  function resetSearch() {
-    searchQuery = "";
-    if (searchInput) {
-      searchInput.value = "";
-      searchInput.blur();
-    }
-    if (searchClear) searchClear.classList.remove("visible");
-    render();
-  }
-
-  function resetFilters() {
-    searchQuery = "";
-    currentCategory = "all";
-    if (searchInput) searchInput.value = "";
-    if (searchClear) searchClear.classList.remove("visible");
-    if (categoryFilters) {
-      categoryFilters.querySelectorAll(".cat-pill").forEach(p => {
-        p.classList.toggle("active", p.dataset.cat === "all");
-      });
-    }
-    activeSplitIndex = 0;
-    render();
-  }
-
-  if (clearFiltersBtn) {
-    clearFiltersBtn.addEventListener("click", resetFilters);
   }
 
   if (sortSelect) {
     sortSelect.addEventListener("change", (e) => {
-      currentSort = e.target.value;
-      render();
+      currentSort = e.target.value || "featured";
+      activeSplitIndex = 0;
+      renderCatalog();
     });
   }
 
-  function render() {
-    const projects = getFilteredProjects();
+  if (viewCardsBtn) {
+    viewCardsBtn.addEventListener("click", () => {
+      currentView = "cards";
+      updateViewVisibility();
+    });
+  }
 
-    if (pluginCount) {
-      pluginCount.textContent = `${projects.length}`;
+  if (viewSplitBtn) {
+    viewSplitBtn.addEventListener("click", () => {
+      currentView = "split";
+      updateViewVisibility();
+    });
+  }
+
+  const delegateProjectOpen = (e) => {
+    const trigger = e.target.closest("[data-open-project]");
+    if (!trigger) return;
+    if (typeof window.openProjectModal === "function") {
+      window.openProjectModal(trigger.getAttribute("data-open-project"));
     }
+  };
 
-    // Always render both views so split view is never empty
-    renderCards(projects);
-    renderSplit(projects);
+  if (grid) grid.addEventListener("click", delegateProjectOpen);
+  if (splitDetail) splitDetail.addEventListener("click", delegateProjectOpen);
+
+  if (splitList) {
+    splitList.setAttribute("role", "listbox");
+    splitList.addEventListener("click", (e) => {
+      const item = e.target.closest(".split-item");
+      if (!item) return;
+      activeSplitIndex = Number(item.getAttribute("data-idx")) || 0;
+      renderSplit(getFilteredProjects());
+    });
+
+    splitList.addEventListener("keydown", (e) => {
+      const projects = getFilteredProjects();
+      if (projects.length === 0) return;
+
+      if (e.key === "ArrowDown") {
+        e.preventDefault();
+        activeSplitIndex = Math.min(projects.length - 1, activeSplitIndex + 1);
+        renderSplit(projects);
+        const focused = splitList.querySelector(`.split-item[data-idx="${activeSplitIndex}"]`);
+        if (focused instanceof HTMLElement) focused.focus();
+      } else if (e.key === "ArrowUp") {
+        e.preventDefault();
+        activeSplitIndex = Math.max(0, activeSplitIndex - 1);
+        renderSplit(projects);
+        const focused = splitList.querySelector(`.split-item[data-idx="${activeSplitIndex}"]`);
+        if (focused instanceof HTMLElement) focused.focus();
+      } else if (e.key === "Enter") {
+        e.preventDefault();
+        const project = projects[activeSplitIndex];
+        if (project && typeof window.openProjectModal === "function") {
+          window.openProjectModal(project.id);
+        }
+      }
+    });
   }
 
-  // Initial display setup
-  if (catalogSplit) {
-    catalogSplit.hidden = true;
-    catalogSplit.style.display = "none";
-  }
-  if (pluginGrid) {
-    pluginGrid.hidden = false;
-    pluginGrid.style.display = "";
-  }
-
-  // Initial render
-  render();
+  updateViewVisibility();
+  renderCatalog();
 }

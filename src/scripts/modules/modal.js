@@ -1,170 +1,370 @@
 /**
- * Modals: Project Deep-Dive Architecture, Interactive ATS Resume Viewer & Credential Proof Viewer
+ * Unified Modal Controller
+ * Manages Project Deep-Dive Modal, Multi-Track Resume Modal (fullstack/ai/flutter),
+ * and Credential Proof Lightbox Modal with focus restoration and scroll lock.
  */
 
-import { PROJECTS_DATA } from "../data/projects.js";
+import { PROJECTS_DATA, RESUMES_DATA } from "../data/projects.js";
+import {
+  escapeHtml,
+  formatCategoryLabel,
+  formatDateShort,
+  isSafeUrl,
+  safeUrl,
+  setBodyScrollLock
+} from "./dom-utils.js";
+
+let initialized = false;
+let activeResumeTrack = "fullstack";
+const restoreFocusMap = new Map();
+
+function buildMetricsMarkup(metrics) {
+  if (!metrics) return "";
+  const rows = [
+    ["Backend & API Architecture", metrics.backendComplexity],
+    ["Database & Persistence", metrics.databaseArchitecture],
+    ["Automated Test Coverage", metrics.testCoverage],
+    ["Systems Logic & Algorithms", metrics.systemsLogic],
+    ["Production Readiness", metrics.productionReadiness]
+  ].filter(([, val]) => Number.isFinite(val));
+
+  if (rows.length === 0) return "";
+  return `
+    <div class="modal-section">
+      <h4 class="modal-section-title">Engineering Rubric Breakdown</h4>
+      <div class="metric-bars">
+        ${rows
+          .map(
+            ([label, val]) => `
+              <div class="metric-bar-row">
+                <div class="metric-bar-head">
+                  <span>${escapeHtml(label)}</span>
+                  <strong>${Math.max(0, Math.min(100, Math.round(val)))}%</strong>
+                </div>
+                <div class="metric-bar-track">
+                  <div class="metric-bar-fill" style="width: ${Math.max(0, Math.min(100, Math.round(val)))}%;"></div>
+                </div>
+              </div>
+            `
+          )
+          .join("")}
+      </div>
+    </div>
+  `;
+}
+
+function openOverlay(overlayEl, dialogEl, lockKey, focusTarget) {
+  if (!overlayEl) return;
+  if (!overlayEl.classList.contains("open")) {
+    restoreFocusMap.set(
+      lockKey,
+      document.activeElement instanceof HTMLElement ? document.activeElement : null
+    );
+  }
+  overlayEl.hidden = false;
+  overlayEl.classList.add("open");
+  overlayEl.setAttribute("aria-hidden", "false");
+  if (dialogEl) dialogEl.classList.add("open");
+  setBodyScrollLock(lockKey, true);
+
+  if (focusTarget instanceof HTMLElement) {
+    window.requestAnimationFrame(() => focusTarget.focus({ preventScroll: true }));
+  }
+}
+
+function closeOverlay(overlayEl, dialogEl, lockKey) {
+  if (!overlayEl || !overlayEl.classList.contains("open")) return;
+  overlayEl.classList.remove("open");
+  overlayEl.setAttribute("aria-hidden", "true");
+  overlayEl.hidden = true;
+  if (dialogEl) dialogEl.classList.remove("open");
+  setBodyScrollLock(lockKey, false);
+
+  const previous = restoreFocusMap.get(lockKey);
+  restoreFocusMap.delete(lockKey);
+  if (previous && previous.isConnected) {
+    previous.focus({ preventScroll: true });
+  }
+}
 
 export function initProjectModal() {
-  const backdrop = document.getElementById("project-modal-backdrop");
-  const modalTitle = document.getElementById("modal-project-title");
-  const modalSubtitle = document.getElementById("modal-project-subtitle");
-  const modalBody = document.getElementById("modal-project-body");
-  const closeBtn = document.getElementById("modal-close-btn");
+  if (initialized) return;
+  initialized = true;
 
-  const resumeBackdrop = document.getElementById("resume-modal-backdrop");
-  const resumeCloseBtn = document.getElementById("resume-modal-close-btn");
+  const projectOverlay = document.getElementById("project-modal-overlay");
+  const projectDialog = document.getElementById("project-modal");
+  const projectCloseBtn = document.getElementById("project-modal-close");
+  const projectBody = document.getElementById("project-modal-body");
 
-  const credentialBackdrop = document.getElementById("credential-modal-backdrop");
-  const credentialTitle = document.getElementById("credential-modal-title");
-  const credentialIssuer = document.getElementById("credential-modal-issuer");
-  const credentialImage = document.getElementById("credential-modal-image");
-  const credentialGithub = document.getElementById("credential-modal-github");
-  const credentialCloseBtn = document.getElementById("credential-modal-close-btn");
+  const resumeOverlay = document.getElementById("resume-modal-overlay");
+  const resumeDialog = document.getElementById("resume-modal");
+  const resumeCloseBtn = document.getElementById("resume-modal-close");
+  const resumeTabsEl = document.getElementById("resume-modal-tabs");
+  const resumeFrame = document.getElementById("resume-pdf-frame");
+  const resumeDownload = document.getElementById("resume-modal-download");
+  const resumeOpenTab = document.getElementById("resume-modal-open-tab");
 
-  function closeModal() {
-    if (backdrop) {
-      backdrop.classList.remove("open");
-      document.body.style.overflow = "";
-    }
+  const credOverlay = document.getElementById("credential-modal-overlay");
+  const credDialog = document.getElementById("credential-modal");
+  const credCloseBtn = document.getElementById("credential-modal-close");
+  const credImg = document.getElementById("credential-modal-img");
+  const credTitle = document.getElementById("credential-modal-title");
+  const credIssuer = document.getElementById("credential-modal-issuer");
+  const credGithub = document.getElementById("credential-modal-github");
+
+  function closeProjectModal() {
+    closeOverlay(projectOverlay, projectDialog, "project-modal");
   }
 
   function closeResumeModal() {
-    if (resumeBackdrop) {
-      resumeBackdrop.classList.remove("open");
-      document.body.style.overflow = "";
-    }
+    closeOverlay(resumeOverlay, resumeDialog, "resume-modal");
   }
 
   function closeCredentialModal() {
-    if (credentialBackdrop) {
-      credentialBackdrop.classList.remove("open");
-      document.body.style.overflow = "";
+    closeOverlay(credOverlay, credDialog, "credential-modal");
+  }
+
+  function selectResumeTrack(trackId) {
+    const tracks = Array.isArray(RESUMES_DATA) ? RESUMES_DATA : [];
+    if (tracks.length === 0) return;
+
+    const track = tracks.find((t) => t.id === trackId) || tracks[0];
+    activeResumeTrack = track.id;
+    const pdfHref = safeUrl(track.pdfUrl, "/Abaid_Ullah_Resume.pdf");
+
+    if (resumeTabsEl) {
+      resumeTabsEl.querySelectorAll(".resume-tab").forEach((btn) => {
+        const selected = btn.getAttribute("data-track-id") === track.id;
+        btn.classList.toggle("is-active", selected);
+        btn.setAttribute("aria-selected", String(selected));
+        btn.setAttribute("tabindex", selected ? "0" : "-1");
+      });
+    }
+
+    if (resumeFrame && resumeFrame.getAttribute("src") !== pdfHref) {
+      resumeFrame.setAttribute("src", pdfHref);
+      resumeFrame.setAttribute("title", `${track.label} Resume PDF`);
+    }
+
+    if (resumeDownload) {
+      resumeDownload.setAttribute("href", pdfHref);
+      resumeDownload.setAttribute("download", track.filename || "Abaid_Ullah_Resume.pdf");
+    }
+
+    if (resumeOpenTab) {
+      resumeOpenTab.setAttribute("href", pdfHref);
     }
   }
 
-  if (closeBtn) closeBtn.addEventListener("click", closeModal);
-  if (resumeCloseBtn) resumeCloseBtn.addEventListener("click", closeResumeModal);
-  if (credentialCloseBtn) credentialCloseBtn.addEventListener("click", closeCredentialModal);
+  function renderResumeTabs() {
+    if (!resumeTabsEl || !Array.isArray(RESUMES_DATA)) return;
+    resumeTabsEl.setAttribute("role", "tablist");
+    resumeTabsEl.innerHTML = RESUMES_DATA.map((track) => {
+      const selected = track.id === activeResumeTrack;
+      return `
+        <button
+          type="button"
+          class="resume-tab ${selected ? "is-active" : ""}"
+          role="tab"
+          aria-selected="${selected}"
+          tabindex="${selected ? "0" : "-1"}"
+          data-track-id="${escapeHtml(track.id)}"
+        >
+          ${escapeHtml(track.shortLabel || track.label)}
+        </button>
+      `;
+    }).join("");
 
-  if (backdrop) {
-    backdrop.addEventListener("click", (e) => {
-      if (e.target === backdrop) closeModal();
+    resumeTabsEl.addEventListener("click", (e) => {
+      const btn = e.target.closest(".resume-tab");
+      if (!btn) return;
+      selectResumeTrack(btn.getAttribute("data-track-id"));
     });
-  }
 
-  if (resumeBackdrop) {
-    resumeBackdrop.addEventListener("click", (e) => {
-      if (e.target === resumeBackdrop) closeResumeModal();
-    });
-  }
+    resumeTabsEl.addEventListener("keydown", (e) => {
+      const tabs = Array.from(resumeTabsEl.querySelectorAll(".resume-tab"));
+      const idx = tabs.findIndex((el) => el.getAttribute("data-track-id") === activeResumeTrack);
+      if (idx === -1) return;
 
-  if (credentialBackdrop) {
-    credentialBackdrop.addEventListener("click", (e) => {
-      if (e.target === credentialBackdrop) closeCredentialModal();
-    });
-  }
-
-  window.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") {
-      if (backdrop && backdrop.classList.contains("open")) closeModal();
-      if (resumeBackdrop && resumeBackdrop.classList.contains("open")) closeResumeModal();
-      if (credentialBackdrop && credentialBackdrop.classList.contains("open")) closeCredentialModal();
-    }
-  });
-
-  window.openResumeModal = function() {
-    if (resumeBackdrop) {
-      const iframe = document.getElementById("resume-modal-iframe");
-      if (iframe && !iframe.getAttribute("src")) {
-        iframe.src = "/Abaid_Ullah_Resume.pdf";
+      let nextIdx = -1;
+      if (e.key === "ArrowRight") nextIdx = (idx + 1) % tabs.length;
+      else if (e.key === "ArrowLeft") nextIdx = (idx - 1 + tabs.length) % tabs.length;
+      if (nextIdx !== -1) {
+        e.preventDefault();
+        const nextId = tabs[nextIdx].getAttribute("data-track-id");
+        selectResumeTrack(nextId);
+        tabs[nextIdx].focus();
       }
-      resumeBackdrop.classList.add("open");
-      document.body.style.overflow = "hidden";
-    }
-  };
+    });
+  }
 
-  window.closeResumeModal = closeResumeModal;
-
-  window.openCredentialModal = function(imageUrl, title, issuer, githubUrl) {
-    if (credentialBackdrop) {
-      if (credentialTitle) credentialTitle.textContent = title;
-      if (credentialIssuer) credentialIssuer.textContent = issuer;
-      if (credentialImage) credentialImage.src = imageUrl;
-      if (credentialGithub) credentialGithub.href = githubUrl;
-      credentialBackdrop.classList.add("open");
-      document.body.style.overflow = "hidden";
-    }
-  };
-
-  window.closeCredentialModal = closeCredentialModal;
-
-  window.openProjectModal = function(projectId) {
-    if (!backdrop || !modalBody) return;
-    const project = PROJECTS_DATA.find(p => p.id === projectId);
+  function openProjectModal(projectId) {
+    if (!projectOverlay || !projectBody) return;
+    const project = PROJECTS_DATA.find((p) => p.id === projectId);
     if (!project) return;
 
-    modalTitle.textContent = project.name;
-    modalSubtitle.textContent = project.subtitle || project.kind;
-
-    const liveBtnHtml = project.liveUrl
-      ? `<a href="${project.liveUrl}" target="_blank" rel="noreferrer" class="button market-primary">Live Application ↗</a>`
-      : "";
-
-    const githubBtnHtml = project.githubUrl
-      ? `<a href="${project.githubUrl}" target="_blank" rel="noreferrer" class="button publish-primary">GitHub Repository ↗</a>`
-      : "";
-
-    let architectureHtml = "";
-    if (project.architecture) {
-      architectureHtml = `
-        <div style="margin-top: 20px; background: var(--code-bg); border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 16px;">
-          <h4 style="font-family: var(--mono); font-size: 11px; text-transform: uppercase; color: var(--accent); margin-bottom: 10px;">Engineering & Stack Architecture</h4>
-          <dl class="modal-arch-dl">
-            ${Object.entries(project.architecture).map(([k, v]) => `
-              <dt style="color: var(--faint); text-transform: capitalize;">${k}:</dt>
-              <dd style="color: var(--text);">${v}</dd>
-            `).join("")}
-          </dl>
-        </div>
-      `;
+    const modalTitleEl = document.getElementById("project-modal-title");
+    const modalSubEl = document.getElementById("project-modal-subtitle");
+    if (modalTitleEl) {
+      modalTitleEl.textContent = project.name;
+    }
+    if (modalSubEl) {
+      modalSubEl.textContent = project.subtitle || project.kind || "";
     }
 
-    modalBody.innerHTML = `
-      <div style="margin-bottom: 16px;">
-        <p style="font-size: 0.95rem; line-height: 1.6; color: var(--text); margin-bottom: 16px;">
-          ${project.description}
-        </p>
-      </div>
+    const isLive = isSafeUrl(project.liveUrl);
+    const hasSecondaryLive = isSafeUrl(project.secondaryLiveUrl);
+    const hasGithub = isSafeUrl(project.githubUrl);
+    const hasSecondaryGithub = isSafeUrl(project.secondaryGithubUrl);
+    const archEntries = project.architecture ? Object.entries(project.architecture) : [];
+    const highlights = Array.isArray(project.highlights) ? project.highlights : [];
+    const tags = Array.isArray(project.tags) ? project.tags : [];
 
-      <div style="margin-bottom: 20px;">
-        <h4 style="font-family: var(--mono); font-size: 11px; text-transform: uppercase; color: var(--heading); margin-bottom: 12px; letter-spacing: 0.05em;">Key Architectural Highlights</h4>
-        <ul style="list-style: none; display: flex; flex-direction: column; gap: 8px; padding-left: 0;">
-          ${project.highlights.map(h => `
-            <li style="display: flex; gap: 8px; font-size: 0.88rem; color: var(--text); line-height: 1.5;">
-              <span style="color: var(--accent); font-family: var(--mono); font-weight: bold;">▪</span>
-              <span>${h}</span>
-            </li>
-          `).join("")}
-        </ul>
-      </div>
-
-      <div style="margin-bottom: 20px;">
-        <h4 style="font-family: var(--mono); font-size: 11px; text-transform: uppercase; color: var(--faint); margin-bottom: 8px;">Technologies & Tools</h4>
-        <div class="tag-list" style="margin-bottom: 0;">
-          ${project.tags.map(t => `<span class="tech-tag">${t}</span>`).join("")}
+    projectBody.innerHTML = `
+      <div class="modal-project-header">
+        <div class="flagship-badges">
+          ${isLive ? `<span class="badge badge-live">${escapeHtml(project.status || "LIVE")}</span>` : `<span class="badge badge-cat">${escapeHtml(project.status || formatCategoryLabel(project.category))}</span>`}
+          ${project.testCount && !/\btests?\b/i.test(project.status || "") ? `<span class="badge badge-proof">${escapeHtml(project.testCount)}</span>` : ""}
+          <span class="badge badge-cat">${escapeHtml(formatDateShort(project.updated))}</span>
         </div>
+        ${!modalTitleEl ? `<h3 class="modal-project-title">${escapeHtml(project.name)}</h3>` : ""}
+        ${!modalSubEl ? `<p class="modal-project-sub">${escapeHtml(project.subtitle || project.kind || "")}</p>` : ""}
+        <p class="modal-project-desc">${escapeHtml(project.description)}</p>
       </div>
 
-      ${architectureHtml}
+      ${
+        project.problem || project.architectureSummary || project.impact
+          ? `<div class="flagship-rows modal-section">
+              ${project.problem ? `<div class="flagship-row"><span class="flagship-row-label">Problem</span><p class="flagship-row-val">${escapeHtml(project.problem)}</p></div>` : ""}
+              ${project.architectureSummary ? `<div class="flagship-row"><span class="flagship-row-label">Architecture</span><p class="flagship-row-val">${escapeHtml(project.architectureSummary)}</p></div>` : ""}
+              ${project.impact ? `<div class="flagship-row"><span class="flagship-row-label">Verified Impact</span><p class="flagship-row-val">${escapeHtml(project.impact)}</p></div>` : ""}
+            </div>`
+          : ""
+      }
 
-      <div class="modal-footer-actions">
-        ${liveBtnHtml}
-        ${githubBtnHtml}
-        <button type="button" class="button" onclick="document.getElementById('project-modal-backdrop').classList.remove('open'); document.body.style.overflow = '';">Close</button>
+      ${
+        highlights.length > 0
+          ? `<div class="modal-section">
+              <h4 class="modal-section-title">Key Architectural Highlights</h4>
+              <ul class="timeline-points">
+                ${highlights.map((h) => `<li>${escapeHtml(h)}</li>`).join("")}
+              </ul>
+            </div>`
+          : ""
+      }
+
+      ${
+        archEntries.length > 0
+          ? `<div class="modal-section split-arch-box">
+              <h4 class="modal-section-title">System & Stack Specification</h4>
+              <dl class="modal-arch-dl">
+                ${archEntries.map(([k, v]) => `<dt>${escapeHtml(k)}</dt><dd>${escapeHtml(v)}</dd>`).join("")}
+              </dl>
+            </div>`
+          : ""
+      }
+
+      ${buildMetricsMarkup(project.metrics)}
+
+      ${
+        tags.length > 0
+          ? `<div class="modal-section">
+              <h4 class="modal-section-title">Technologies & Tooling</h4>
+              <div class="flagship-tags">
+                ${tags.map((t) => `<span class="skill-chip">${escapeHtml(t)}</span>`).join("")}
+              </div>
+            </div>`
+          : ""
+      }
+
+      <div class="flagship-actions modal-footer-actions">
+        ${isLive ? `<a class="btn btn-primary btn-sm" href="${escapeHtml(safeUrl(project.liveUrl))}" target="_blank" rel="noopener noreferrer">Live App ↗</a>` : ""}
+        ${hasSecondaryLive ? `<a class="btn btn-secondary btn-sm" href="${escapeHtml(safeUrl(project.secondaryLiveUrl))}" target="_blank" rel="noopener noreferrer">Marketplace ↗</a>` : ""}
+        ${
+          project.repoPrivate
+            ? `<a class="btn btn-ghost btn-sm" href="#contact" data-close-project-modal title="Private repository — request code walkthrough">Private Repo · Request Access</a>`
+            : hasGithub
+              ? `<a class="btn btn-secondary btn-sm" href="${escapeHtml(safeUrl(project.githubUrl))}" target="_blank" rel="noopener noreferrer">GitHub Repo ↗</a>`
+              : ""
+        }
+        ${!project.repoPrivate && hasSecondaryGithub ? `<a class="btn btn-ghost btn-sm" href="${escapeHtml(safeUrl(project.secondaryGithubUrl))}" target="_blank" rel="noopener noreferrer">Web Repo ↗</a>` : ""}
+        <button type="button" class="btn btn-ghost btn-sm" data-close-project-modal>Close</button>
       </div>
     `;
 
-    backdrop.classList.add("open");
-    document.body.style.overflow = "hidden";
-  };
+    projectBody.querySelectorAll("[data-close-project-modal]").forEach((el) => {
+      el.addEventListener("click", closeProjectModal);
+    });
+
+    openOverlay(projectOverlay, projectDialog, "project-modal", projectCloseBtn);
+  }
+
+  function openResumeModal(trackId = "fullstack") {
+    if (!resumeOverlay) return;
+    selectResumeTrack(trackId);
+    openOverlay(resumeOverlay, resumeDialog, "resume-modal", resumeCloseBtn);
+  }
+
+  function openCredentialModal(imageUrl, title, issuer, githubUrl) {
+    if (!credOverlay) return;
+    if (credTitle) credTitle.textContent = title || "Verified Credential";
+    if (credIssuer) credIssuer.textContent = issuer || "";
+    if (credImg) {
+      credImg.setAttribute("src", safeUrl(imageUrl, ""));
+      credImg.setAttribute("alt", title || "Verified credential proof");
+    }
+    if (credGithub) {
+      if (isSafeUrl(githubUrl)) {
+        credGithub.setAttribute("href", safeUrl(githubUrl));
+        credGithub.hidden = false;
+      } else {
+        credGithub.removeAttribute("href");
+        credGithub.hidden = true;
+      }
+    }
+    openOverlay(credOverlay, credDialog, "credential-modal", credCloseBtn);
+  }
+
+  renderResumeTabs();
+
+  if (projectCloseBtn) projectCloseBtn.addEventListener("click", closeProjectModal);
+  if (resumeCloseBtn) resumeCloseBtn.addEventListener("click", closeResumeModal);
+  if (credCloseBtn) credCloseBtn.addEventListener("click", closeCredentialModal);
+
+  if (projectOverlay) {
+    projectOverlay.addEventListener("click", (e) => {
+      if (e.target === projectOverlay) closeProjectModal();
+    });
+  }
+  if (resumeOverlay) {
+    resumeOverlay.addEventListener("click", (e) => {
+      if (e.target === resumeOverlay) closeResumeModal();
+    });
+  }
+  if (credOverlay) {
+    credOverlay.addEventListener("click", (e) => {
+      if (e.target === credOverlay) closeCredentialModal();
+    });
+  }
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape") return;
+    if (credOverlay && credOverlay.classList.contains("open")) {
+      e.preventDefault();
+      closeCredentialModal();
+    } else if (resumeOverlay && resumeOverlay.classList.contains("open")) {
+      e.preventDefault();
+      closeResumeModal();
+    } else if (projectOverlay && projectOverlay.classList.contains("open")) {
+      e.preventDefault();
+      closeProjectModal();
+    }
+  });
+
+  window.openProjectModal = openProjectModal;
+  window.closeProjectModal = closeProjectModal;
+  window.openResumeModal = openResumeModal;
+  window.closeResumeModal = closeResumeModal;
+  window.openCredentialModal = openCredentialModal;
+  window.closeCredentialModal = closeCredentialModal;
 }

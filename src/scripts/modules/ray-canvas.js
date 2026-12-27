@@ -1,210 +1,273 @@
 /**
- * Parametric Ray Canvas Visualizer
- * Inspired directly by Litho Template Marketplace's `RAY 04/06` hero visualizer
+ * Ambient Blueprint Backdrop Canvas (HiDPI)
+ * Renders subtle vector rays, engineering grid nodes, and pointer-reactive links
+ * behind #blueprint-card. Automatically pauses when offscreen or under
+ * prefers-reduced-motion, and redraws immediately on theme changes.
  */
 
 export function initRayCanvas() {
-  const container = document.getElementById("hero-ray-container");
   const canvas = document.getElementById("hero-ray-canvas");
-  const label = document.getElementById("hero-ray-label");
-
+  const container = document.getElementById("blueprint-card");
   if (!canvas || !container) return;
 
   const ctx = canvas.getContext("2d");
-  let animationFrameId;
-  let width, height;
+  if (!ctx) return;
+
+  const reducedMotionQuery = window.matchMedia
+    ? window.matchMedia("(prefers-reduced-motion: reduce)")
+    : { matches: false, addEventListener: null };
+
+  let width = 0;
+  let height = 0;
+  let dpr = 1;
+  let rafId = null;
   let time = 0;
-  let mouse = { x: 0.5, y: 0.5 };
+  let isVisible = true;
+  let isPageVisible = !document.hidden;
+  let isPointerInside = false;
 
-  const MODES = [
-    { id: "RAY 01/05", name: "HARMONIC", fn: drawHarmonic },
-    { id: "RAY 02/05", name: "VORTEX", fn: drawVortex },
-    { id: "RAY 03/05", name: "LATTICE", fn: drawLattice },
-    { id: "RAY 04/05", name: "QUANTUM", fn: drawQuantum },
-    { id: "RAY 05/05", name: "NEURAL", fn: drawNeural }
-  ];
+  const pointer = { x: 0.5, y: 0.5, targetX: 0.5, targetY: 0.5 };
+  let palette = readPalette();
+  let nodes = [];
 
-  let currentModeIndex = 3; // Default to Quantum (RAY 04/05) matching Litho's RAY 04/06
+  function readPalette() {
+    const styles = getComputedStyle(document.documentElement);
+    return {
+      accent: styles.getPropertyValue("--accent").trim() || "#38BDF8",
+      accent2: styles.getPropertyValue("--accent-2").trim() || "#2563EB",
+      proof: styles.getPropertyValue("--proof").trim() || "#10B981"
+    };
+  }
+
+  function seedNodes(count) {
+    nodes = Array.from({ length: count }, (_, idx) => {
+      const goldenAngle = idx * 2.399963229728653;
+      const radiusFactor = Math.sqrt((idx + 0.5) / count);
+      return {
+        baseX: 0.5 + Math.cos(goldenAngle) * radiusFactor * 0.44,
+        baseY: 0.5 + Math.sin(goldenAngle) * radiusFactor * 0.42,
+        phase: idx * 0.85,
+        speed: 0.004 + (idx % 5) * 0.0012,
+        radius: idx % 6 === 0 ? 2.1 : 1.35,
+        tone: idx % 7 === 0 ? "proof" : idx % 3 === 0 ? "accent2" : "accent"
+      };
+    });
+  }
 
   function resize() {
-    const rect = canvas.getBoundingClientRect();
-    const dpr = window.devicePixelRatio || 1;
+    const rect = container.getBoundingClientRect();
+    if (rect.width === 0 || rect.height === 0) return;
+
     width = rect.width;
     height = rect.height;
-    canvas.width = width * dpr;
-    canvas.height = height * dpr;
-    ctx.scale(dpr, dpr);
-  }
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
 
-  function getThemeColors() {
-    const style = getComputedStyle(document.documentElement);
-    const accent = style.getPropertyValue("--accent").trim() || "#ff5a36";
-    const line = style.getPropertyValue("--line").trim() || "#28282c";
-    const bg = style.getPropertyValue("--panel").trim() || "#0b0b0d";
-    return { accent, line, bg };
-  }
+    canvas.width = Math.round(width * dpr);
+    canvas.height = Math.round(height * dpr);
+    canvas.style.width = `${width}px`;
+    canvas.style.height = `${height}px`;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-  // Preset 1: Harmonic Sine Wave Rays
-  function drawHarmonic(t, colors) {
-    const count = 38;
-    const centerY = height / 2;
-    ctx.lineWidth = 1.2;
-
-    for (let i = 0; i < count; i++) {
-      ctx.beginPath();
-      const progress = i / count;
-      const alpha = 0.15 + 0.7 * Math.sin(progress * Math.PI);
-      ctx.strokeStyle = colors.accent;
-      ctx.globalAlpha = alpha;
-
-      for (let x = 0; x <= width; x += 6) {
-        const normX = x / width;
-        const wave1 = Math.sin(normX * 6 + t * 0.03 + progress * 4) * 45;
-        const wave2 = Math.cos(normX * 12 - t * 0.02 + progress * 2) * 20;
-        const y = centerY + wave1 + wave2 + (progress - 0.5) * 70;
-        if (x === 0) ctx.moveTo(x, y);
-        else ctx.lineTo(x, y);
-      }
-      ctx.stroke();
+    const desiredCount = Math.max(14, Math.min(26, Math.round((width * height) / 14000)));
+    if (nodes.length !== desiredCount) {
+      seedNodes(desiredCount);
     }
+    drawFrame(time);
   }
 
-  // Preset 2: Polar Vortex Rays
-  function drawVortex(t, colors) {
-    const centerX = width / 2;
-    const centerY = height / 2;
-    const numRays = 48;
-    const radiusMax = Math.min(width, height) * 0.65;
+  function drawGrid() {
+    const step = 36;
+    ctx.save();
+    ctx.strokeStyle = palette.accent;
+    ctx.globalAlpha = 0.055;
     ctx.lineWidth = 1;
 
-    for (let i = 0; i < numRays; i++) {
-      const angle = (i / numRays) * Math.PI * 2 + t * 0.015;
-      ctx.beginPath();
-      ctx.strokeStyle = colors.accent;
-      ctx.globalAlpha = 0.2 + 0.6 * Math.abs(Math.sin(angle + t * 0.02));
+    ctx.beginPath();
+    for (let x = step; x < width; x += step) {
+      ctx.moveTo(x + 0.5, 0);
+      ctx.lineTo(x + 0.5, height);
+    }
+    for (let y = step; y < height; y += step) {
+      ctx.moveTo(0, y + 0.5);
+      ctx.lineTo(width, y + 0.5);
+    }
+    ctx.stroke();
+    ctx.restore();
+  }
 
-      ctx.moveTo(centerX, centerY);
-      const spiralRadius = radiusMax * (0.3 + 0.7 * Math.sin(angle * 3 + t * 0.03));
-      const endX = centerX + Math.cos(angle + spiralRadius * 0.01) * spiralRadius;
-      const endY = centerY + Math.sin(angle + spiralRadius * 0.01) * spiralRadius;
+  function drawRays(t) {
+    const originX = width * (0.2 + pointer.x * 0.6);
+    const originY = height * (0.18 + pointer.y * 0.35);
+    const rayCount = 8;
+
+    ctx.save();
+    ctx.lineWidth = 1;
+    for (let i = 0; i < rayCount; i++) {
+      const progress = i / (rayCount - 1);
+      const angle = Math.PI * 0.12 + progress * Math.PI * 0.76 + Math.sin(t * 0.008 + i) * 0.04;
+      const length = Math.max(width, height) * 0.9;
+      const endX = originX + Math.cos(angle) * length;
+      const endY = originY + Math.sin(angle) * length;
+
+      ctx.strokeStyle = i % 3 === 0 ? palette.accent2 : palette.accent;
+      ctx.globalAlpha = 0.06 + 0.04 * Math.sin(t * 0.012 + i * 1.1);
+      ctx.beginPath();
+      ctx.moveTo(originX, originY);
       ctx.lineTo(endX, endY);
       ctx.stroke();
     }
-  }
-
-  // Preset 3: Geometric Matrix Lattice
-  function drawLattice(t, colors) {
-    const step = 26;
-    ctx.lineWidth = 0.8;
-    ctx.strokeStyle = colors.accent;
-
-    for (let x = step; x < width; x += step) {
-      for (let y = step; y < height; y += step) {
-        const dist = Math.hypot(x - width / 2, y - height / 2);
-        const offset = Math.sin(dist * 0.05 - t * 0.04) * 8;
-        const alpha = Math.max(0.08, Math.sin(dist * 0.03 - t * 0.03));
-
-        ctx.globalAlpha = alpha * 0.75;
-        ctx.beginPath();
-        ctx.arc(x, y + offset, 2, 0, Math.PI * 2);
-        ctx.stroke();
-
-        if (x + step < width && Math.random() > 0.4) {
-          ctx.beginPath();
-          ctx.moveTo(x, y + offset);
-          ctx.lineTo(x + step, y + offset);
-          ctx.stroke();
-        }
-      }
-    }
-  }
-
-  // Preset 4: Quantum Interference Rays (Litho Classic)
-  function drawQuantum(t, colors) {
-    const lines = 44;
-    ctx.lineWidth = 1.2;
-
-    for (let i = 0; i < lines; i++) {
-      const p = i / lines;
-      ctx.beginPath();
-      ctx.strokeStyle = colors.accent;
-      ctx.globalAlpha = 0.15 + 0.7 * Math.pow(Math.sin(p * Math.PI), 1.5);
-
-      const startX = 20;
-      const startY = height * p;
-      ctx.moveTo(startX, startY);
-
-      for (let x = 20; x < width - 20; x += 10) {
-        const nx = x / width;
-        const curve = Math.sin(nx * 8 + t * 0.035 + p * 6) * 32 * (1 - nx * 0.5);
-        const y = startY + curve * Math.sin(t * 0.02 + nx * 4);
-        ctx.lineTo(x, y);
-      }
-      ctx.stroke();
-    }
-  }
-
-  // Preset 5: Neural Vector Field
-  function drawNeural(t, colors) {
-    const nodes = 32;
-    const pts = [];
-    ctx.lineWidth = 0.9;
-    ctx.strokeStyle = colors.accent;
-
-    for (let i = 0; i < nodes; i++) {
-      const angle = (i / nodes) * Math.PI * 2;
-      const r = 80 + Math.sin(angle * 4 + t * 0.03) * 35;
-      const x = width / 2 + Math.cos(angle + t * 0.01) * (r + 40);
-      const y = height / 2 + Math.sin(angle + t * 0.01) * r;
-      pts.push({ x, y });
-
-      ctx.globalAlpha = 0.8;
-      ctx.beginPath();
-      ctx.arc(x, y, 2.5, 0, Math.PI * 2);
-      ctx.stroke();
-    }
-
-    for (let i = 0; i < pts.length; i++) {
-      for (let j = i + 1; j < pts.length; j++) {
-        const d = Math.hypot(pts[i].x - pts[j].x, pts[i].y - pts[j].y);
-        if (d < 90) {
-          ctx.globalAlpha = (1 - d / 90) * 0.45;
-          ctx.beginPath();
-          ctx.moveTo(pts[i].x, pts[i].y);
-          ctx.lineTo(pts[j].x, pts[j].y);
-          ctx.stroke();
-        }
-      }
-    }
-  }
-
-  function render() {
-    time += 1;
-    ctx.clearRect(0, 0, width, height);
-    const colors = getThemeColors();
-
-    const mode = MODES[currentModeIndex];
-    ctx.save();
-    mode.fn(time, colors);
     ctx.restore();
-
-    animationFrameId = requestAnimationFrame(render);
   }
 
-  function updateLabel() {
-    if (label) {
-      const mode = MODES[currentModeIndex];
-      label.textContent = `${mode.id} - ${mode.name}`;
+  function drawConstellation(t) {
+    const pointerPxX = pointer.x * width;
+    const pointerPxY = pointer.y * height;
+
+    const coords = nodes.map((n) => {
+      const driftX = Math.sin(t * n.speed + n.phase) * 14;
+      const driftY = Math.cos(t * n.speed * 0.9 + n.phase) * 10;
+      let x = n.baseX * width + driftX;
+      let y = n.baseY * height + driftY;
+
+      if (isPointerInside) {
+        const dx = pointerPxX - x;
+        const dy = pointerPxY - y;
+        const dist = Math.hypot(dx, dy);
+        if (dist > 1 && dist < 170) {
+          const pull = (1 - dist / 170) * 12;
+          x += (dx / dist) * pull;
+          y += (dy / dist) * pull;
+        }
+      }
+      return { ...n, x, y };
+    });
+
+    const maxLinkDist = Math.min(130, Math.max(85, width * 0.24));
+    ctx.save();
+    ctx.lineWidth = 0.9;
+    for (let i = 0; i < coords.length; i++) {
+      for (let j = i + 1; j < coords.length; j++) {
+        const a = coords[i];
+        const b = coords[j];
+        const dist = Math.hypot(a.x - b.x, a.y - b.y);
+        if (dist < maxLinkDist) {
+          ctx.strokeStyle = a.tone === "accent2" ? palette.accent2 : palette.accent;
+          ctx.globalAlpha = (1 - dist / maxLinkDist) * 0.14;
+          ctx.beginPath();
+          ctx.moveTo(a.x, a.y);
+          ctx.lineTo(b.x, b.y);
+          ctx.stroke();
+        }
+      }
+    }
+
+    for (const pt of coords) {
+      ctx.fillStyle = palette[pt.tone] || palette.accent;
+      ctx.globalAlpha = pt.tone === "proof" ? 0.36 : 0.28;
+      ctx.beginPath();
+      ctx.arc(pt.x, pt.y, pt.radius, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  function drawFrame(t) {
+    if (width === 0 || height === 0) return;
+    ctx.clearRect(0, 0, width, height);
+    drawGrid();
+    drawRays(t);
+    drawConstellation(t);
+  }
+
+  function stopLoop() {
+    if (rafId !== null) {
+      window.cancelAnimationFrame(rafId);
+      rafId = null;
     }
   }
 
-  container.addEventListener("click", () => {
-    currentModeIndex = (currentModeIndex + 1) % MODES.length;
-    updateLabel();
+  function shouldAnimate() {
+    return isVisible && isPageVisible && !reducedMotionQuery.matches;
+  }
+
+  function tick() {
+    if (!shouldAnimate()) {
+      stopLoop();
+      return;
+    }
+    time += 1;
+    pointer.x += (pointer.targetX - pointer.x) * 0.06;
+    pointer.y += (pointer.targetY - pointer.y) * 0.06;
+    drawFrame(time);
+    rafId = window.requestAnimationFrame(tick);
+  }
+
+  function startLoop() {
+    if (!shouldAnimate()) {
+      stopLoop();
+      drawFrame(time);
+      return;
+    }
+    if (rafId === null) {
+      rafId = window.requestAnimationFrame(tick);
+    }
+  }
+
+  container.addEventListener("pointermove", (e) => {
+    const rect = container.getBoundingClientRect();
+    if (rect.width === 0 || rect.height === 0) return;
+    isPointerInside = true;
+    pointer.targetX = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+    pointer.targetY = Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height));
   });
 
-  window.addEventListener("resize", resize);
+  container.addEventListener("pointerleave", () => {
+    isPointerInside = false;
+    pointer.targetX = 0.5;
+    pointer.targetY = 0.5;
+  });
+
+  document.addEventListener("themechange", () => {
+    palette = readPalette();
+    drawFrame(time);
+  });
+
+  document.addEventListener("visibilitychange", () => {
+    isPageVisible = !document.hidden;
+    if (isPageVisible) startLoop();
+    else stopLoop();
+  });
+
+  if (typeof reducedMotionQuery.addEventListener === "function") {
+    reducedMotionQuery.addEventListener("change", () => {
+      if (reducedMotionQuery.matches) {
+        stopLoop();
+        drawFrame(time);
+      } else {
+        startLoop();
+      }
+    });
+  }
+
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        isVisible = entries.some((entry) => entry.isIntersecting);
+        if (isVisible) startLoop();
+        else stopLoop();
+      },
+      { threshold: 0.02 }
+    );
+    observer.observe(container);
+  }
+
+  if ("ResizeObserver" in window) {
+    const ro = new ResizeObserver(() => resize());
+    ro.observe(container);
+  } else {
+    window.addEventListener("resize", resize);
+  }
+
   resize();
-  updateLabel();
-  render();
+  startLoop();
 }
