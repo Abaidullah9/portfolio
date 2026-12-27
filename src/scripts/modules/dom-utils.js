@@ -1,5 +1,5 @@
 /**
- * Shared DOM, escaping, URL validation, clipboard, and scroll-lock helpers.
+ * Shared DOM, escaping, URL validation, clipboard, icon, and scroll-lock helpers.
  */
 
 const HTML_ESCAPE_MAP = {
@@ -8,6 +8,22 @@ const HTML_ESCAPE_MAP = {
   ">": "&gt;",
   '"': "&quot;",
   "'": "&#39;"
+};
+
+/**
+ * Uniform 16px stroke-1.5 monochrome inline icons taking current text-role color.
+ */
+export const ICONS = {
+  external:
+    '<svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5h6v6"/><path d="M12.5 3.5l-7 7"/></svg>',
+  arrowRight:
+    '<svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8h9"/><path d="M9 4.5L12.5 8 9 11.5"/></svg>',
+  download:
+    '<svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v7"/><path d="M5 7.5L8 10.5 11 7.5"/><path d="M3.5 12.5h9"/></svg>',
+  lock:
+    '<svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="7" width="9" height="6" rx="1.5"/><path d="M5.5 7V5.25a2.5 2.5 0 0 1 5 0V7"/></svg>',
+  check:
+    '<svg class="ui-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5"/></svg>'
 };
 
 /**
@@ -79,7 +95,7 @@ const copyTimers = new WeakMap();
 /**
  * Copy text and show inline confirmation directly on the button (ADR-004: no toasts).
  */
-export async function copyWithInlineFeedback(button, text, copiedLabel = "Copied ✓", durationMs = 1800) {
+export async function copyWithInlineFeedback(button, text, copiedLabel = "Copied", durationMs = 1800) {
   if (!button || !text) return false;
   const copied = await writeClipboardText(text);
 
@@ -92,7 +108,7 @@ export async function copyWithInlineFeedback(button, text, copiedLabel = "Copied
   }
 
   button.classList.add("is-copied");
-  button.textContent = copied ? copiedLabel : text;
+  button.innerHTML = copied ? `${ICONS.check}<span>${escapeHtml(copiedLabel)}</span>` : escapeHtml(text);
   if (copied) {
     button.setAttribute("aria-label", `${copiedLabel}: ${text}`);
   }
@@ -125,16 +141,16 @@ export function setBodyScrollLock(ownerKey, locked) {
 }
 
 /**
- * Format category label cleanly.
+ * Format category label in sentence case.
  */
 export function formatCategoryLabel(category) {
   const map = {
-    all: "All Systems",
-    fullstack: "Full-Stack",
-    backend: "Backend & APIs",
-    systems: "Systems & Compilers",
-    ai: "AI & ML",
-    mobile: "Flutter & Mobile"
+    all: "All systems",
+    fullstack: "Full-stack",
+    backend: "Backend and APIs",
+    systems: "Systems and compilers",
+    ai: "AI and ML",
+    mobile: "Flutter and mobile"
   };
   return map[category] || category || "Engineering";
 }
@@ -150,4 +166,23 @@ export function formatDateShort(dateStr) {
   const monthIdx = Number(match[2]) - 1;
   const month = months[monthIdx] || match[2];
   return `${month} ${match[1]}`;
+}
+
+/**
+ * Format integer minor units (e.g. 480000 paisa -> "4,800.00") without float division.
+ */
+export function formatMinorUnits(minorInt) {
+  const n = Math.trunc(Number(minorInt) || 0);
+  const sign = n < 0 ? "-" : "";
+  const abs = Math.abs(n);
+  const whole = Math.floor(abs / 100);
+  const frac = String(abs % 100).padStart(2, "0");
+  return `${sign}${whole.toLocaleString("en-US")}.${frac}`;
+}
+
+/**
+ * Strip a single trailing period from short UI labels/captions if present.
+ */
+export function trimTrailingPeriod(text) {
+  return String(text || "").replace(/\.$/, "");
 }

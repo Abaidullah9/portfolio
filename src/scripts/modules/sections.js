@@ -1,8 +1,8 @@
 /**
- * Data-Driven Sections Renderer
- * Renders hero proof strip, role lens bar, flagship case studies, FYP grids,
- * experience timeline, verified credentials vault, resume tracks, and skills matrix
- * directly from src/scripts/data/projects.js.
+ * Editorial Data-Driven Sections Renderer
+ * Renders unboxed proof strip, role lens bar, hairline flagship rows, FYP grids,
+ * experience timeline, scanned credentials vault, 3-row resume list, and
+ * 2-column typographic skills matrix directly from src/scripts/data/projects.js.
  */
 
 import {
@@ -15,7 +15,15 @@ import {
   CERTIFICATIONS_DATA,
   PROJECTS_DATA
 } from "../data/projects.js";
-import { escapeHtml, formatCategoryLabel, formatDateShort, isSafeUrl, safeUrl } from "./dom-utils.js";
+import {
+  escapeHtml,
+  formatCategoryLabel,
+  formatDateShort,
+  ICONS,
+  isSafeUrl,
+  safeUrl,
+  trimTrailingPeriod
+} from "./dom-utils.js";
 import { setCatalogCategory, setCatalogRoleMatch } from "./catalog.js";
 
 let activeRoleTrackId = "all";
@@ -28,9 +36,9 @@ function renderHeroMetrics() {
   container.innerHTML = PROOF_METRICS.map(
     (m) => `
       <div class="proof-metric-card">
-        <div class="proof-metric-val">${escapeHtml(m.value)}</div>
-        <div class="proof-metric-label">${escapeHtml(m.label)}</div>
-        ${m.detail ? `<div class="proof-metric-detail">${escapeHtml(m.detail)}</div>` : ""}
+        <span class="proof-metric-val">${escapeHtml(m.value)}</span>
+        <span class="proof-metric-label">${escapeHtml(trimTrailingPeriod(m.label))}</span>
+        ${m.detail ? `<span class="proof-metric-detail">${escapeHtml(trimTrailingPeriod(m.detail))}</span>` : ""}
       </div>
     `
   ).join("");
@@ -58,8 +66,8 @@ function updateRoleResumeCta(track) {
 
   const resumeTrackId = track.resumeTrack || "fullstack";
   const resume = RESUMES_DATA.find((r) => r.id === resumeTrackId) || RESUMES_DATA[0];
-  const label = resume ? `View ${resume.shortLabel || resume.label} CV` : "Inspect Tailored CV";
-  cta.textContent = `${label} →`;
+  const label = resume ? `View ${resume.shortLabel || resume.label} CV` : "Inspect tailored CV";
+  cta.innerHTML = `<span>${escapeHtml(trimTrailingPeriod(label))}</span>${ICONS.arrowRight}`;
   cta.dataset.resumeTrack = resumeTrackId;
   cta.setAttribute("aria-label", `Preview ${resume ? resume.label : "tailored"} resume PDF`);
 }
@@ -120,9 +128,9 @@ function renderRoleLens() {
         class="role-pill ${active ? "is-active" : ""}"
         data-role-id="${escapeHtml(track.id)}"
         aria-pressed="${active}"
-        title="${escapeHtml(track.summary || track.label)}"
+        title="${escapeHtml(trimTrailingPeriod(track.summary || track.label))}"
       >
-        ${escapeHtml(track.label)}
+        ${escapeHtml(trimTrailingPeriod(track.label))}
       </button>
     `;
   }).join("");
@@ -151,28 +159,30 @@ function renderFlagships() {
 
   const flagships = PROJECTS_DATA.filter((p) => p.featured);
   grid.innerHTML = flagships
-    .map((p) => {
-      const isWide = p.flagshipSpan === "wide";
+    .map((p, idx) => {
+      const num = String(idx + 1).padStart(2, "0");
       const isLive = isSafeUrl(p.liveUrl);
       const hasSecondaryLive = isSafeUrl(p.secondaryLiveUrl);
       const hasGithub = isSafeUrl(p.githubUrl);
       const hasSecondaryGithub = isSafeUrl(p.secondaryGithubUrl);
       const tags = Array.isArray(p.tags) ? p.tags.slice(0, 6) : [];
+      const showTestBadge = p.testCount && !/\btests?\b/i.test(p.status || "");
 
       return `
-        <article class="flagship-card ${isWide ? "flagship-card--wide" : ""}" data-project-id="${escapeHtml(p.id)}">
+        <article class="flagship-card" data-project-id="${escapeHtml(p.id)}">
           <div class="flagship-top">
             <div class="flagship-badges">
-              ${isLive ? `<span class="badge badge-live">${escapeHtml(p.status || "LIVE")}</span>` : `<span class="badge badge-cat">${escapeHtml(p.status || "VERIFIED")}</span>`}
-              ${p.testCount && !/\btests?\b/i.test(p.status || "") ? `<span class="badge badge-proof">${escapeHtml(p.testCount)}</span>` : ""}
+              <span class="flagship-index">${num}</span>
+              ${isLive ? `<span class="badge badge-live">${escapeHtml(trimTrailingPeriod(p.status || "Live"))}</span>` : `<span class="badge badge-cat">${escapeHtml(trimTrailingPeriod(p.status || "Verified"))}</span>`}
+              ${showTestBadge ? `<span class="badge badge-proof">${escapeHtml(trimTrailingPeriod(p.testCount))}</span>` : ""}
               <span class="badge badge-cat">${escapeHtml(formatCategoryLabel(p.category))}</span>
             </div>
             <span class="flagship-date">${escapeHtml(formatDateShort(p.updated))}</span>
           </div>
 
           <div class="flagship-head">
-            <h3 class="flagship-title">${escapeHtml(p.name)}</h3>
-            <p class="flagship-sub">${escapeHtml(p.subtitle || p.kind || "")}</p>
+            <h3 class="flagship-title">${escapeHtml(trimTrailingPeriod(p.name))}</h3>
+            <p class="flagship-sub">${escapeHtml(trimTrailingPeriod(p.subtitle || p.kind || ""))}</p>
           </div>
 
           <div class="flagship-rows">
@@ -195,7 +205,7 @@ function renderFlagships() {
             ${
               p.impact
                 ? `<div class="flagship-row">
-                    <span class="flagship-row-label">Verified Impact</span>
+                    <span class="flagship-row-label">Verified impact</span>
                     <p class="flagship-row-val">${escapeHtml(p.impact)}</p>
                   </div>`
                 : ""
@@ -207,17 +217,17 @@ function renderFlagships() {
               ${tags.map((t) => `<span class="skill-chip">${escapeHtml(t)}</span>`).join("")}
             </div>
             <div class="flagship-actions">
-              ${isLive ? `<a class="btn btn-primary btn-sm" href="${escapeHtml(safeUrl(p.liveUrl))}" target="_blank" rel="noopener noreferrer">Live <span aria-hidden="true">↗</span></a>` : ""}
-              ${hasSecondaryLive ? `<a class="btn btn-secondary btn-sm" href="${escapeHtml(safeUrl(p.secondaryLiveUrl))}" target="_blank" rel="noopener noreferrer">Marketplace <span aria-hidden="true">↗</span></a>` : ""}
+              ${isLive ? `<a class="btn btn-primary btn-sm" href="${escapeHtml(safeUrl(p.liveUrl))}" target="_blank" rel="noopener noreferrer"><span>Live demo</span>${ICONS.external}</a>` : ""}
+              ${hasSecondaryLive ? `<a class="btn btn-secondary btn-sm" href="${escapeHtml(safeUrl(p.secondaryLiveUrl))}" target="_blank" rel="noopener noreferrer"><span>Marketplace</span>${ICONS.external}</a>` : ""}
               ${
                 p.repoPrivate
-                  ? `<a class="btn btn-ghost btn-sm" href="#contact" title="Private repository — request code walkthrough">Request Code</a>`
+                  ? `<a class="btn btn-ghost btn-sm" href="#contact" title="Private repository — request code walkthrough">${ICONS.lock}<span>Request code</span></a>`
                   : hasGithub
-                    ? `<a class="btn btn-secondary btn-sm" href="${escapeHtml(safeUrl(p.githubUrl))}" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>`
+                    ? `<a class="btn btn-secondary btn-sm" href="${escapeHtml(safeUrl(p.githubUrl))}" target="_blank" rel="noopener noreferrer"><span>GitHub</span>${ICONS.external}</a>`
                     : ""
               }
-              ${!p.repoPrivate && hasSecondaryGithub ? `<a class="btn btn-ghost btn-sm" href="${escapeHtml(safeUrl(p.secondaryGithubUrl))}" target="_blank" rel="noopener noreferrer">Web Repo <span aria-hidden="true">↗</span></a>` : ""}
-              <button type="button" class="btn btn-ghost btn-sm" data-open-project="${escapeHtml(p.id)}">Inspect Spec <span aria-hidden="true">→</span></button>
+              ${!p.repoPrivate && hasSecondaryGithub ? `<a class="btn btn-ghost btn-sm" href="${escapeHtml(safeUrl(p.secondaryGithubUrl))}" target="_blank" rel="noopener noreferrer"><span>Web repo</span>${ICONS.external}</a>` : ""}
+              <button type="button" class="btn btn-ghost btn-sm" data-open-project="${escapeHtml(p.id)}"><span>Inspect spec</span>${ICONS.arrowRight}</button>
             </div>
           </div>
         </article>
@@ -244,8 +254,8 @@ function renderFyp() {
       .map(
         (item, idx) => `
           <article class="fyp-card">
-            <span class="badge badge-cat">OWNED 0${idx + 1}</span>
-            <h4>${escapeHtml(item.feature)}</h4>
+            <span class="flagship-index">0${idx + 1}</span>
+            <h4>${escapeHtml(trimTrailingPeriod(item.feature))}</h4>
             <p>${escapeHtml(item.detail)}</p>
           </article>
         `
@@ -263,7 +273,7 @@ function renderFyp() {
               <strong>${escapeHtml(member.name)}</strong>
               <span class="team-roll">${escapeHtml(member.roll)}</span>
             </div>
-            <p>${escapeHtml(member.role)}</p>
+            <p>${escapeHtml(trimTrailingPeriod(member.role))}</p>
           </article>
         `;
       })
@@ -277,9 +287,9 @@ function renderExperience() {
 
   timeline.innerHTML = INTERNSHIPS_DATA.map((item, idx) => {
     const proofUrl = item.letterUrl || item.certificateUrl || "";
-    const proofLabel = item.letterUrl ? "View Experience Letter" : "View Certificate";
+    const proofLabel = item.letterUrl ? "View experience letter" : "View certificate";
     const hasProof = isSafeUrl(proofUrl);
-    const badgeText = item.type === "leadership" ? "LEADERSHIP" : "EXPERIENCE";
+    const badgeText = item.type === "leadership" ? "Leadership" : "Experience";
     const points = Array.isArray(item.points) ? item.points : [];
 
     return `
@@ -289,7 +299,7 @@ function renderExperience() {
           <div class="timeline-head">
             <div>
               <span class="badge ${item.type === "leadership" ? "badge-cat" : "badge-proof"}">${badgeText}</span>
-              <h3>${escapeHtml(item.role)}</h3>
+              <h3>${escapeHtml(trimTrailingPeriod(item.role))}</h3>
               <p class="timeline-org">${escapeHtml(item.organization)}${item.location ? ` · ${escapeHtml(item.location)}` : ""}</p>
             </div>
             <span class="timeline-period">${escapeHtml(item.period)}</span>
@@ -302,12 +312,8 @@ function renderExperience() {
           ${
             hasProof
               ? `<div class="timeline-actions">
-                  <button
-                    type="button"
-                    class="btn btn-secondary btn-sm"
-                    data-proof-idx="${idx}"
-                  >
-                    ${escapeHtml(proofLabel)} <span aria-hidden="true">↗</span>
+                  <button type="button" class="btn btn-secondary btn-sm" data-proof-idx="${idx}">
+                    <span>${escapeHtml(proofLabel)}</span>${ICONS.external}
                   </button>
                 </div>`
               : ""
@@ -363,15 +369,15 @@ function renderCredentials() {
           </button>
           <div class="credential-body">
             <div class="credential-meta">
-              <span class="badge badge-proof">VERIFIED</span>
+              <span class="badge badge-proof">Verified</span>
               <span class="credential-period">${escapeHtml(cert.period)}</span>
             </div>
-            <h4>${escapeHtml(cert.title)}</h4>
+            <h4>${escapeHtml(trimTrailingPeriod(cert.title))}</h4>
             <p class="credential-issuer">${escapeHtml(cert.issuer)}</p>
             ${cert.credentialId ? `<p class="credential-id">ID: ${escapeHtml(cert.credentialId)}</p>` : ""}
             <div class="credential-foot">
               <button type="button" class="btn btn-secondary btn-sm" data-cred-idx="${idx}">
-                Inspect Proof <span aria-hidden="true">↗</span>
+                <span>Inspect proof</span>${ICONS.external}
               </button>
             </div>
           </div>
@@ -383,10 +389,10 @@ function renderCredentials() {
       <article class="credential-card credential-card--compact">
         <div class="credential-body">
           <div class="credential-meta">
-            <span class="badge badge-cat">COURSEWORK</span>
+            <span class="badge badge-cat">Coursework</span>
             <span class="credential-period">${escapeHtml(cert.period)}</span>
           </div>
-          <h4>${escapeHtml(cert.title)}</h4>
+          <h4>${escapeHtml(trimTrailingPeriod(cert.title))}</h4>
           <p class="credential-issuer">${escapeHtml(cert.issuer)}</p>
           ${cert.description ? `<p class="credential-desc">${escapeHtml(cert.description)}</p>` : ""}
           ${skills.length > 0 ? `<div class="flagship-tags">${skills.map((s) => `<span class="skill-chip">${escapeHtml(s)}</span>`).join("")}</div>` : ""}
@@ -422,21 +428,25 @@ function renderResumeTracks() {
     return `
       <article class="resume-card ${idx === 0 ? "is-role-match" : ""}">
         <div class="resume-card-top">
-          <span class="badge badge-cat">TRACK 0${idx + 1}</span>
-          <span class="resume-filename">${escapeHtml(track.filename || "")}</span>
+          <span class="flagship-index">0${idx + 1}</span>
+          <div class="resume-card-heading">
+            <h3>${escapeHtml(trimTrailingPeriod(track.label))}</h3>
+            ${track.bestFor ? `<p class="resume-best-for">${escapeHtml(trimTrailingPeriod(track.bestFor))}</p>` : ""}
+          </div>
         </div>
-        <h3>${escapeHtml(track.label)}</h3>
-        ${track.bestFor ? `<p class="resume-best-for">${escapeHtml(track.bestFor)}</p>` : ""}
         <ul class="resume-highlights">
-          ${highlights.map((h) => `<li>${escapeHtml(h)}</li>`).join("")}
+          ${highlights.map((h) => `<li>${escapeHtml(trimTrailingPeriod(h))}</li>`).join("")}
         </ul>
         <div class="resume-card-actions">
-          <button type="button" class="btn btn-primary btn-sm" data-open-resume-track="${escapeHtml(track.id)}">
-            Preview PDF <span aria-hidden="true">→</span>
-          </button>
-          <a class="btn btn-secondary btn-sm" href="${escapeHtml(safePdf)}" download="${escapeHtml(track.filename || "Abaid_Ullah_Resume.pdf")}">
-            Download <span aria-hidden="true">↓</span>
-          </a>
+          <span class="resume-filename">${escapeHtml(track.filename || "")}</span>
+          <div class="flagship-actions">
+            <button type="button" class="btn btn-primary btn-sm" data-open-resume-track="${escapeHtml(track.id)}">
+              <span>Preview PDF</span>${ICONS.arrowRight}
+            </button>
+            <a class="btn btn-secondary btn-sm" href="${escapeHtml(safePdf)}" download="${escapeHtml(track.filename || "Abaid_Ullah_Resume.pdf")}">
+              ${ICONS.download}<span>Download</span>
+            </a>
+          </div>
         </div>
       </article>
     `;
@@ -457,25 +467,23 @@ function renderSkillsMatrix() {
 
   const labelMap = {
     languages: "Languages",
-    frontend: "Frontend & Web UI",
-    backend: "Backend & Distributed APIs",
-    databases: "Databases & Persistence",
-    systems: "Systems, Compilers & Infra",
-    ai: "AI, LLM & Retrieval",
-    mobile: "Flutter & Mobile",
-    testing: "Testing, CI & Tooling"
+    frontend: "Frontend and web UI",
+    backend: "Backend and distributed APIs",
+    databases: "Databases and storage",
+    systems: "Systems, compilers, and infra",
+    ai: "AI, LLM, and retrieval",
+    mobile: "Flutter and mobile",
+    testing: "Testing, CI, and tooling"
   };
 
   grid.innerHTML = Object.entries(PROFILE_INFO.skills)
     .filter(([, list]) => Array.isArray(list) && list.length > 0)
     .map(
       ([key, list]) => `
-        <article class="skill-group">
-          <h3>${escapeHtml(labelMap[key] || key)}</h3>
-          <div class="skill-chips">
-            ${list.map((skill) => `<span class="skill-chip">${escapeHtml(skill)}</span>`).join("")}
-          </div>
-        </article>
+        <div class="skill-group">
+          <h3 class="skill-group-title">${escapeHtml(labelMap[key] || key)}</h3>
+          <p class="skill-list">${list.map((skill) => escapeHtml(skill)).join(" · ")}</p>
+        </div>
       `
     )
     .join("");

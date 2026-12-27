@@ -9,9 +9,11 @@ import {
   escapeHtml,
   formatCategoryLabel,
   formatDateShort,
+  ICONS,
   isSafeUrl,
   safeUrl,
-  setBodyScrollLock
+  setBodyScrollLock,
+  trimTrailingPeriod
 } from "./dom-utils.js";
 
 let initialized = false;
@@ -21,17 +23,17 @@ const restoreFocusMap = new Map();
 function buildMetricsMarkup(metrics) {
   if (!metrics) return "";
   const rows = [
-    ["Backend & API Architecture", metrics.backendComplexity],
-    ["Database & Persistence", metrics.databaseArchitecture],
-    ["Automated Test Coverage", metrics.testCoverage],
-    ["Systems Logic & Algorithms", metrics.systemsLogic],
-    ["Production Readiness", metrics.productionReadiness]
+    ["Backend and API architecture", metrics.backendComplexity],
+    ["Database and persistence", metrics.databaseArchitecture],
+    ["Automated test coverage", metrics.testCoverage],
+    ["Systems logic and algorithms", metrics.systemsLogic],
+    ["Production readiness", metrics.productionReadiness]
   ].filter(([, val]) => Number.isFinite(val));
 
   if (rows.length === 0) return "";
   return `
     <div class="modal-section">
-      <h4 class="modal-section-title">Engineering Rubric Breakdown</h4>
+      <h4 class="modal-section-title">Engineering rubric breakdown</h4>
       <div class="metric-bars">
         ${rows
           .map(
@@ -143,7 +145,7 @@ export function initProjectModal() {
 
     if (resumeFrame && resumeFrame.getAttribute("src") !== pdfHref) {
       resumeFrame.setAttribute("src", pdfHref);
-      resumeFrame.setAttribute("title", `${track.label} Resume PDF`);
+      resumeFrame.setAttribute("title", `${track.label} resume PDF`);
     }
 
     if (resumeDownload) {
@@ -170,7 +172,7 @@ export function initProjectModal() {
           tabindex="${selected ? "0" : "-1"}"
           data-track-id="${escapeHtml(track.id)}"
         >
-          ${escapeHtml(track.shortLabel || track.label)}
+          ${escapeHtml(trimTrailingPeriod(track.shortLabel || track.label))}
         </button>
       `;
     }).join("");
@@ -206,10 +208,10 @@ export function initProjectModal() {
     const modalTitleEl = document.getElementById("project-modal-title");
     const modalSubEl = document.getElementById("project-modal-subtitle");
     if (modalTitleEl) {
-      modalTitleEl.textContent = project.name;
+      modalTitleEl.textContent = trimTrailingPeriod(project.name);
     }
     if (modalSubEl) {
-      modalSubEl.textContent = project.subtitle || project.kind || "";
+      modalSubEl.textContent = trimTrailingPeriod(project.subtitle || project.kind || "");
     }
 
     const isLive = isSafeUrl(project.liveUrl);
@@ -219,16 +221,17 @@ export function initProjectModal() {
     const archEntries = project.architecture ? Object.entries(project.architecture) : [];
     const highlights = Array.isArray(project.highlights) ? project.highlights : [];
     const tags = Array.isArray(project.tags) ? project.tags : [];
+    const showTestBadge = project.testCount && !/\btests?\b/i.test(project.status || "");
 
     projectBody.innerHTML = `
       <div class="modal-project-header">
         <div class="flagship-badges">
-          ${isLive ? `<span class="badge badge-live">${escapeHtml(project.status || "LIVE")}</span>` : `<span class="badge badge-cat">${escapeHtml(project.status || formatCategoryLabel(project.category))}</span>`}
-          ${project.testCount && !/\btests?\b/i.test(project.status || "") ? `<span class="badge badge-proof">${escapeHtml(project.testCount)}</span>` : ""}
+          ${isLive ? `<span class="badge badge-live">${escapeHtml(trimTrailingPeriod(project.status || "Live"))}</span>` : `<span class="badge badge-cat">${escapeHtml(trimTrailingPeriod(project.status || formatCategoryLabel(project.category)))}</span>`}
+          ${showTestBadge ? `<span class="badge badge-proof">${escapeHtml(trimTrailingPeriod(project.testCount))}</span>` : ""}
           <span class="badge badge-cat">${escapeHtml(formatDateShort(project.updated))}</span>
         </div>
-        ${!modalTitleEl ? `<h3 class="modal-project-title">${escapeHtml(project.name)}</h3>` : ""}
-        ${!modalSubEl ? `<p class="modal-project-sub">${escapeHtml(project.subtitle || project.kind || "")}</p>` : ""}
+        ${!modalTitleEl ? `<h3 class="modal-project-title">${escapeHtml(trimTrailingPeriod(project.name))}</h3>` : ""}
+        ${!modalSubEl ? `<p class="modal-project-sub">${escapeHtml(trimTrailingPeriod(project.subtitle || project.kind || ""))}</p>` : ""}
         <p class="modal-project-desc">${escapeHtml(project.description)}</p>
       </div>
 
@@ -237,7 +240,7 @@ export function initProjectModal() {
           ? `<div class="flagship-rows modal-section">
               ${project.problem ? `<div class="flagship-row"><span class="flagship-row-label">Problem</span><p class="flagship-row-val">${escapeHtml(project.problem)}</p></div>` : ""}
               ${project.architectureSummary ? `<div class="flagship-row"><span class="flagship-row-label">Architecture</span><p class="flagship-row-val">${escapeHtml(project.architectureSummary)}</p></div>` : ""}
-              ${project.impact ? `<div class="flagship-row"><span class="flagship-row-label">Verified Impact</span><p class="flagship-row-val">${escapeHtml(project.impact)}</p></div>` : ""}
+              ${project.impact ? `<div class="flagship-row"><span class="flagship-row-label">Verified impact</span><p class="flagship-row-val">${escapeHtml(project.impact)}</p></div>` : ""}
             </div>`
           : ""
       }
@@ -245,7 +248,7 @@ export function initProjectModal() {
       ${
         highlights.length > 0
           ? `<div class="modal-section">
-              <h4 class="modal-section-title">Key Architectural Highlights</h4>
+              <h4 class="modal-section-title">Key architectural highlights</h4>
               <ul class="timeline-points">
                 ${highlights.map((h) => `<li>${escapeHtml(h)}</li>`).join("")}
               </ul>
@@ -256,7 +259,7 @@ export function initProjectModal() {
       ${
         archEntries.length > 0
           ? `<div class="modal-section split-arch-box">
-              <h4 class="modal-section-title">System & Stack Specification</h4>
+              <h4 class="modal-section-title">System and stack specification</h4>
               <dl class="modal-arch-dl">
                 ${archEntries.map(([k, v]) => `<dt>${escapeHtml(k)}</dt><dd>${escapeHtml(v)}</dd>`).join("")}
               </dl>
@@ -269,7 +272,7 @@ export function initProjectModal() {
       ${
         tags.length > 0
           ? `<div class="modal-section">
-              <h4 class="modal-section-title">Technologies & Tooling</h4>
+              <h4 class="modal-section-title">Technologies and tooling</h4>
               <div class="flagship-tags">
                 ${tags.map((t) => `<span class="skill-chip">${escapeHtml(t)}</span>`).join("")}
               </div>
@@ -278,16 +281,16 @@ export function initProjectModal() {
       }
 
       <div class="flagship-actions modal-footer-actions">
-        ${isLive ? `<a class="btn btn-primary btn-sm" href="${escapeHtml(safeUrl(project.liveUrl))}" target="_blank" rel="noopener noreferrer">Live App ↗</a>` : ""}
-        ${hasSecondaryLive ? `<a class="btn btn-secondary btn-sm" href="${escapeHtml(safeUrl(project.secondaryLiveUrl))}" target="_blank" rel="noopener noreferrer">Marketplace ↗</a>` : ""}
+        ${isLive ? `<a class="btn btn-primary btn-sm" href="${escapeHtml(safeUrl(project.liveUrl))}" target="_blank" rel="noopener noreferrer"><span>Live app</span>${ICONS.external}</a>` : ""}
+        ${hasSecondaryLive ? `<a class="btn btn-secondary btn-sm" href="${escapeHtml(safeUrl(project.secondaryLiveUrl))}" target="_blank" rel="noopener noreferrer"><span>Marketplace</span>${ICONS.external}</a>` : ""}
         ${
           project.repoPrivate
-            ? `<a class="btn btn-ghost btn-sm" href="#contact" data-close-project-modal title="Private repository — request code walkthrough">Private Repo · Request Access</a>`
+            ? `<a class="btn btn-ghost btn-sm" href="#contact" data-close-project-modal title="Private repository — request code walkthrough">${ICONS.lock}<span>Private repo · Request access</span></a>`
             : hasGithub
-              ? `<a class="btn btn-secondary btn-sm" href="${escapeHtml(safeUrl(project.githubUrl))}" target="_blank" rel="noopener noreferrer">GitHub Repo ↗</a>`
+              ? `<a class="btn btn-secondary btn-sm" href="${escapeHtml(safeUrl(project.githubUrl))}" target="_blank" rel="noopener noreferrer"><span>GitHub repo</span>${ICONS.external}</a>`
               : ""
         }
-        ${!project.repoPrivate && hasSecondaryGithub ? `<a class="btn btn-ghost btn-sm" href="${escapeHtml(safeUrl(project.secondaryGithubUrl))}" target="_blank" rel="noopener noreferrer">Web Repo ↗</a>` : ""}
+        ${!project.repoPrivate && hasSecondaryGithub ? `<a class="btn btn-ghost btn-sm" href="${escapeHtml(safeUrl(project.secondaryGithubUrl))}" target="_blank" rel="noopener noreferrer"><span>Web repo</span>${ICONS.external}</a>` : ""}
         <button type="button" class="btn btn-ghost btn-sm" data-close-project-modal>Close</button>
       </div>
     `;
@@ -307,8 +310,8 @@ export function initProjectModal() {
 
   function openCredentialModal(imageUrl, title, issuer, githubUrl) {
     if (!credOverlay) return;
-    if (credTitle) credTitle.textContent = title || "Verified Credential";
-    if (credIssuer) credIssuer.textContent = issuer || "";
+    if (credTitle) credTitle.textContent = trimTrailingPeriod(title || "Verified credential");
+    if (credIssuer) credIssuer.textContent = trimTrailingPeriod(issuer || "");
     if (credImg) {
       credImg.setAttribute("src", safeUrl(imageUrl, ""));
       credImg.setAttribute("alt", title || "Verified credential proof");

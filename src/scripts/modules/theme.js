@@ -1,6 +1,6 @@
 /**
- * Theme Engine — 10 synchronized Obsidian Foundry & developer palettes.
- * Synced identically with CSS [data-theme="..."] and terminal.js themeMap.
+ * Theme Engine — 10 synchronized Graphite / Paper and quieted IDE palettes.
+ * Synced identically with CSS [data-theme="..."] and terminal.js THEME_MAP.
  */
 
 import { escapeHtml, setBodyScrollLock } from "./dom-utils.js";
@@ -11,163 +11,153 @@ const SCROLL_LOCK_KEY = "theme-picker";
 export const THEMES = [
   {
     id: "dark",
-    name: "Obsidian Dark",
-    shortName: "Obsidian",
-    bg: "#08090D",
-    panel: "#0F1219",
-    panel2: "#161B26",
-    accent: "#38BDF8",
-    accent2: "#2563EB",
-    proof: "#10B981",
-    accentContrast: "#08090D",
-    heading: "#F3F5F9",
-    text: "#F3F5F9",
-    muted: "#9CA6BA",
-    desc: "Obsidian Foundry & Signal Cyan"
+    name: "Graphite dark",
+    shortName: "Dark",
+    bg: "#141415",
+    panel: "#19191B",
+    panel2: "#232325",
+    accent: "#D48454",
+    accentContrast: "#141415",
+    proof: "#4CC38A",
+    heading: "#EDEDED",
+    text: "#EDEDED",
+    muted: "#A1A1A6",
+    desc: "Neutral graphite and copper"
   },
   {
     id: "light",
-    name: "Paper Light",
+    name: "Paper light",
     shortName: "Light",
-    bg: "#F8FAFC",
+    bg: "#FAFAFA",
     panel: "#FFFFFF",
-    panel2: "#F1F5F9",
-    accent: "#1D4ED8",
-    accent2: "#2563EB",
-    proof: "#047857",
+    panel2: "#F4F4F5",
+    accent: "#A85322",
     accentContrast: "#FFFFFF",
-    heading: "#0B1220",
-    text: "#0B1220",
-    muted: "#475569",
-    desc: "Crisp Porcelain & Cobalt Ink"
+    proof: "#15803D",
+    heading: "#171717",
+    text: "#171717",
+    muted: "#525252",
+    desc: "Crisp paper and copper ink"
   },
   {
     id: "tokyo-night",
     name: "Tokyo Night",
     shortName: "Tokyo",
     bg: "#1A1B26",
-    panel: "#202334",
-    panel2: "#272C44",
+    panel: "#202230",
+    panel2: "#26293B",
     accent: "#7AA2F7",
-    accent2: "#BB9AF7",
-    proof: "#9ECE6A",
     accentContrast: "#15161E",
+    proof: "#9ECE6A",
     heading: "#C0CAF5",
     text: "#C0CAF5",
     muted: "#9AA5CE",
-    desc: "Midnight Navy & Neon Periwinkle"
+    desc: "Muted navy and slate blue"
   },
   {
     id: "catppuccin",
     name: "Mocha",
     shortName: "Mocha",
     bg: "#1E1E2E",
-    panel: "#24253A",
-    panel2: "#313244",
-    accent: "#FAB387",
-    accent2: "#89B4FA",
+    panel: "#242436",
+    panel2: "#2E2E42",
+    accent: "#E5A580",
+    accentContrast: "#181825",
     proof: "#A6E3A1",
-    accentContrast: "#11111B",
-    heading: "#F5E0DC",
+    heading: "#CDD6F4",
     text: "#CDD6F4",
     muted: "#A6ADC8",
-    desc: "Catppuccin Pastel Peach"
+    desc: "Muted mocha and peach"
   },
   {
     id: "nord",
     name: "Nord",
     shortName: "Nord",
     bg: "#2E3440",
-    panel: "#373E4D",
-    panel2: "#434C5E",
+    panel: "#353C4A",
+    panel2: "#3E4656",
     accent: "#88C0D0",
-    accent2: "#81A1C1",
+    accentContrast: "#242933",
     proof: "#A3BE8C",
-    accentContrast: "#2E3440",
     heading: "#ECEFF4",
     text: "#ECEFF4",
-    muted: "#D8DEE9",
-    desc: "Arctic Slate & Frost Ice"
+    muted: "#C8D0DC",
+    desc: "Arctic slate and frost"
   },
   {
     id: "everforest",
     name: "Everforest",
     shortName: "Everforest",
-    bg: "#2D353B",
-    panel: "#343E44",
-    panel2: "#3D484F",
-    accent: "#7FBBB3",
-    accent2: "#A7C080",
-    proof: "#A7C080",
+    bg: "#2B3339",
+    panel: "#323C41",
+    panel2: "#3B454B",
+    accent: "#A7C080",
     accentContrast: "#232A2E",
+    proof: "#A7C080",
     heading: "#D3C6AA",
     text: "#D3C6AA",
-    muted: "#A9B6A4",
-    desc: "Earthy Forest & Sage Green"
+    muted: "#9DA9A0",
+    desc: "Muted forest and sage"
   },
   {
     id: "retro-82",
     name: "Retro 82",
     shortName: "Retro 82",
-    bg: "#05182E",
-    panel: "#0A2240",
-    panel2: "#0F2C52",
-    accent: "#FAA968",
-    accent2: "#F85525",
-    proof: "#5EEAD4",
-    accentContrast: "#05182E",
-    heading: "#F6DCAC",
-    text: "#F6DCAC",
-    muted: "#D8BE90",
-    desc: "Cyber Navy & Sunset Gold"
+    bg: "#131C26",
+    panel: "#192431",
+    panel2: "#212F40",
+    accent: "#E09A61",
+    accentContrast: "#131C26",
+    proof: "#6EC4B8",
+    heading: "#E8DFCE",
+    text: "#E8DFCE",
+    muted: "#A8B2BC",
+    desc: "Muted blueprint and ochre"
   },
   {
     id: "rose-pine",
     name: "Rosé Pine",
     shortName: "Rosé Pine",
     bg: "#FAF4ED",
-    panel: "#FFFAF3",
+    panel: "#FFFDF9",
     panel2: "#F2E9DE",
     accent: "#9E4A63",
-    accent2: "#286983",
-    proof: "#56949F",
     accentContrast: "#FFFFFF",
-    heading: "#575279",
-    text: "#575279",
+    proof: "#3E7B86",
+    heading: "#464261",
+    text: "#464261",
     muted: "#6E6A86",
-    desc: "Dawn Parchment & Deep Berry"
+    desc: "Dawn paper and muted rose"
   },
   {
     id: "hackerman",
-    name: "Hackerman",
-    shortName: "Hackerman",
-    bg: "#070D07",
-    panel: "#0D1A0D",
-    panel2: "#142614",
-    accent: "#00FF66",
-    accent2: "#00C44F",
-    proof: "#00FF66",
-    accentContrast: "#070D07",
-    heading: "#D0FFD0",
-    text: "#D0FFD0",
-    muted: "#7EC97E",
-    desc: "CRT Terminal & Phosphor Green"
+    name: "Terminal",
+    shortName: "Terminal",
+    bg: "#101411",
+    panel: "#151B16",
+    panel2: "#1C241E",
+    accent: "#59C173",
+    accentContrast: "#101411",
+    proof: "#59C173",
+    heading: "#DDE6DD",
+    text: "#DDE6DD",
+    muted: "#8BA38E",
+    desc: "Quiet charcoal and phosphor"
   },
   {
     id: "gruvbox",
     name: "Gruvbox",
     shortName: "Gruvbox",
     bg: "#282828",
-    panel: "#32302F",
-    panel2: "#3C3836",
-    accent: "#FE8019",
-    accent2: "#FABD2F",
-    proof: "#B8BB26",
-    accentContrast: "#282828",
+    panel: "#302E2C",
+    panel2: "#3A3735",
+    accent: "#D98A3C",
+    accentContrast: "#242220",
+    proof: "#A9B665",
     heading: "#EBDBB2",
     text: "#EBDBB2",
-    muted: "#BDAE93",
-    desc: "Warm Carbon & Amber"
+    muted: "#B8AB93",
+    desc: "Warm carbon and amber"
   }
 ];
 
@@ -224,7 +214,7 @@ export function applyTheme(themeId, options = {}) {
     try {
       localStorage.setItem(STORAGE_KEY, valid);
     } catch {
-      // Ignore storage quota / privacy mode failures
+      // Ignore storage quota or privacy mode failures
     }
   }
 
@@ -250,14 +240,14 @@ function renderThemeCards(container, currentTheme) {
         aria-pressed="${isSelected}"
         aria-label="Apply ${escapeHtml(t.name)} theme"
       >
-        <div class="theme-card-preview" style="background: ${escapeHtml(t.bg)}; border-color: ${escapeHtml(t.accent)}44;">
+        <div class="theme-card-preview" style="background: ${escapeHtml(t.bg)}; border-color: ${escapeHtml(t.heading)}1F;">
           <div class="preview-top-row">
             <span class="preview-chip" style="background: ${escapeHtml(t.accent)}; color: ${escapeHtml(t.accentContrast)};">
-              ${escapeHtml(t.id.toUpperCase())}
+              ${escapeHtml(t.id)}
             </span>
             <span class="preview-dot" style="background: ${escapeHtml(t.proof)};"></span>
           </div>
-          <div class="preview-card-body" style="background: ${escapeHtml(t.panel)}; border: 1px solid ${escapeHtml(t.accent)}33;">
+          <div class="preview-card-body" style="background: ${escapeHtml(t.panel)}; border: 1px solid ${escapeHtml(t.heading)}14;">
             <span class="preview-text-line title" style="background: ${escapeHtml(t.heading)};"></span>
             <span class="preview-text-line subtitle" style="background: ${escapeHtml(t.muted)};"></span>
             <span class="preview-text-line short" style="background: ${escapeHtml(t.accent)};"></span>
@@ -343,11 +333,8 @@ export function initTheme() {
 
   function handleToggle(e) {
     e.stopPropagation();
-    if (isOpen()) {
-      closePicker();
-    } else {
-      openPicker();
-    }
+    if (isOpen()) closePicker();
+    else openPicker();
   }
 
   if (toggleBtn) toggleBtn.addEventListener("click", handleToggle);

@@ -1,6 +1,6 @@
 /**
  * Global Command Palette (⌘K / Ctrl+K)
- * Provides instant keyboard-driven navigation across sections, 16 projects,
+ * Provides keyboard-driven navigation across sections, 16 projects,
  * 3 resume tracks, quick actions, and all 10 themes.
  */
 
@@ -11,7 +11,8 @@ import {
   escapeHtml,
   formatCategoryLabel,
   safeUrl,
-  setBodyScrollLock
+  setBodyScrollLock,
+  trimTrailingPeriod
 } from "./dom-utils.js";
 
 const LOCK_KEY = "cmdk";
@@ -28,15 +29,15 @@ function isEditableElement(el) {
 
 function buildCommands() {
   const navItems = [
-    ["#hero", "Top / Hero & Blueprint", "JUMP"],
-    ["#work", "Flagship Case Studies", "JUMP"],
-    ["#fyp", "Capstone FYP (Litho)", "JUMP"],
-    ["#catalog", "Systems Registry (16 Repos)", "JUMP"],
-    ["#experience", "Experience & Verified Proof", "JUMP"],
-    ["#resume", "Multi-Track ATS Resume Hub", "JUMP"],
-    ["#skills", "Technical Skills Matrix", "JUMP"],
-    ["#terminal", "Interactive CLI Terminal", "JUMP"],
-    ["#contact", "Contact & Direct Inquiry", "JUMP"]
+    ["#hero", "Top and workbench", "Jump"],
+    ["#work", "Selected case studies", "Jump"],
+    ["#fyp", "Capstone FYP (Litho)", "Jump"],
+    ["#catalog", "Systems registry (16 repos)", "Jump"],
+    ["#experience", "Experience and verified proof", "Jump"],
+    ["#resume", "Tailored resumes", "Jump"],
+    ["#skills", "Technical skills matrix", "Jump"],
+    ["#terminal", "Developer terminal", "Jump"],
+    ["#contact", "Contact and direct inquiry", "Jump"]
   ].map(([href, label, kbd]) => ({
     group: "Navigate",
     id: `nav-${href}`,
@@ -54,8 +55,8 @@ function buildCommands() {
   const resumeItems = (Array.isArray(RESUMES_DATA) ? RESUMES_DATA : []).map((track) => ({
     group: "Resumes",
     id: `resume-${track.id}`,
-    label: `Preview ${track.label} Resume`,
-    subtitle: track.bestFor || track.filename,
+    label: `Preview ${trimTrailingPeriod(track.label)} resume`,
+    subtitle: trimTrailingPeriod(track.bestFor || track.filename),
     kbd: "PDF",
     keywords: `cv resume pdf ${track.id} ${track.label} ${track.bestFor || ""}`,
     run: () => {
@@ -69,9 +70,9 @@ function buildCommands() {
   const projectItems = (Array.isArray(PROJECTS_DATA) ? PROJECTS_DATA : []).map((p) => ({
     group: "Projects",
     id: `proj-${p.id}`,
-    label: p.name,
-    subtitle: p.subtitle || formatCategoryLabel(p.category),
-    kbd: p.featured ? "FLAGSHIP" : formatCategoryLabel(p.category).toUpperCase(),
+    label: trimTrailingPeriod(p.name),
+    subtitle: trimTrailingPeriod(p.subtitle || formatCategoryLabel(p.category)),
+    kbd: p.featured ? "Featured" : formatCategoryLabel(p.category),
     keywords: `${p.name} ${p.subtitle || ""} ${p.category} ${(p.tags || []).join(" ")}`,
     run: () => {
       if (typeof window.openProjectModal === "function") {
@@ -83,24 +84,24 @@ function buildCommands() {
 
   const actionItems = [
     {
-      group: "Quick Actions",
+      group: "Quick actions",
       id: "action-copy-email",
-      label: `Copy Email (${PROFILE_INFO.email})`,
+      label: `Copy email (${PROFILE_INFO.email})`,
       subtitle: "Copies directly to clipboard inline",
-      kbd: "COPY",
+      kbd: "Copy",
       keywords: "copy email mail contact abaidullah",
       keepOpen: true,
       run: async (buttonEl) => {
-        await copyWithInlineFeedback(buttonEl, PROFILE_INFO.email, "Copied ✓", 1800);
+        await copyWithInlineFeedback(buttonEl, PROFILE_INFO.email, "Copied", 1800);
         return false;
       }
     },
     {
-      group: "Quick Actions",
+      group: "Quick actions",
       id: "action-github",
-      label: "Open GitHub Profile",
+      label: "Open GitHub profile",
       subtitle: PROFILE_INFO.github,
-      kbd: "↗",
+      kbd: "Open",
       keywords: "github profile code repos open source",
       run: () => {
         window.open(safeUrl(PROFILE_INFO.github), "_blank", "noopener,noreferrer");
@@ -108,11 +109,11 @@ function buildCommands() {
       }
     },
     {
-      group: "Quick Actions",
+      group: "Quick actions",
       id: "action-linkedin",
-      label: "Open LinkedIn Profile",
+      label: "Open LinkedIn profile",
       subtitle: PROFILE_INFO.linkedin,
-      kbd: "↗",
+      kbd: "Open",
       keywords: "linkedin profile network recruiter",
       run: () => {
         window.open(safeUrl(PROFILE_INFO.linkedin), "_blank", "noopener,noreferrer");
@@ -120,10 +121,10 @@ function buildCommands() {
       }
     },
     {
-      group: "Quick Actions",
+      group: "Quick actions",
       id: "action-theme-picker",
-      label: "Open Theme Swatch Picker",
-      subtitle: "Compare all 10 Obsidian Foundry & dev palettes",
+      label: "Open theme picker",
+      subtitle: "Compare all 10 graphite, paper, and IDE palettes",
       kbd: "UI",
       keywords: "theme picker colors palette appearance",
       run: () => {
@@ -140,7 +141,7 @@ function buildCommands() {
     id: `theme-${t.id}`,
     label: `Theme: ${t.name}`,
     subtitle: t.desc,
-    kbd: getCurrentTheme() === t.id ? "ACTIVE" : "SET",
+    kbd: getCurrentTheme() === t.id ? "Active" : "Set",
     keywords: `theme color palette switch ${t.id} ${t.name} ${t.desc}`,
     run: () => {
       applyTheme(t.id);
@@ -183,7 +184,7 @@ export function initCommandPalette() {
     }
 
     if (filteredItems.length === 0) {
-      results.innerHTML = `<div class="cmdk-empty">No matching commands for “${escapeHtml(input.value)}”.</div>`;
+      results.innerHTML = `<div class="cmdk-empty">No matching commands for “${escapeHtml(input.value)}”</div>`;
       return;
     }
 
@@ -207,7 +208,7 @@ export function initCommandPalette() {
             <strong>${escapeHtml(item.label)}</strong>
             ${item.subtitle ? `<small>${escapeHtml(item.subtitle)}</small>` : ""}
           </span>
-          <span class="cmdk-kbd">${escapeHtml(item.kbd || "↵")}</span>
+          <span class="cmdk-kbd">${escapeHtml(item.kbd || "Enter")}</span>
         </button>
       `);
     });

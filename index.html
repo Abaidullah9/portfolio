@@ -3,30 +3,30 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#08090D" />
-  <title>Abaid Ullah Bhatti — Backend, Full-Stack &amp; Systems Engineer</title>
-  <meta name="description" content="Engineering portfolio of Abaid Ullah Bhatti — CS undergrad at UET Lahore, Compiler Lead on Litho (FYP), and builder of PaySplit Ledger, Humify HR &amp; Payroll, and Shop.co." />
+  <meta name="theme-color" content="#141415" />
+  <title>Abaid Ullah Bhatti — Ledgers, compilers, and production APIs</title>
+  <meta name="description" content="Engineering dossier of Abaid Ullah Bhatti — CS undergraduate at UET Lahore, compiler lead on Litho (FYP), and builder of PaySplit Ledger, Humify, and Shop.co." />
 
   <!-- Open Graph / Twitter -->
   <link rel="canonical" href="https://abaid-ullah-portfolio.onrender.com/" />
   <meta property="og:url" content="https://abaid-ullah-portfolio.onrender.com/" />
   <meta property="og:site_name" content="Abaid Ullah Bhatti" />
-  <meta property="og:title" content="Abaid Ullah Bhatti — Backend, Full-Stack &amp; Systems Engineer" />
-  <meta property="og:description" content="Production systems built to hold up under load: PaySplit Ledger, Litho Publishing Ecosystem (FYP), Humify HR &amp; Payroll, and Shop.co. UET Lahore." />
+  <meta property="og:title" content="Abaid Ullah Bhatti — Ledgers, compilers, and production APIs" />
+  <meta property="og:description" content="Double-entry financial ledgers, a Markdown-to-LaTeX compiler, and multi-tenant APIs by Abaid Ullah Bhatti at UET Lahore." />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="/profile.png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Abaid Ullah Bhatti — Backend, Full-Stack &amp; Systems Engineer" />
-  <meta name="twitter:description" content="PaySplit Ledger, Litho FYP, Humify, and Shop.co — 930+ automated tests across distributed backend, web, compiler, and mobile systems." />
+  <meta name="twitter:title" content="Abaid Ullah Bhatti — Ledgers, compilers, and production APIs" />
+  <meta name="twitter:description" content="PaySplit Ledger, Litho FYP, Humify, and Shop.co — 930+ automated tests across backend, web, compiler, and mobile systems." />
   <meta name="twitter:image" content="/profile.png" />
 
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="/profile.png" />
 
-  <!-- Fonts: Bricolage Grotesque, Plus Jakarta Sans, JetBrains Mono -->
+  <!-- Fonts: Geist and Geist Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@400;500;600&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="/src/styles/litho-design-system.css" />
 
@@ -42,63 +42,58 @@
 <body>
   <a class="skip-link" href="#work">Skip to selected work</a>
 
-  <!-- Site Header -->
+  <!-- Site header (60px quiet chrome) -->
   <header id="site-header" class="site-header">
     <div class="container header-inner">
       <a class="brand-link" href="#hero" aria-label="Abaid Ullah Bhatti — Back to top">
         <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 28 28" width="22" height="22" fill="none" aria-hidden="true">
-            <rect x="2" y="2" width="24" height="24" rx="6" stroke="currentColor" stroke-width="1.75" />
-            <path d="M14 7.5L8.25 20.5h2.6l1.2-2.9h3.9l1.2 2.9h2.6L14 7.5zm0 4.3l1.25 3.2h-2.5L14 11.8z" fill="currentColor" />
-            <circle cx="21.5" cy="6.5" r="1.75" class="brand-mark-accent" fill="var(--accent)" />
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2.5" y="2.5" width="19" height="19" rx="4" />
+            <path d="M12 7l-4.5 10M12 7l4.5 10M9.2 14h5.6" stroke-linecap="round" />
+            <line x1="8" y1="19" x2="16" y2="19" stroke="var(--accent)" stroke-width="1.75" stroke-linecap="round" />
           </svg>
         </span>
-        <span class="brand-text">ABAID ULLAH</span>
+        <span class="brand-text">Abaid Ullah</span>
       </a>
 
       <nav class="header-nav" aria-label="Primary navigation">
         <a class="nav-link" href="#work">Work</a>
-        <a class="nav-link" href="#fyp">FYP</a>
         <a class="nav-link" href="#catalog">Registry</a>
         <a class="nav-link" href="#experience">Experience</a>
-        <a class="nav-link" href="#resume">Resume</a>
-        <a class="nav-link" href="#terminal">Terminal</a>
+        <a class="nav-link" href="#resume">Resumes</a>
         <a class="nav-link" href="#contact">Contact</a>
       </nav>
 
       <div class="header-actions">
         <button id="cmdk-open-btn" class="cmdk-trigger" type="button" aria-label="Open command palette" aria-haspopup="dialog" aria-controls="cmdk-dialog">
-          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="11" cy="11" r="7"></circle>
             <path d="m20 20-3.5-3.5"></path>
           </svg>
           <span class="cmdk-trigger-label">Search</span>
-          <kbd class="cmdk-kbd">⌘K</kbd>
+          <span class="kbd-pair" aria-hidden="true">
+            <kbd class="cmdk-kbd">⌘</kbd><kbd class="cmdk-kbd">K</kbd>
+          </span>
         </button>
 
         <button id="theme-toggle-btn" class="theme-toggle" type="button" aria-label="Choose color theme" aria-expanded="false" aria-haspopup="dialog" aria-controls="theme-picker">
-          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M12 3a9 9 0 1 0 0 18c1.2 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.2 0-1 .9-1.8 2-1.8H17a4 4 0 0 0 4-4c0-4.4-4-7.7-9-7.7Z"></path>
-            <circle cx="7.5" cy="11" r="1" fill="currentColor"></circle>
-            <circle cx="10.5" cy="7.2" r="1" fill="currentColor"></circle>
-            <circle cx="15" cy="7.8" r="1" fill="currentColor"></circle>
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="M12 3a9 9 0 0 0 0 18V3z" fill="currentColor" fill-opacity="0.18"></path>
           </svg>
           <span id="theme-label">Dark</span>
         </button>
 
         <div class="mobile-header-actions">
           <button id="mobile-theme-toggle-btn" class="theme-toggle mobile-theme-btn" type="button" aria-label="Choose color theme" aria-expanded="false" aria-haspopup="dialog" aria-controls="theme-picker">
-            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M12 3a9 9 0 1 0 0 18c1.2 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.2 0-1 .9-1.8 2-1.8H17a4 4 0 0 0 4-4c0-4.4-4-7.7-9-7.7Z"></path>
-              <circle cx="7.5" cy="11" r="1" fill="currentColor"></circle>
-              <circle cx="10.5" cy="7.2" r="1" fill="currentColor"></circle>
-              <circle cx="15" cy="7.8" r="1" fill="currentColor"></circle>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"></circle>
+              <path d="M12 3a9 9 0 0 0 0 18V3z" fill="currentColor" fill-opacity="0.18"></path>
             </svg>
-            <span id="mobile-theme-label">Theme</span>
+            <span id="mobile-theme-label">Dark</span>
           </button>
 
           <button id="mobile-menu-toggle" class="mobile-menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav-drawer">
-            <span class="hamburger-bar" aria-hidden="true"></span>
             <span class="hamburger-bar" aria-hidden="true"></span>
             <span class="hamburger-bar" aria-hidden="true"></span>
           </button>
@@ -107,129 +102,96 @@
     </div>
   </header>
 
-  <!-- Mobile Navigation Drawer -->
+  <!-- Mobile navigation drawer -->
   <div id="mobile-nav-backdrop" class="mobile-nav-backdrop" aria-hidden="true"></div>
   <aside id="mobile-nav-drawer" class="mobile-nav-drawer" aria-label="Mobile navigation" aria-hidden="true">
     <div class="mobile-nav-head">
-      <span class="mobile-nav-brand">ABAID ULLAH</span>
+      <span class="mobile-nav-brand">Abaid Ullah</span>
       <button id="mobile-nav-close" class="btn-icon mobile-nav-close" type="button" aria-label="Close navigation menu">
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
           <path d="M18 6 6 18M6 6l12 12"></path>
         </svg>
       </button>
     </div>
 
-    <div class="mobile-nav-status">
-      <span class="availability-dot" aria-hidden="true"></span>
-      <span>Available · Lahore / Remote</span>
-    </div>
+    <p class="mobile-nav-status">Lahore · Open to software engineering roles</p>
 
     <nav class="mobile-nav-links" aria-label="Mobile section navigation">
-      <a class="mobile-nav-link" href="#work"><span class="mobile-nav-num">01</span><span>Selected Work</span><span aria-hidden="true">→</span></a>
-      <a class="mobile-nav-link" href="#fyp"><span class="mobile-nav-num">02</span><span>Litho FYP</span><span aria-hidden="true">→</span></a>
-      <a class="mobile-nav-link" href="#catalog"><span class="mobile-nav-num">03</span><span>Systems Registry</span><span aria-hidden="true">→</span></a>
-      <a class="mobile-nav-link" href="#experience"><span class="mobile-nav-num">04</span><span>Experience &amp; Certs</span><span aria-hidden="true">→</span></a>
-      <a class="mobile-nav-link" href="#resume"><span class="mobile-nav-num">05</span><span>Resume Hub</span><span aria-hidden="true">→</span></a>
-      <a class="mobile-nav-link" href="#skills"><span class="mobile-nav-num">06</span><span>Skills Matrix</span><span aria-hidden="true">→</span></a>
-      <a class="mobile-nav-link" href="#terminal"><span class="mobile-nav-num">07</span><span>CLI Terminal</span><span aria-hidden="true">→</span></a>
-      <a class="mobile-nav-link" href="#contact"><span class="mobile-nav-num">08</span><span>Contact</span><span aria-hidden="true">→</span></a>
+      <a class="mobile-nav-link" href="#work"><span class="mobile-nav-num">01</span><span>Selected work</span></a>
+      <a class="mobile-nav-link" href="#fyp"><span class="mobile-nav-num">02</span><span>Litho FYP</span></a>
+      <a class="mobile-nav-link" href="#catalog"><span class="mobile-nav-num">03</span><span>Systems registry</span></a>
+      <a class="mobile-nav-link" href="#experience"><span class="mobile-nav-num">04</span><span>Experience and certs</span></a>
+      <a class="mobile-nav-link" href="#resume"><span class="mobile-nav-num">05</span><span>Resumes</span></a>
+      <a class="mobile-nav-link" href="#skills"><span class="mobile-nav-num">06</span><span>Technical skills</span></a>
+      <a class="mobile-nav-link" href="#terminal"><span class="mobile-nav-num">07</span><span>Terminal</span></a>
+      <a class="mobile-nav-link" href="#contact"><span class="mobile-nav-num">08</span><span>Contact</span></a>
     </nav>
 
     <div class="mobile-nav-footer">
       <button id="mobile-resume-trigger" class="btn btn-primary" type="button" onclick="window.openResumeModal && window.openResumeModal('fullstack')">
-        Inspect Tailored CV
+        Inspect resumes
       </button>
       <button id="mobile-cmdk-trigger" class="btn btn-secondary" type="button" onclick="window.closeMobileNav && window.closeMobileNav(); window.openCommandPalette && window.openCommandPalette()">
-        Command Palette <kbd class="cmdk-kbd">⌘K</kbd>
+        <span>Command palette</span>
+        <span class="kbd-pair" aria-hidden="true"><kbd class="cmdk-kbd">⌘</kbd><kbd class="cmdk-kbd">K</kbd></span>
       </button>
       <div class="mobile-nav-socials">
-        <a class="btn btn-ghost btn-sm" href="https://github.com/Abaidullah9" target="_blank" rel="noreferrer">GitHub ↗</a>
-        <a class="btn btn-ghost btn-sm" href="https://www.linkedin.com/in/abaidullah-bhatti-579b98290" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+        <a class="btn btn-ghost btn-sm" href="https://github.com/Abaidullah9" target="_blank" rel="noreferrer">GitHub</a>
+        <a class="btn btn-ghost btn-sm" href="https://www.linkedin.com/in/abaidullah-bhatti-579b98290" target="_blank" rel="noreferrer">LinkedIn</a>
       </div>
     </div>
   </aside>
 
   <main id="main-content">
-    <!-- Hero Section -->
+    <!-- Hero: Asymmetric copy + Interactive product proof workbench -->
     <section id="hero" class="hero-section">
       <div class="container hero-grid">
         <div class="hero-copy">
           <div class="hero-portrait-row">
-            <img class="hero-avatar" src="/profile.png" alt="Abaid Ullah Bhatti" width="44" height="44" decoding="async" fetchpriority="high" />
-            <div class="availability-pill">
-              <span class="availability-dot" aria-hidden="true"></span>
-              <span>Available for SWE / Backend / Full-Stack Roles · Lahore / Remote</span>
-            </div>
+            <img class="hero-avatar" src="/profile.png" alt="Abaid Ullah Bhatti" width="32" height="32" decoding="async" fetchpriority="high" />
+            <p class="hero-identity-text">Abaid Ullah Bhatti · Lahore · Open to software engineering roles</p>
           </div>
 
-          <h1 class="hero-title">I engineer production systems that hold up under load.</h1>
+          <h1 class="hero-title">Ledgers, compilers, and production APIs</h1>
 
           <p class="hero-lead">
-            B.S. Computer Science at <strong>UET Lahore</strong> (7th Sem · CGPA 3.351/4.00) and former SWE Intern at <strong>Quaid Ventures</strong> and <strong>Tracking</strong>. Compiler Lead on <strong>Litho (FYP)</strong>, shipping financial ledgers (<strong>PaySplit</strong>), multi-tenant payroll (<strong>Humify</strong>), and commerce backends (<strong>Shop.co</strong>).
+            Computer science undergraduate at UET Lahore (CGPA 3.351) and former intern at Quaid Ventures and Tracking. Compiler lead on Litho (FYP) and builder of PaySplit Ledger, Humify, and Shop.co.
           </p>
 
           <div class="hero-cta-row">
-            <a class="btn btn-primary" href="#work">
-              Explore Case Studies <span aria-hidden="true">↓</span>
-            </a>
-            <button class="btn btn-secondary" type="button" onclick="window.openResumeModal('fullstack')">
-              Inspect Tailored CV
-            </button>
-            <button class="btn btn-ghost copy-btn" type="button" data-copy="abaidullah99999@gmail.com" aria-label="Copy email address abaidullah99999@gmail.com">
-              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-              </svg>
-              <span>abaidullah99999@gmail.com</span>
-            </button>
-            <div class="hero-socials">
-              <a class="btn-icon" href="https://github.com/Abaidullah9" target="_blank" rel="noreferrer" aria-label="GitHub profile">
-                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
-                  <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"></path>
-                </svg>
-              </a>
-              <a class="btn-icon" href="https://www.linkedin.com/in/abaidullah-bhatti-579b98290" target="_blank" rel="noreferrer" aria-label="LinkedIn profile">
-                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
-                  <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"></path>
-                </svg>
-              </a>
-            </div>
+            <a class="btn btn-primary" href="#work">View selected work</a>
+            <button class="btn btn-secondary" type="button" onclick="window.openResumeModal('fullstack')">Inspect resumes</button>
           </div>
 
-          <div class="hero-metrics-strip" id="hero-metrics-strip" aria-label="Verified engineering proof metrics">
+          <div class="hero-metrics-strip" id="hero-metrics-strip" aria-label="Verified engineering metrics">
             <div class="proof-metric-card">
               <span class="proof-metric-val">930+</span>
-              <span class="proof-metric-label">Automated Tests</span>
+              <span class="proof-metric-label">Automated tests</span>
               <span class="proof-metric-detail">447 PaySplit · 380 Humify · 105 HomeLedger</span>
             </div>
             <div class="proof-metric-card">
               <span class="proof-metric-val">4</span>
-              <span class="proof-metric-label">Live Deployments</span>
+              <span class="proof-metric-label">Live deployments</span>
               <span class="proof-metric-detail">PaySplit · Litho · Shop.co · AMS</span>
             </div>
             <div class="proof-metric-card">
               <span class="proof-metric-val">3</span>
-              <span class="proof-metric-label">Verified Credentials</span>
+              <span class="proof-metric-label">Verified credentials</span>
               <span class="proof-metric-detail">Quaid Ventures · Tracking · Pak Angels</span>
             </div>
             <div class="proof-metric-card">
               <span class="proof-metric-val">24+</span>
-              <span class="proof-metric-label">Open-Source Repos</span>
-              <span class="proof-metric-detail">Full-stack, systems, AI &amp; mobile</span>
+              <span class="proof-metric-label">Open-source repos</span>
+              <span class="proof-metric-detail">Full-stack, systems, AI, and mobile</span>
             </div>
           </div>
         </div>
 
-        <!-- Interactive Live System Blueprint Inspector -->
+        <!-- Interactive product proof workbench -->
         <div class="hero-visual">
-          <div id="blueprint-card" class="blueprint-card">
-            <canvas id="hero-ray-canvas" class="blueprint-canvas" aria-hidden="true"></canvas>
+          <div id="blueprint-card" class="blueprint-card workbench-card" aria-label="Interactive product proof workbench">
             <div class="blueprint-head">
-              <span class="blueprint-label">
-                <span class="blueprint-live-dot" aria-hidden="true"></span>
-                <span>LIVE SYSTEM BLUEPRINT</span>
-              </span>
-              <div id="blueprint-tabs" class="blueprint-tabs" role="tablist" aria-label="Architecture blueprints"></div>
+              <div id="blueprint-tabs" class="blueprint-tabs" role="tablist" aria-label="Workbench artifacts"></div>
             </div>
             <div id="blueprint-stage" class="blueprint-stage" role="tabpanel" aria-live="polite"></div>
             <div id="blueprint-meta" class="blueprint-meta"></div>
@@ -240,96 +202,101 @@
       </div>
     </section>
 
-    <!-- Recruiter 60-Second Role Lens Strip -->
-    <section class="role-lens-section" aria-label="Recruiter role lens filter">
+    <!-- Role lens strip -->
+    <section class="role-lens-section" aria-label="Filter portfolio by target role">
       <div class="container role-lens-wrap">
-        <span class="role-lens-label">60s Role Lens</span>
-        <div id="role-lens-bar" class="role-lens-bar" role="group" aria-label="Filter portfolio by target role"></div>
-        <button id="role-lens-resume-cta" type="button" class="btn btn-secondary btn-sm">Preview Tailored CV</button>
+        <span class="role-lens-label">Role lens</span>
+        <div id="role-lens-bar" class="role-lens-bar" role="group" aria-label="Target role filters"></div>
+        <button id="role-lens-resume-cta" type="button" class="btn btn-secondary btn-sm">Preview resume</button>
       </div>
     </section>
 
-    <!-- Flagship Case Studies -->
+    <!-- Selected work (editorial hairline rows) -->
     <section id="work" class="section">
       <div class="container">
         <div class="section-head">
           <div>
-            <span class="section-eyebrow">Selected Systems</span>
-            <h2 class="section-title">Flagship Case Studies</h2>
-            <p class="section-sub">Problem, architectural invariants, and verified production impact.</p>
+            <h2 class="section-title">Selected work</h2>
+            <p class="section-sub">Case studies structured around problem, architecture, and verified impact</p>
           </div>
-          <a class="section-link" href="#catalog">Browse all 16 systems <span aria-hidden="true">→</span></a>
+          <a class="section-link" href="#catalog">View all 16 systems</a>
         </div>
 
         <div id="flagship-grid" class="flagship-grid"></div>
       </div>
     </section>
 
-    <!-- Capstone FYP Deep-Dive: Litho -->
+    <!-- Capstone FYP: Litho publishing ecosystem -->
     <section id="fyp" class="section">
       <div class="container">
         <div class="section-head">
           <div>
-            <span class="section-eyebrow">Capstone Engineering · UET Lahore</span>
-            <h2 class="section-title">Litho Publishing Ecosystem</h2>
-            <p class="section-sub">Template-driven Markdown-to-LaTeX publishing with lossless XMP source recovery.</p>
+            <h2 class="section-title">Litho publishing ecosystem</h2>
+            <p class="section-sub">Template-driven Markdown-to-LaTeX publishing with XMP source recovery</p>
           </div>
-          <span class="section-meta">Dept. of Computer Science · 2023–2027</span>
+          <span class="section-meta">UET Lahore · 2023–2027</span>
         </div>
 
         <div class="fyp-shell">
           <div class="fyp-top">
-            <span class="badge badge-proof">Compiler &amp; LaTeX Backend Engine Lead</span>
+            <span class="fyp-role-meta">Compiler and LaTeX backend lead</span>
             <div class="fyp-links">
-              <a class="btn btn-primary btn-sm" href="https://lithomd.tech" target="_blank" rel="noreferrer">lithomd.tech <span aria-hidden="true">↗</span></a>
-              <a class="btn btn-secondary btn-sm" href="https://lithomd.tech/marketplace" target="_blank" rel="noreferrer">lithomd.tech/marketplace <span aria-hidden="true">↗</span></a>
-              <a class="btn btn-ghost btn-sm" href="https://github.com/litho-md/litho" target="_blank" rel="noreferrer">litho-md/litho <span aria-hidden="true">↗</span></a>
-              <a class="btn btn-ghost btn-sm" href="https://github.com/litho-md/litho-web" target="_blank" rel="noreferrer">litho-md/litho-web <span aria-hidden="true">↗</span></a>
+              <a class="btn btn-primary btn-sm" href="https://lithomd.tech" target="_blank" rel="noreferrer">
+                <span>lithomd.tech</span>
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg>
+              </a>
+              <a class="btn btn-secondary btn-sm" href="https://lithomd.tech/marketplace" target="_blank" rel="noreferrer">
+                <span>lithomd.tech/marketplace</span>
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg>
+              </a>
+              <a class="btn btn-ghost btn-sm" href="https://github.com/litho-md/litho" target="_blank" rel="noreferrer">litho-md/litho</a>
+              <a class="btn btn-ghost btn-sm" href="https://github.com/litho-md/litho-web" target="_blank" rel="noreferrer">litho-md/litho-web</a>
             </div>
           </div>
 
           <p class="fyp-lead">
-            Authors write extended CommonMark Markdown. A shared Python interpreter powering CLI, FastAPI, and MCP parses the AST, binds it to versioned LaTeX templates via formal schemas, compiles through a trimmed Tectonic TeX fork, and embeds the original source inside the PDF&rsquo;s XMP metadata for lossless round-trip recovery.
+            Authors write extended CommonMark Markdown. A shared Python interpreter powering CLI, FastAPI, and MCP parses the AST, binds it to versioned LaTeX templates via formal schemas, compiles through a trimmed Tectonic TeX fork, and embeds the original source inside the PDF XMP metadata for lossless round-trip recovery.
           </p>
 
-          <h3 class="subsection-heading">Direct Engineering Ownership</h3>
+          <h3 class="subsection-heading">Direct engineering ownership</h3>
           <div id="fyp-ownership-grid" class="fyp-ownership-grid"></div>
 
-          <h3 class="subsection-heading">Ecosystem Team &amp; Responsibilities</h3>
+          <h3 class="subsection-heading">Team and responsibilities</h3>
           <div id="fyp-team-grid" class="fyp-team-grid"></div>
         </div>
       </div>
     </section>
 
-    <!-- 16-Project Verified Systems Registry -->
+    <!-- 16-project systems registry -->
     <section id="catalog" class="section">
       <div class="container">
         <div class="section-head">
           <div>
-            <span class="section-eyebrow">Verified Registry</span>
-            <h2 class="section-title">Systems &amp; Repositories</h2>
-            <p class="section-sub">Full-stack platforms, distributed backends, compilers, AI workflows, and offline-first mobile apps.</p>
+            <h2 class="section-title">Systems registry</h2>
+            <p class="section-sub">Sixteen verified repositories across backend, web, systems, AI, and mobile</p>
           </div>
-          <p class="catalog-count"><strong id="catalog-count">16</strong> systems indexed</p>
+          <p class="catalog-count"><strong id="catalog-count">16</strong> systems</p>
         </div>
 
         <div class="catalog-toolbar">
           <div class="catalog-search-wrap">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <circle cx="11" cy="11" r="7"></circle>
               <path d="m20 20-3.5-3.5"></path>
             </svg>
-            <input id="catalog-search" class="catalog-search" type="search" placeholder="Search ⌘K, keyword, or stack (kafka, prisma, flutter, rag)..." autocomplete="off" spellcheck="false" aria-label="Search engineering projects" />
-            <kbd class="cmdk-kbd search-kbd" aria-hidden="true">⌘K</kbd>
+            <input id="catalog-search" class="catalog-search" type="search" placeholder="Search" autocomplete="off" spellcheck="false" aria-label="Search engineering projects" />
+            <span class="kbd-pair search-kbd" aria-hidden="true">
+              <kbd class="cmdk-kbd">⌘</kbd><kbd class="cmdk-kbd">K</kbd>
+            </span>
           </div>
 
           <div class="catalog-toolbar-controls">
             <label class="catalog-sort-label" for="catalog-sort">
               <span class="sr-only">Sort projects</span>
               <select id="catalog-sort" class="catalog-sort">
-                <option value="featured">Featured First</option>
-                <option value="updated">Recently Updated</option>
-                <option value="name">Name (A–Z)</option>
+                <option value="featured">Featured first</option>
+                <option value="updated">Recently updated</option>
+                <option value="name">Name A–Z</option>
                 <option value="complexity">Complexity</option>
               </select>
             </label>
@@ -343,7 +310,7 @@
 
         <div id="category-pills" class="category-pills" role="group" aria-label="Filter projects by category">
           <button class="cat-pill is-active" type="button" data-category="all" aria-pressed="true">All</button>
-          <button class="cat-pill" type="button" data-category="fullstack" aria-pressed="false">Full-Stack</button>
+          <button class="cat-pill" type="button" data-category="fullstack" aria-pressed="false">Full-stack</button>
           <button class="cat-pill" type="button" data-category="backend" aria-pressed="false">Backend</button>
           <button class="cat-pill" type="button" data-category="systems" aria-pressed="false">Systems</button>
           <button class="cat-pill" type="button" data-category="ai" aria-pressed="false">AI</button>
@@ -359,30 +326,29 @@
       </div>
     </section>
 
-    <!-- Verified Experience, Credentials & Education -->
+    <!-- Experience, credentials, and education -->
     <section id="experience" class="section">
       <div class="container">
         <div class="section-head">
           <div>
-            <span class="section-eyebrow">Proof Vault</span>
-            <h2 class="section-title">Experience, Credentials &amp; Education</h2>
-            <p class="section-sub">Industry internships with verifiable letters, technical awards, and academic standing.</p>
+            <h2 class="section-title">Experience and credentials</h2>
+            <p class="section-sub">Industry internships with signed letters, technical awards, and education</p>
           </div>
         </div>
 
-        <h3 class="subsection-heading">Experience Timeline</h3>
+        <h3 class="subsection-heading">Experience timeline</h3>
         <div id="experience-timeline" class="experience-timeline"></div>
 
-        <h3 class="subsection-heading">Verified Certificates &amp; Letters</h3>
+        <h3 class="subsection-heading">Verified certificates and letters</h3>
         <div id="verified-credentials-grid" class="credentials-grid"></div>
 
-        <h3 class="subsection-heading">Education &amp; Leadership</h3>
+        <h3 class="subsection-heading">Education and leadership</h3>
         <div class="edu-grid">
           <article class="info-card">
             <div class="education-card-head">
               <div>
-                <h4 class="education-school">University of Engineering and Technology (UET), Lahore</h4>
-                <p class="education-degree">B.S. in Computer Science · 7th Semester</p>
+                <h4 class="education-school">University of Engineering and Technology, Lahore</h4>
+                <p class="education-degree">B.S. in Computer Science · 7th semester</p>
               </div>
               <span class="education-period">2023 – Expected 2027</span>
             </div>
@@ -392,21 +358,21 @@
               <span class="badge badge-cat">PM Merit Laptop Scheme</span>
             </div>
             <p class="education-coursework">
-              Core Coursework: Data Structures &amp; Algorithms, Object-Oriented Programming, Database Systems, Operating Systems, Computer Networks, Compiler Construction, Software Engineering.
+              Data Structures and Algorithms · Object-Oriented Programming · Database Systems · Operating Systems · Computer Networks · Compiler Construction · Software Engineering
             </p>
           </article>
 
           <article class="info-card">
             <div class="education-card-head">
               <div>
-                <h4 class="education-school">Leadership &amp; Community</h4>
-                <p class="education-degree">Departmental &amp; Volunteer Service</p>
+                <h4 class="education-school">Leadership and community</h4>
+                <p class="education-degree">Departmental and volunteer service</p>
               </div>
               <span class="education-period">2023 – Present</span>
             </div>
             <ul class="leadership-list">
               <li>
-                <strong>UET ACM Student Chapter — Event Management Coordinator:</strong> Organized programming contests, hackathons, workshops, and seminars serving <strong>300+</strong> Computer Science students.
+                <strong>UET ACM Student Chapter — Event Management Coordinator:</strong> Organized programming contests, hackathons, workshops, and seminars serving 300+ computer science students.
               </li>
               <li>
                 <strong>Kaar-e-Kamal Welfare — Volunteer:</strong> Supported student-led community welfare drives and relief coordination in Muridke.
@@ -417,14 +383,13 @@
       </div>
     </section>
 
-    <!-- Multi-Track ATS Resume Hub -->
+    <!-- Multi-track resume hub (3-row structured list) -->
     <section id="resume" class="section">
       <div class="container">
         <div class="section-head">
           <div>
-            <span class="section-eyebrow">ATS-Ready Tracks</span>
-            <h2 class="section-title">Resume Hub</h2>
-            <p class="section-sub">Select the CV tailored to your role — preview inline or download directly.</p>
+            <h2 class="section-title">Resumes</h2>
+            <p class="section-sub">Select the track tailored to your role — preview inline or download directly</p>
           </div>
         </div>
 
@@ -432,14 +397,13 @@
       </div>
     </section>
 
-    <!-- Technical Skills Matrix -->
+    <!-- Technical skills (2-column definition grid) -->
     <section id="skills" class="section">
       <div class="container">
         <div class="section-head">
           <div>
-            <span class="section-eyebrow">Engineering Stack</span>
-            <h2 class="section-title">Technical Skills Matrix</h2>
-            <p class="section-sub">Languages, frameworks, databases, and systems tooling verified across shipped repos.</p>
+            <h2 class="section-title">Technical skills</h2>
+            <p class="section-sub">Technologies verified across shipped repositories</p>
           </div>
         </div>
 
@@ -447,33 +411,32 @@
       </div>
     </section>
 
-    <!-- Interactive CLI Terminal -->
+    <!-- Interactive CLI terminal -->
     <section id="terminal" class="section">
       <div class="container">
         <div class="section-head">
           <div>
-            <span class="section-eyebrow">Interactive Console</span>
-            <h2 class="section-title">Developer Terminal</h2>
-            <p class="section-sub">Inspect architecture specs, stats, themes, or tailored CVs from the keyboard.</p>
+            <h2 class="section-title">Terminal</h2>
+            <p class="section-sub">Inspect case studies, metrics, themes, or resumes by command</p>
           </div>
         </div>
 
         <div class="terminal-window">
           <div class="terminal-chrome">
             <div class="terminal-dots" aria-hidden="true">
-              <span class="terminal-dot terminal-dot--red"></span>
-              <span class="terminal-dot terminal-dot--amber"></span>
-              <span class="terminal-dot terminal-dot--green"></span>
+              <span class="terminal-dot"></span>
+              <span class="terminal-dot"></span>
+              <span class="terminal-dot"></span>
             </div>
-            <span class="terminal-title">guest@foundry — engineering-cli</span>
-            <span class="terminal-hint">↑↓ history · Enter to run</span>
+            <span class="terminal-title">guest@portfolio</span>
+            <span class="terminal-hint">Up/down history · Enter to run</span>
           </div>
 
           <div id="terminal-output" class="terminal-output" role="log" aria-live="polite" aria-label="Terminal output"></div>
 
           <form id="terminal-form" class="terminal-form" autocomplete="off">
-            <label class="terminal-prompt" for="terminal-input">guest@foundry:~$</label>
-            <input id="terminal-input" class="terminal-input" type="text" autocomplete="off" spellcheck="false" autocapitalize="none" placeholder="type 'help', 'paysplit', 'stats', or 'cv --fullstack'..." aria-label="Terminal command input" />
+            <label class="terminal-prompt" for="terminal-input">guest@portfolio:~$</label>
+            <input id="terminal-input" class="terminal-input" type="text" autocomplete="off" spellcheck="false" autocapitalize="none" placeholder="Type help, paysplit, stats, or cv --fullstack" aria-label="Terminal command input" />
           </form>
 
           <div id="terminal-chips" class="terminal-chips" aria-label="Quick terminal commands">
@@ -490,14 +453,13 @@
       </div>
     </section>
 
-    <!-- Direct Contact -->
+    <!-- Contact -->
     <section id="contact" class="section">
       <div class="container">
         <div class="section-head">
           <div>
-            <span class="section-eyebrow">Direct Contact</span>
-            <h2 class="section-title">Start a Conversation</h2>
-            <p class="section-sub">Hiring for SWE, backend, full-stack, AI, or mobile roles? Reach out directly.</p>
+            <h2 class="section-title">Contact</h2>
+            <p class="section-sub">Open to software, backend, full-stack, AI, and mobile roles in Lahore or remote</p>
           </div>
         </div>
 
@@ -507,12 +469,12 @@
               <img class="contact-avatar" src="/avatar.png" alt="Abaid Ullah Bhatti" width="56" height="56" loading="lazy" decoding="async" />
               <div>
                 <h3 class="contact-name">Abaid Ullah Bhatti</h3>
-                <p class="contact-role">SWE · Backend · Full-Stack · Lahore, Pakistan</p>
+                <p class="contact-role">Software engineer · Lahore, Pakistan</p>
               </div>
             </div>
 
             <p class="contact-note">
-              Available for full-time engineering roles, internships, and select production builds. Fastest response via email.
+              Available for full-time engineering roles, internships, and select builds. Fastest response is via email.
             </p>
 
             <div class="contact-rows">
@@ -537,7 +499,7 @@
                   <span class="contact-row-label">GitHub</span>
                   <span class="contact-row-value">@Abaidullah9</span>
                 </div>
-                <a class="btn btn-ghost btn-sm" href="https://github.com/Abaidullah9" target="_blank" rel="noreferrer">Open ↗</a>
+                <a class="btn btn-ghost btn-sm" href="https://github.com/Abaidullah9" target="_blank" rel="noreferrer">Open</a>
               </div>
 
               <div class="contact-row">
@@ -545,40 +507,40 @@
                   <span class="contact-row-label">LinkedIn</span>
                   <span class="contact-row-value">abaidullah-bhatti</span>
                 </div>
-                <a class="btn btn-ghost btn-sm" href="https://www.linkedin.com/in/abaidullah-bhatti-579b98290" target="_blank" rel="noreferrer">Open ↗</a>
+                <a class="btn btn-ghost btn-sm" href="https://www.linkedin.com/in/abaidullah-bhatti-579b98290" target="_blank" rel="noreferrer">Open</a>
               </div>
             </div>
           </div>
 
           <form id="contact-form" class="contact-form">
             <div class="form-field">
-              <label class="form-label" for="contact-name">Your Name</label>
-              <input id="contact-name" class="form-input" name="name" type="text" required autocomplete="name" placeholder="e.g. Sarah Jenkins" />
+              <label class="form-label" for="contact-name">Your name</label>
+              <input id="contact-name" class="form-input" name="name" type="text" required autocomplete="name" placeholder="Sarah Jenkins" />
             </div>
 
             <div class="form-field">
-              <label class="form-label" for="contact-email">Work Email</label>
-              <input id="contact-email" class="form-input" name="email" type="email" required autocomplete="email" placeholder="e.g. sarah@company.com" />
+              <label class="form-label" for="contact-email">Work email</label>
+              <input id="contact-email" class="form-input" name="email" type="email" required autocomplete="email" placeholder="sarah@company.com" />
             </div>
 
             <div class="form-field">
-              <label class="form-label" for="contact-topic">Role or Topic</label>
+              <label class="form-label" for="contact-topic">Role or topic</label>
               <select id="contact-topic" class="form-select" name="topic">
-                <option value="Software / Backend Engineering Role">Software / Backend Engineering Role</option>
-                <option value="Full-Stack Engineering Role">Full-Stack Engineering Role</option>
-                <option value="AI / Systems Engineering Role">AI / Systems Engineering Role</option>
-                <option value="Flutter / Mobile Engineering Role">Flutter / Mobile Engineering Role</option>
-                <option value="Contract / Collaboration">Contract / Collaboration</option>
+                <option value="Software / Backend engineering role">Software / Backend engineering role</option>
+                <option value="Full-stack engineering role">Full-stack engineering role</option>
+                <option value="AI / Systems engineering role">AI / Systems engineering role</option>
+                <option value="Flutter / Mobile engineering role">Flutter / Mobile engineering role</option>
+                <option value="Contract or collaboration">Contract or collaboration</option>
               </select>
             </div>
 
             <div class="form-field">
               <label class="form-label" for="contact-message">Message</label>
-              <textarea id="contact-message" class="form-textarea" name="message" rows="4" required placeholder="Share details about the role, team, or project scope..."></textarea>
+              <textarea id="contact-message" class="form-textarea" name="message" rows="4" required placeholder="Share details about the role, team, or scope"></textarea>
             </div>
 
-            <button type="submit" class="btn btn-primary">Draft Email in Mail App <span aria-hidden="true">→</span></button>
-            <p class="form-footnote">Opens your mail client pre-addressed to abaidullah99999@gmail.com — zero third-party form tracking.</p>
+            <button type="submit" class="btn btn-primary">Draft email in mail app</button>
+            <p class="form-footnote">Opens your mail client addressed to abaidullah99999@gmail.com</p>
           </form>
         </div>
       </div>
@@ -592,56 +554,56 @@
         <div class="footer-summary">
           <a class="brand-link" href="#hero" aria-label="Back to top">
             <span class="brand-mark" aria-hidden="true">
-              <svg viewBox="0 0 28 28" width="20" height="20" fill="none" aria-hidden="true">
-                <rect x="2" y="2" width="24" height="24" rx="6" stroke="currentColor" stroke-width="1.75" />
-                <path d="M14 7.5L8.25 20.5h2.6l1.2-2.9h3.9l1.2 2.9h2.6L14 7.5zm0 4.3l1.25 3.2h-2.5L14 11.8z" fill="currentColor" />
-                <circle cx="21.5" cy="6.5" r="1.75" fill="var(--accent)" />
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2.5" y="2.5" width="19" height="19" rx="4" />
+                <path d="M12 7l-4.5 10M12 7l4.5 10M9.2 14h5.6" stroke-linecap="round" />
+                <line x1="8" y1="19" x2="16" y2="19" stroke="var(--accent)" stroke-width="1.75" stroke-linecap="round" />
               </svg>
             </span>
-            <span class="brand-text">ABAID ULLAH BHATTI</span>
+            <span class="brand-text">Abaid Ullah Bhatti</span>
           </a>
-          <p class="footer-tagline">Production backend, full-stack, compiler, and mobile engineering from UET Lahore.</p>
+          <p class="footer-tagline">Double-entry ledgers, compiler systems, and multi-tenant APIs from UET Lahore</p>
         </div>
 
-        <nav class="footer-col" aria-label="Footer quick links">
+        <nav class="footer-col" aria-label="Footer navigation">
           <h3 class="footer-heading">Navigate</h3>
-          <a class="footer-link" href="#work">Case Studies</a>
+          <a class="footer-link" href="#work">Selected work</a>
           <a class="footer-link" href="#fyp">Litho FYP</a>
-          <a class="footer-link" href="#catalog">Systems Registry</a>
-          <a class="footer-link" href="#experience">Experience &amp; Certs</a>
-          <a class="footer-link" href="#terminal">CLI Terminal</a>
+          <a class="footer-link" href="#catalog">Systems registry</a>
+          <a class="footer-link" href="#experience">Experience and certs</a>
+          <a class="footer-link" href="#terminal">Terminal</a>
           <a class="footer-link" href="#contact">Contact</a>
         </nav>
 
         <div class="footer-col">
-          <h3 class="footer-heading">Tailored CVs</h3>
-          <a class="footer-link" href="/Abaid_Ullah_Resume.pdf" download="Abaid_Ullah_Resume.pdf">Full-Stack &amp; Backend CV ↓</a>
-          <a class="footer-link" href="/Abaid_Ullah_AI_Resume.pdf" download="Abaid_Ullah_AI_Resume.pdf">AI &amp; Systems CV ↓</a>
-          <a class="footer-link" href="/Abaid_Ullah_Flutter_Resume.pdf" download="Abaid_Ullah_Flutter_Resume.pdf">Flutter &amp; Mobile CV ↓</a>
+          <h3 class="footer-heading">Resumes</h3>
+          <a class="footer-link" href="/Abaid_Ullah_Resume.pdf" download="Abaid_Ullah_Resume.pdf">Full-stack and backend</a>
+          <a class="footer-link" href="/Abaid_Ullah_AI_Resume.pdf" download="Abaid_Ullah_AI_Resume.pdf">AI and systems</a>
+          <a class="footer-link" href="/Abaid_Ullah_Flutter_Resume.pdf" download="Abaid_Ullah_Flutter_Resume.pdf">Flutter and mobile</a>
         </div>
       </div>
 
       <div class="footer-bottom">
         <p class="footer-copy">&copy; 2026 Abaid Ullah Bhatti</p>
         <div class="footer-meta-links">
-          <a class="footer-link" href="https://github.com/Abaidullah9" target="_blank" rel="noreferrer">GitHub ↗</a>
-          <a class="footer-link" href="https://www.linkedin.com/in/abaidullah-bhatti-579b98290" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+          <a class="footer-link" href="https://github.com/Abaidullah9" target="_blank" rel="noreferrer">GitHub</a>
+          <a class="footer-link" href="https://www.linkedin.com/in/abaidullah-bhatti-579b98290" target="_blank" rel="noreferrer">LinkedIn</a>
           <a class="footer-link" href="mailto:abaidullah99999@gmail.com">abaidullah99999@gmail.com</a>
         </div>
       </div>
     </div>
   </footer>
 
-  <!-- Modal 1: Theme Picker -->
+  <!-- Modal 1: Theme picker -->
   <div id="theme-picker-overlay" class="modal-overlay theme-picker-overlay" hidden>
     <div id="theme-picker" class="modal-dialog theme-picker" role="dialog" aria-modal="true" aria-labelledby="theme-picker-heading">
       <div class="modal-head">
         <div>
-          <h3 id="theme-picker-heading">Color Theme</h3>
-          <p class="modal-subtitle">10 curated engineering palettes synced across UI, blueprints, and terminal.</p>
+          <h3 id="theme-picker-heading">Color theme</h3>
+          <p class="modal-subtitle">Ten palettes synced across the interface, workbench, and terminal</p>
         </div>
         <button id="theme-picker-close" class="btn-icon modal-close" type="button" aria-label="Close theme picker">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
             <path d="M18 6 6 18M6 6l12 12"></path>
           </svg>
         </button>
@@ -652,16 +614,16 @@
     </div>
   </div>
 
-  <!-- Modal 2: Project Deep-Dive -->
+  <!-- Modal 2: Project deep-dive -->
   <div id="project-modal-overlay" class="modal-overlay" hidden>
     <div id="project-modal" class="modal-dialog modal-dialog--lg" role="dialog" aria-modal="true" aria-label="Project architecture details">
       <div class="modal-head">
         <div>
-          <h3 id="project-modal-title">Architecture Breakdown</h3>
+          <h3 id="project-modal-title">Architecture breakdown</h3>
           <p id="project-modal-subtitle" class="modal-subtitle">Engineering specification and verification metrics</p>
         </div>
         <button id="project-modal-close" class="btn-icon modal-close" type="button" aria-label="Close project details">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
             <path d="M18 6 6 18M6 6l12 12"></path>
           </svg>
         </button>
@@ -670,19 +632,19 @@
     </div>
   </div>
 
-  <!-- Modal 3: Multi-Track Resume Preview -->
+  <!-- Modal 3: Multi-track resume preview -->
   <div id="resume-modal-overlay" class="modal-overlay" hidden>
     <div id="resume-modal" class="modal-dialog modal-dialog--xl" role="dialog" aria-modal="true" aria-labelledby="resume-modal-title">
       <div class="modal-head">
         <div>
-          <h3 id="resume-modal-title">Abaid Ullah Bhatti — ATS Resume</h3>
-          <p class="modal-subtitle">UET Lahore · B.S. Computer Science (7th Sem · CGPA 3.351/4.00)</p>
+          <h3 id="resume-modal-title">Abaid Ullah Bhatti — Resumes</h3>
+          <p class="modal-subtitle">UET Lahore · B.S. Computer Science (7th semester · CGPA 3.351)</p>
         </div>
         <div class="modal-header-actions">
-          <a id="resume-modal-download" class="btn btn-primary btn-sm" href="/Abaid_Ullah_Resume.pdf" download="Abaid_Ullah_Resume.pdf">Download PDF ↓</a>
-          <a id="resume-modal-open-tab" class="btn btn-secondary btn-sm" href="/Abaid_Ullah_Resume.pdf" target="_blank" rel="noreferrer">Open Tab ↗</a>
+          <a id="resume-modal-download" class="btn btn-primary btn-sm" href="/Abaid_Ullah_Resume.pdf" download="Abaid_Ullah_Resume.pdf">Download PDF</a>
+          <a id="resume-modal-open-tab" class="btn btn-secondary btn-sm" href="/Abaid_Ullah_Resume.pdf" target="_blank" rel="noreferrer">Open tab</a>
           <button id="resume-modal-close" class="btn-icon modal-close" type="button" aria-label="Close resume viewer">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
               <path d="M18 6 6 18M6 6l12 12"></path>
             </svg>
           </button>
@@ -693,25 +655,25 @@
 
       <div class="modal-body modal-body--flush">
         <div class="mobile-pdf-notice">
-          <span>Inline PDF previews can be tight on mobile screens. Open or download the full file directly.</span>
+          <span>Inline PDF previews can be tight on mobile screens. Open or download the file directly.</span>
         </div>
-        <iframe id="resume-pdf-frame" class="resume-pdf-frame" title="Abaid Ullah Bhatti Resume PDF Preview" loading="lazy"></iframe>
+        <iframe id="resume-pdf-frame" class="resume-pdf-frame" title="Abaid Ullah Bhatti resume PDF preview" loading="lazy"></iframe>
       </div>
     </div>
   </div>
 
-  <!-- Modal 4: Verified Credential Lightbox -->
+  <!-- Modal 4: Verified credential lightbox -->
   <div id="credential-modal-overlay" class="modal-overlay" hidden>
     <div id="credential-modal" class="modal-dialog modal-dialog--lg" role="dialog" aria-modal="true" aria-labelledby="credential-modal-title">
       <div class="modal-head">
         <div>
-          <h3 id="credential-modal-title">Verified Credential</h3>
-          <p id="credential-modal-issuer" class="modal-subtitle">Official Document Proof</p>
+          <h3 id="credential-modal-title">Verified credential</h3>
+          <p id="credential-modal-issuer" class="modal-subtitle">Official document proof</p>
         </div>
         <div class="modal-header-actions">
-          <a id="credential-modal-github" class="btn btn-secondary btn-sm" href="#" target="_blank" rel="noreferrer">View Proof on GitHub ↗</a>
+          <a id="credential-modal-github" class="btn btn-secondary btn-sm" href="#" target="_blank" rel="noreferrer">View proof on GitHub</a>
           <button id="credential-modal-close" class="btn-icon modal-close" type="button" aria-label="Close credential viewer">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
               <path d="M18 6 6 18M6 6l12 12"></path>
             </svg>
           </button>
@@ -723,15 +685,15 @@
     </div>
   </div>
 
-  <!-- Modal 5: Global Command Palette (⌘K) -->
+  <!-- Modal 5: Global command palette -->
   <div id="cmdk-overlay" class="modal-overlay cmdk-overlay" hidden>
     <div id="cmdk-dialog" class="cmdk-dialog" role="dialog" aria-modal="true" aria-label="Command palette">
       <div class="cmdk-header">
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="11" cy="11" r="7"></circle>
           <path d="m20 20-3.5-3.5"></path>
         </svg>
-        <input id="cmdk-input" class="cmdk-input" type="search" autocomplete="off" spellcheck="false" placeholder="Jump to section, open project, switch theme, or preview CV..." aria-label="Search commands" />
+        <input id="cmdk-input" class="cmdk-input" type="search" autocomplete="off" spellcheck="false" placeholder="Jump to section, project, theme, or resume" aria-label="Search commands" />
         <button id="cmdk-close" class="btn-icon cmdk-close" type="button" aria-label="Close command palette">
           <kbd class="cmdk-kbd">Esc</kbd>
         </button>

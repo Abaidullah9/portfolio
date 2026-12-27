@@ -1,11 +1,10 @@
 /**
  * Application Entry Point
- * Orchestrates all Obsidian Foundry portfolio modules with zero frameworks.
+ * Orchestrates portfolio modules with zero runtime frameworks.
  */
 
 import { PROFILE_INFO } from "./data/projects.js";
 import { initTheme } from "./modules/theme.js";
-import { initRayCanvas } from "./modules/ray-canvas.js";
 import { initBlueprint } from "./modules/blueprint.js";
 import { initCatalog } from "./modules/catalog.js";
 import { initSections } from "./modules/sections.js";
@@ -13,7 +12,7 @@ import { initProjectModal } from "./modules/modal.js";
 import { initCommandPalette } from "./modules/command-palette.js";
 import { initTerminal } from "./modules/terminal.js";
 import { initMobileNav } from "./modules/mobile-nav.js";
-import { copyWithInlineFeedback } from "./modules/dom-utils.js";
+import { copyWithInlineFeedback, ICONS } from "./modules/dom-utils.js";
 
 document.addEventListener("DOMContentLoaded", () => {
   initTheme();
@@ -21,7 +20,6 @@ document.addEventListener("DOMContentLoaded", () => {
   initCatalog();
   initSections();
   initBlueprint();
-  initRayCanvas();
   initCommandPalette();
   initTerminal();
   initMobileNav();
@@ -32,7 +30,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!btn) return;
     const text = btn.getAttribute("data-copy");
     if (text) {
-      copyWithInlineFeedback(btn, text, "Copied ✓", 1800);
+      copyWithInlineFeedback(btn, text, "Copied", 1800);
     }
   });
 
@@ -60,7 +58,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       const name = (nameEl?.value || "").trim();
       const email = (emailEl?.value || "").trim();
-      const topic = (topicEl?.value || "Engineering Opportunity").trim();
+      const topic = (topicEl?.value || "Engineering inquiry").trim();
       const message = (messageEl?.value || "").trim();
 
       const recipient = PROFILE_INFO?.email || "abaidullah99999@gmail.com";
@@ -76,7 +74,7 @@ document.addEventListener("DOMContentLoaded", () => {
           submitBtn.dataset.originalHtml = submitBtn.innerHTML;
         }
         submitBtn.classList.add("is-copied");
-        submitBtn.textContent = "Opening Mail Client ✓";
+        submitBtn.innerHTML = `${ICONS.check}<span>Opening mail client</span>`;
         window.setTimeout(() => {
           submitBtn.classList.remove("is-copied");
           if (submitBtn.dataset.originalHtml) {

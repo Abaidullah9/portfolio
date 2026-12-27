@@ -5,15 +5,23 @@
  */
 
 import { PROJECTS_DATA } from "../data/projects.js";
-import { escapeHtml, formatCategoryLabel, formatDateShort, isSafeUrl, safeUrl } from "./dom-utils.js";
+import {
+  escapeHtml,
+  formatCategoryLabel,
+  formatDateShort,
+  ICONS,
+  isSafeUrl,
+  safeUrl,
+  trimTrailingPeriod
+} from "./dom-utils.js";
 
 const CATEGORIES = [
-  { id: "all", label: "All Systems" },
-  { id: "fullstack", label: "Full-Stack" },
-  { id: "backend", label: "Backend & APIs" },
-  { id: "systems", label: "Systems & Compilers" },
-  { id: "ai", label: "AI & ML" },
-  { id: "mobile", label: "Flutter & Mobile" }
+  { id: "all", label: "All" },
+  { id: "fullstack", label: "Full-stack" },
+  { id: "backend", label: "Backend" },
+  { id: "systems", label: "Systems" },
+  { id: "ai", label: "AI" },
+  { id: "mobile", label: "Mobile" }
 ];
 
 let currentCategory = "all";
@@ -94,7 +102,7 @@ function syncCategoryPills() {
   if (!pillsContainer) return;
 
   pillsContainer.querySelectorAll(".cat-pill").forEach((pill) => {
-    const cat = pill.getAttribute("data-cat");
+    const cat = pill.getAttribute("data-cat") || pill.getAttribute("data-category");
     const isActive =
       currentCategory === "ai-systems"
         ? cat === "ai" || cat === "systems"
@@ -114,11 +122,11 @@ function buildMetricBarsHtml(metrics) {
   };
 
   const rows = [
-    ["Backend & API", m.backendComplexity],
-    ["Database & Storage", m.databaseArchitecture],
-    ["Testing & QA", m.testCoverage],
-    ["Systems Logic", m.systemsLogic],
-    ["Production Readiness", m.productionReadiness]
+    ["Backend and API", m.backendComplexity],
+    ["Database and storage", m.databaseArchitecture],
+    ["Testing and QA", m.testCoverage],
+    ["Systems logic", m.systemsLogic],
+    ["Production readiness", m.productionReadiness]
   ].filter(([, val]) => Number.isFinite(val));
 
   return `
@@ -151,7 +159,7 @@ function renderCards(projects) {
       <div class="catalog-empty">
         <h3>No matching systems found</h3>
         <p>Try a different keyword, stack tag, or clear the active category filter.</p>
-        <button type="button" class="btn btn-primary btn-sm" id="catalog-empty-reset">Reset Filters</button>
+        <button type="button" class="btn btn-primary btn-sm" id="catalog-empty-reset">Reset filters</button>
       </div>
     `;
     const resetBtn = document.getElementById("catalog-empty-reset");
@@ -172,14 +180,14 @@ function renderCards(projects) {
         <article class="project-card ${isRoleMatch ? "is-role-match" : ""}" data-project-id="${escapeHtml(p.id)}">
           <div class="project-card-top">
             <div class="flagship-badges">
-              ${isLive ? `<span class="badge badge-live">LIVE</span>` : `<span class="badge badge-cat">${escapeHtml(formatCategoryLabel(p.category))}</span>`}
-              ${p.testCount ? `<span class="badge badge-proof">${escapeHtml(p.testCount)}</span>` : ""}
+              ${isLive ? `<span class="badge badge-live">Live</span>` : `<span class="badge badge-cat">${escapeHtml(formatCategoryLabel(p.category))}</span>`}
+              ${p.testCount ? `<span class="badge badge-proof">${escapeHtml(trimTrailingPeriod(p.testCount))}</span>` : ""}
             </div>
             <span class="project-date">${escapeHtml(formatDateShort(p.updated))}</span>
           </div>
 
-          <h3 class="project-title">${escapeHtml(p.name)}</h3>
-          <p class="project-sub">${escapeHtml(p.subtitle || p.kind || "")}</p>
+          <h3 class="project-title">${escapeHtml(trimTrailingPeriod(p.name))}</h3>
+          <p class="project-sub">${escapeHtml(trimTrailingPeriod(p.subtitle || p.kind || ""))}</p>
           <p class="project-desc">${escapeHtml(p.description)}</p>
 
           <div class="flagship-tags">
@@ -188,16 +196,16 @@ function renderCards(projects) {
 
           <div class="project-card-actions">
             <div class="project-links">
-              ${isLive ? `<a class="btn btn-primary btn-sm" href="${escapeHtml(safeUrl(p.liveUrl))}" target="_blank" rel="noopener noreferrer">Live ↗</a>` : ""}
+              ${isLive ? `<a class="btn btn-primary btn-sm" href="${escapeHtml(safeUrl(p.liveUrl))}" target="_blank" rel="noopener noreferrer"><span>Live</span>${ICONS.external}</a>` : ""}
               ${
                 p.repoPrivate
-                  ? `<a class="btn btn-ghost btn-sm" href="#contact" title="Private repository — request code walkthrough">Request Code</a>`
+                  ? `<a class="btn btn-ghost btn-sm" href="#contact" title="Private repository — request code walkthrough">${ICONS.lock}<span>Request code</span></a>`
                   : hasGithub
-                    ? `<a class="btn btn-secondary btn-sm" href="${escapeHtml(safeUrl(p.githubUrl))}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>`
+                    ? `<a class="btn btn-secondary btn-sm" href="${escapeHtml(safeUrl(p.githubUrl))}" target="_blank" rel="noopener noreferrer"><span>GitHub</span>${ICONS.external}</a>`
                     : ""
               }
             </div>
-            <button type="button" class="btn btn-ghost btn-sm" data-open-project="${escapeHtml(p.id)}">Inspect →</button>
+            <button type="button" class="btn btn-ghost btn-sm" data-open-project="${escapeHtml(p.id)}"><span>Inspect</span>${ICONS.arrowRight}</button>
           </div>
         </article>
       `;
@@ -211,7 +219,7 @@ function renderSplit(projects) {
   if (!splitList || !splitDetail) return;
 
   if (projects.length === 0) {
-    splitList.innerHTML = `<div class="catalog-empty"><p>No matching projects.</p></div>`;
+    splitList.innerHTML = `<div class="catalog-empty"><p>No matching projects</p></div>`;
     splitDetail.innerHTML = "";
     return;
   }
@@ -237,11 +245,11 @@ function renderSplit(projects) {
           aria-selected="${isActive}"
         >
           <div class="split-item-main">
-            <strong>${escapeHtml(p.name)}</strong>
+            <strong>${escapeHtml(trimTrailingPeriod(p.name))}</strong>
             <span>${escapeHtml((p.tags || []).slice(0, 3).join(" · "))}</span>
           </div>
           <div class="split-item-meta">
-            <span class="${isLive ? "term-ok" : "term-muted"}">${isLive ? "LIVE" : escapeHtml(formatCategoryLabel(p.category))}</span>
+            <span class="${isLive ? "term-ok" : "term-muted"}">${isLive ? "Live" : escapeHtml(formatCategoryLabel(p.category))}</span>
             <small>${escapeHtml(formatDateShort(p.updated))}</small>
           </div>
         </button>
@@ -253,18 +261,19 @@ function renderSplit(projects) {
   const hasSecondaryLive = isSafeUrl(activeProject.secondaryLiveUrl);
   const hasGithub = isSafeUrl(activeProject.githubUrl);
   const archEntries = activeProject.architecture ? Object.entries(activeProject.architecture) : [];
+  const showTestBadge = activeProject.testCount && !/\btests?\b/i.test(activeProject.status || "");
 
   splitDetail.innerHTML = `
     <div class="split-detail-top">
       <div class="flagship-badges">
-        ${isLive ? `<span class="badge badge-live">${escapeHtml(activeProject.status || "LIVE")}</span>` : `<span class="badge badge-cat">${escapeHtml(activeProject.status || "VERIFIED")}</span>`}
-        ${activeProject.testCount && !/\btests?\b/i.test(activeProject.status || "") ? `<span class="badge badge-proof">${escapeHtml(activeProject.testCount)}</span>` : ""}
+        ${isLive ? `<span class="badge badge-live">${escapeHtml(trimTrailingPeriod(activeProject.status || "Live"))}</span>` : `<span class="badge badge-cat">${escapeHtml(trimTrailingPeriod(activeProject.status || "Verified"))}</span>`}
+        ${showTestBadge ? `<span class="badge badge-proof">${escapeHtml(trimTrailingPeriod(activeProject.testCount))}</span>` : ""}
       </div>
-      <span class="project-date">${escapeHtml(activeProject.kind || formatCategoryLabel(activeProject.category))}</span>
+      <span class="project-date">${escapeHtml(trimTrailingPeriod(activeProject.kind || formatCategoryLabel(activeProject.category)))}</span>
     </div>
 
-    <h3 class="split-detail-title">${escapeHtml(activeProject.name)}</h3>
-    <p class="split-detail-sub">${escapeHtml(activeProject.subtitle || "")}</p>
+    <h3 class="split-detail-title">${escapeHtml(trimTrailingPeriod(activeProject.name))}</h3>
+    <p class="split-detail-sub">${escapeHtml(trimTrailingPeriod(activeProject.subtitle || ""))}</p>
     <p class="split-detail-desc">${escapeHtml(activeProject.description)}</p>
 
     <div class="flagship-tags">
@@ -274,7 +283,7 @@ function renderSplit(projects) {
     ${
       archEntries.length > 0
         ? `<div class="split-arch-box">
-            <h4>Architecture Specifications</h4>
+            <h4>Architecture specifications</h4>
             <dl class="modal-arch-dl">
               ${archEntries
                 .map(
@@ -290,21 +299,21 @@ function renderSplit(projects) {
     }
 
     <div class="split-metrics-box">
-      <h4>Engineering Rubric Breakdown</h4>
+      <h4>Engineering rubric breakdown</h4>
       ${buildMetricBarsHtml(activeProject.metrics)}
     </div>
 
     <div class="flagship-actions">
-      ${isLive ? `<a class="btn btn-primary btn-sm" href="${escapeHtml(safeUrl(activeProject.liveUrl))}" target="_blank" rel="noopener noreferrer">Live App ↗</a>` : ""}
-      ${hasSecondaryLive ? `<a class="btn btn-secondary btn-sm" href="${escapeHtml(safeUrl(activeProject.secondaryLiveUrl))}" target="_blank" rel="noopener noreferrer">Marketplace ↗</a>` : ""}
+      ${isLive ? `<a class="btn btn-primary btn-sm" href="${escapeHtml(safeUrl(activeProject.liveUrl))}" target="_blank" rel="noopener noreferrer"><span>Live app</span>${ICONS.external}</a>` : ""}
+      ${hasSecondaryLive ? `<a class="btn btn-secondary btn-sm" href="${escapeHtml(safeUrl(activeProject.secondaryLiveUrl))}" target="_blank" rel="noopener noreferrer"><span>Marketplace</span>${ICONS.external}</a>` : ""}
       ${
         activeProject.repoPrivate
-          ? `<a class="btn btn-ghost btn-sm" href="#contact" title="Private repository — request code walkthrough">Request Code</a>`
+          ? `<a class="btn btn-ghost btn-sm" href="#contact" title="Private repository — request code walkthrough">${ICONS.lock}<span>Request code</span></a>`
           : hasGithub
-            ? `<a class="btn btn-secondary btn-sm" href="${escapeHtml(safeUrl(activeProject.githubUrl))}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>`
+            ? `<a class="btn btn-secondary btn-sm" href="${escapeHtml(safeUrl(activeProject.githubUrl))}" target="_blank" rel="noopener noreferrer"><span>GitHub</span>${ICONS.external}</a>`
             : ""
       }
-      <button type="button" class="btn btn-ghost btn-sm" data-open-project="${escapeHtml(activeProject.id)}">Full Deep-Dive →</button>
+      <button type="button" class="btn btn-ghost btn-sm" data-open-project="${escapeHtml(activeProject.id)}"><span>Full spec</span>${ICONS.arrowRight}</button>
     </div>
   `;
 }
@@ -402,7 +411,7 @@ export function initCatalog() {
     pillsContainer.addEventListener("click", (e) => {
       const btn = e.target.closest(".cat-pill");
       if (!btn) return;
-      setCatalogCategory(btn.getAttribute("data-cat"));
+      setCatalogCategory(btn.getAttribute("data-cat") || btn.getAttribute("data-category"));
     });
   }
 

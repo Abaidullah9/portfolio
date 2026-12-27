@@ -5,61 +5,53 @@
 
 ---
 
-## 1. Currently Completed — Obsidian Foundry Portfolio Overhaul
+## 1. Currently Completed — Editorial Graphite & Paper Overhaul
 - **Visual System ([`src/styles/litho-design-system.css`](src/styles/litho-design-system.css)):**
-  - Rebuilt with the **Obsidian Foundry / Precision Engineering Monograph** design system (97,681 bytes, 573/573 balanced braces).
-  - Typography: `Bricolage Grotesque` (display), `Plus Jakarta Sans` (body), and `JetBrains Mono` (tabular metrics/code) loaded with Google Fonts preconnect + `display=swap`.
-  - Default `dark` palette (`#08090D` canvas, `#0F1219` surface, `#38BDF8` accent, `#10B981` proof emerald) and crisp `light` palette (`#F8FAFC` / `#FFFFFF` / `#1D4ED8` / `#047857`).
-  - All **10 themes synced 100%** across CSS `[data-theme]`, `theme.js`, and `terminal.js` `THEME_MAP` with WCAG AA contrast checks (`>= 4.94:1` across all 7 ink/accent/btn/proof pairs): `dark`, `light`, `tokyo-night`, `catppuccin`, `nord`, `everforest`, `retro-82`, `rose-pine`, `hackerman`, `gruvbox`. Legacy `kanagawa` mismatch is resolved.
+  - Converted from the earlier Obsidian Foundry cyan aesthetic to the **Editorial Graphite & Paper** system (`79,716` bytes, `509/509` balanced braces).
+  - Default **Graphite dark**: `#0F0F10` / `#141415` / `#19191B` / `#232325` surfaces, quiet `8%` hairlines, `#EDEDED` primary ink and CTA (`#141415` button text), single **Drafting Copper** accent (`#D48454`), and muted positive (`#4CC38A`).
+  - Crisp **Paper light**: `#FAFAFA` / `#FFFFFF` / `#F4F4F5` surfaces, `#171717` primary ink and CTA (`#FFFFFF` button text), `#A85322` copper accent, and `#15803D` positive.
+  - Strictly **`Geist`** (`400;500;600`) and **`Geist Mono`** (`400;500`), weights `400`–`500` (rare `600`; zero `700`/`800`/`900`), sentence case everywhere, zero trailing periods on headlines/labels/buttons/captions, `4px` spacing scale, nested radius math (`16/12/8/6/4px`), single easing `cubic-bezier(0.22, 1, 0.36, 1)` (`140/200/360ms`), zero glows/gradients/emojis/ambient canvas rays.
+  - All **10 quietened themes synced** across CSS `[data-theme]`, `theme.js`, and `terminal.js` `THEME_MAP` (`dark`, `light`, `tokyo-night`, `catppuccin`, `nord`, `everforest`, `retro-82`, `rose-pine`, `hackerman`, `gruvbox`); WCAG AA verified (`>= 4.67:1` across all 8 ink/muted/faint/accent/btn/proof pairs).
 - **Single-Source Data Registry ([`src/scripts/data/projects.js`](src/scripts/data/projects.js)):**
-  - 9 ES module exports: `PROFILE_INFO`, `PROOF_METRICS`, `ROLE_TRACKS`, `RESUMES_DATA`, `ARCHITECTURE_BLUEPRINTS`, `FYP_DATA`, `INTERNSHIPS_DATA`, `CERTIFICATIONS_DATA`, `PROJECTS_DATA`.
-  - **16 verified repositories** (4 featured flagships — `paysplit-ledger` and `litho-ecosystem` wide, `humify-hr` and `shop-co` normal — plus 12 catalog entries). Zero fabricated stars, forks, or unverified test counts (`testCount` strictly on PaySplit `447 tests`, Humify `380 tests`, HomeLedger `105 tests`).
-  - **3 resume tracks** (`fullstack`, `ai`, `flutter`) backed by PDFs in `public/`.
-  - **3 interactive architecture blueprints** (`01 PaySplit`, `02 Litho`, `03 Humify`).
-  - **Live Litho marketplace URL updated** to `https://lithomd.tech/marketplace` (HTTP 200; dead `marketplace.lithomd.tech` 404 and suspended Render URL removed).
-  - **3 private repositories flagged** (`repoPrivate: true` on `Abaidullah9/SplitWise`, `HomeLedger-Mobile`, `Bitenow`) so UI surfaces `Request Code` / `Private Repo · Request Access` (`#contact`) instead of dead GitHub 404 links.
-- **Interactive Modules ([`src/scripts/main.js`](src/scripts/main.js) & `src/scripts/modules/`):**
-  - **Hero & Live System Blueprint Inspector (`blueprint.js`, `ray-canvas.js`):** Full hero + 4-column `#hero-metrics-strip` fit above the fold at `1440x900` (`metricsBottom=745px`). Interactive SVG nodes (`0 0 560 280`), keyboard tab navigation, `#blueprint-invariants`, telemetry pills, and HiDPI ambient canvas respecting `prefers-reduced-motion` and `IntersectionObserver`.
-  - **Role Lens Strip & Dynamic Sections (`sections.js`):** 5 target-role filters (`all`, `backend`, `fullstack`, `ai-systems`, `mobile`) highlighting `.is-role-match` cards, syncing `#catalog`, and updating `#role-lens-resume-cta`.
-  - **16-Project Systems Registry (`catalog.js`):** Search, sort (`featured`, `updated`, `name`, `complexity`), category pills (`all`, `fullstack`, `backend`, `systems`, `ai`, `mobile` + virtual `ai-systems`), Cards Grid, and keyboard-navigable Split View.
-  - **Multi-Track Resume, Project Deep-Dive & Credential Lightbox Modals (`modal.js`):** Lazy-loaded iframe PDF viewer switching cleanly between `fullstack`, `ai`, and `flutter` tracks; XSS-escaped specs; focus restore and ref-counted scroll lock.
-  - **Global `⌘K` / `Ctrl+K` Command Palette (`command-palette.js`):** Searches sections, 16 projects, 3 CV tracks, inline email copy, and 10 themes with full Arrow/Enter/Escape navigation.
-  - **CLI Terminal (`terminal.js`):** Classic commands plus `paysplit`, `litho`, `humify`, `cv --fullstack`, `cv --ai`, `cv --flutter`, `stats`, `hire`, synced 10-theme switcher, command history, and mobile quick chips.
-  - **Zero Toasts (ADR-004):** `toast.js` remains a strict no-op; `[data-copy]` buttons render inline `Copied ✓` (`.is-copied`) feedback for 1800ms.
-- **SEO & Metadata (`public/`):**
-  - Updated `public/favicon.svg` (Obsidian Foundry mark), `public/sitemap.xml` (all 3 resume PDFs + 3 credential scans, `lastmod` `2026-12-27`), and `public/robots.txt`.
+  - 10 ES module exports: `PROFILE_INFO`, `PROOF_METRICS`, `ROLE_TRACKS`, `RESUMES_DATA`, `WORKBENCH_DATA`, `ARCHITECTURE_BLUEPRINTS`, `FYP_DATA`, `INTERNSHIPS_DATA`, `CERTIFICATIONS_DATA`, `PROJECTS_DATA`.
+  - Unslopped sentence-case copy (`headline: "Ledgers, compilers, and production APIs"`), zero emojis, zero hype words, zero fabricated stars/forks/counts (`testCount` strictly PaySplit `447 tests`, Humify `380 tests`, HomeLedger `105 tests`).
+  - **16 verified repositories** (4 editorial flagship rows `01`–`04` + 12 catalog entries), **3 resume tracks** (`fullstack`, `ai`, `flutter`), `https://lithomd.tech/marketplace` live URL, and `repoPrivate: true` on `SplitWise`, `HomeLedger-Mobile`, and `Bitenow` (rendered as `Request code` / `Private repo · Request access` to `#contact`).
+- **Interactive Product Proof Workbench & Modules ([`src/scripts/main.js`](src/scripts/main.js), `src/scripts/modules/`):**
+  - **Workbench (`blueprint.js`):** Replaces `#hero-ray-canvas` (now removed; `ray-canvas.js` is a no-op stub) with 3 live interactive artifacts backed by `WORKBENCH_DATA`:
+    1. `01 PaySplit`: `#TX-R1` double-entry integer ledger (`480000` minor units, `Equal` / `Shares` / `Exact` recalculating `DR`/`CR` strictly to `0.00`).
+    2. `02 Litho`: split Markdown + YAML source pane → tactile white `.litho-paper-sheet` (`UET thesis` / `IEEE paper` templates with equations and XMP tags).
+    3. `03 Humify`: full-width `AsyncLocalStorage` `tenant-01` RBAC trace (`payroll:signoff`, `leave:approve`, `audit:export` showing `200 Allowed` and `403 Denied`) + illustrative Tax Year 2027 rows.
+  - **Editorial Sections (`sections.js`):** Unboxed 4-column `#hero-metrics-strip`, 5-role `#role-lens-bar`, border-top hairline flagship rows (`01`–`04`), 3-row horizontal `#resume-tracks-grid` list, and 2-column typographic `#skills-matrix-grid` definition rows (no pill walls).
+  - **Catalog (`catalog.js`), Modals (`modal.js`), Command Palette (`command-palette.js`), Terminal (`terminal.js`), Theme Picker (`theme.js`), Mobile Drawer (`mobile-nav.js`):** All updated to uniform `16px` stroke `1.5` monochrome SVG icons, zero emojis, inline `Copied` state, and strict no-op `toast.js` (ADR-004).
+- **Header & Brand Assets (`index.html`, `public/favicon.svg`):**
+  - Quiet `60px` header with flat mark + `Abaid Ullah`, 5 nav links (`Work`, `Registry`, `Experience`, `Resumes`, `Contact`), `Search` with `⌘`/`K` keycaps, and flat Graphite/Alabaster/Copper `public/favicon.svg` (`#141415` / `#EDEDED` / `#D48454`).
 
 ---
 
 ## 2. Active / In-Progress Work
-- None. Implementation, QA fixes, headless Chrome E2E verification, and documentation updates are complete.
+- None. Implementation, QA polish fixes, 26/26 E2E + hard-ban audit, and 6 screenshot inspections are complete; ready for final commit, push, and live Render check.
 
 ---
 
-## 3. Resolved Issues & Remaining Known Gaps
-### Fixed on 2026-12-27
-- **Terminal Theme Sync:** Fixed legacy `kanagawa` mismatch and added `everforest` and `retro-82` across `theme.js`, `terminal.js`, and CSS.
-- **Dead Marketplace Subdomain:** Replaced `marketplace.lithomd.tech` (HTTP 404) with `https://lithomd.tech/marketplace` (HTTP 200) across `index.html`, `projects.js`, and `dist/`.
-- **Private GitHub Links:** Flagged `SplitWise`, `HomeLedger-Mobile`, and `Bitenow` with `repoPrivate: true` so recruiters see `Request Code` / `Private Repo · Request Access` instead of 404s.
-- **UI Polish Fixes from QA:** Centered `.btn-icon` SVGs with `inline-flex`, tightened hero height so all 4 proof cards fit above the fold at `1440x900`, omitted clipped horizontal `.bp-edge-label` text where node gap `< 60px`, deduplicated test-count badges on PaySplit/Humify flagship cards, and balanced `.flagship-card--wide` columns/buttons.
+## 3. Resolved Issues & Remaining Known Notes
+### Resolved on 2026-12-27
+- Replaced old Obsidian Foundry cyan/glow/canvas styling with Editorial Graphite & Paper + Drafting Copper and `Geist` / `Geist Mono`.
+- Fixed Humify RBAC trace truncation (`403 Denied` + trace steps now render full-width with zero clipping).
+- Separated `#blueprint-invariants` invariant and fixture note onto distinct block rows and spanned `#blueprint-actions` top hairline full card width.
+- Rebalanced Litho flagship row so all 5 action buttons fit on one row at `1440px`.
+- Previous fixes retained: `kanagawa` mismatch resolved, `marketplace.lithomd.tech` (404) replaced with `https://lithomd.tech/marketplace` (200), and private repos guarded from dead 404 links.
 
-### Remaining Known Notes
-1. **No Package Test Script / Linter:** `package.json` only ships `dev`, `build`, and `preview` scripts. Automated QA was executed via an external headless Chrome CDP verification run (see [`TESTING.md`](TESTING.md)).
-2. **Windows-Only Resume Generator:** [`scripts/build_ats_resume.js`](scripts/build_ats_resume.js) targets a hardcoded Windows Edge executable path if regenerating PDFs locally.
-3. **Private Source Repos:** `Abaidullah9/SplitWise`, `Abaidullah9/HomeLedger-Mobile`, and `Abaidullah9/Bitenow` remain private on GitHub; walkthrough access is requested via `#contact`.
+### Known Notes
+1. **No Package Test Script / Linter:** `package.json` ships `dev`, `build`, and `preview`; automated verification runs via headless Chrome CDP script outside the repo.
+2. **Windows-Only Resume Generator:** [`scripts/build_ats_resume.js`](scripts/build_ats_resume.js) hardcodes the Windows Edge executable path when regenerating PDFs locally.
+3. **Private Source Repos:** `Abaidullah9/SplitWise`, `Abaidullah9/HomeLedger-Mobile`, and `Abaidullah9/Bitenow` remain private on GitHub; walkthrough requests route to `#contact`.
 
 ---
 
 ## 4. Build & Verification Status
-- **`pnpm run build` (`vite v6.4.6`):** **PASS** (verified `2026-12-27`, built in `246ms`, exit `0`):
-  - `dist/index.html`: `42.17 kB` (gzip `9.43 kB`)
-  - `dist/assets/index-DXPCCbju.css`: `75.94 kB` (gzip `13.82 kB`)
-  - `dist/assets/index-Dp-Xu8SP.js`: `119.52 kB` (gzip `35.47 kB`, sourcemap `269.36 kB`)
-- **Headless Chrome E2E & Visual QA:** **PASS — 34/34 checks passed, 0 failed**, 0 console/page/log errors, 0 horizontal overflow across `1440x900`, `1024x768`, `768x1024`, `390x844`, `360x800`, and 4 full-window PNG screenshots visually reviewed (see [`TESTING.md`](TESTING.md)).
-
----
-
-## 5. Prioritized Next Steps for Future Maintainers
-1. **Keep External URLs Healthy:** Periodically check all 5 live deployment links and repository visibility flags in `src/scripts/data/projects.js` if any project moves public/private.
-2. **Cross-Platform PDF Tooling (Optional):** Parameterize the headless browser path in `scripts/build_ats_resume.js` if rebuilding resumes on Linux/macOS.
-3. **CI Smoke Check (Optional):** Promote the CDP E2E script to a committed Playwright workflow if continuous regression testing on PRs is desired later.
+- **`pnpm run build` (`vite v6.4.6`):** **PASS** (`2026-12-27`, built in `234ms`, exit `0`):
+  - `dist/index.html`: `37.55 kB` (gzip `7.84 kB`)
+  - `dist/assets/index-B3rAwT70.css`: `61.46 kB` (gzip `11.21 kB`)
+  - `dist/assets/index-DoZjLVix.js`: `117.34 kB` (gzip `32.89 kB`)
+- **Static Hard-Ban Audit:** **0 hits** across `index.html`, CSS, JS, `projects.js`, and `favicon.svg`.
+- **Headless Chrome E2E & Visual QA:** **26/26 PASS**, `0` console/page/log errors, `0` horizontal overflow at `1440/1024/768/390/360`, and 6 screenshots visually approved (see [`TESTING.md`](TESTING.md)).
