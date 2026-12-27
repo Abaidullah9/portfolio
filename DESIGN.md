@@ -16,13 +16,13 @@
   - Hairlines: `rgba(237, 237, 237, 0.08)` (`--border`)
   - Text: `#EDEDED` (primary), `#A1A1A6` (secondary), `#85858B` (muted)
   - Primary CTA: `#EDEDED` background with `#141415` ink
-  - Single Accent: **Drafting Copper `#D48454`** · Muted Positive: `#4CC38A` · Muted Danger: `#E06C65`
+  - Single Accent: **Drafting Copper `#D48454`** · Proof / Verified: **Burnished Brass `#DFBC88`** · Muted Danger: `#E06C65`
 - **Paper Light (`[data-theme="light"]`):**
   - Surfaces: `#FAFAFA` (`--bg`), `#FFFFFF` (panel), `#F4F4F5` (elevated)
   - Hairlines: `rgba(23, 23, 23, 0.08)`
   - Text: `#171717` (primary), `#525252` (secondary), `#737373` (muted)
   - Primary CTA: `#171717` background with `#FFFFFF` ink
-  - Single Accent: **Drafting Copper `#A85322`** · Muted Positive: `#15803D` · Muted Danger: `#B91C1C`
+  - Single Accent: **Drafting Copper `#A85322`** · Proof / Verified: **Deep Umber Bronze `#7C5321`** · Muted Danger: `#B91C1C`
 - **10 Synced Theme IDs** (WCAG AA `>= 4.67:1`, zero glows/gradients/neon borders across all palettes):
   `dark`, `light`, `tokyo-night`, `catppuccin`, `nord`, `everforest`, `retro-82`, `rose-pine`, `hackerman`, `gruvbox`.
 - **Banned Patterns:** `#38BDF8`, `#08090D`, `#000000`, `radial-gradient`, hue `linear-gradient`, gradient text, colored glows/shadows, `#hero-ray-canvas`, `backdrop-filter` neon glass, pulsing dot animations, `transition: all`, `hover:scale`, emojis.

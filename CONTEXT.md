@@ -8,8 +8,8 @@
 ## 1. Currently Completed — Editorial Graphite & Paper Overhaul
 - **Visual System ([`src/styles/litho-design-system.css`](src/styles/litho-design-system.css)):**
   - Converted from the earlier Obsidian Foundry cyan aesthetic to the **Editorial Graphite & Paper** system (`79,716` bytes, `509/509` balanced braces).
-  - Default **Graphite dark**: `#0F0F10` / `#141415` / `#19191B` / `#232325` surfaces, quiet `8%` hairlines, `#EDEDED` primary ink and CTA (`#141415` button text), single **Drafting Copper** accent (`#D48454`), and muted positive (`#4CC38A`).
-  - Crisp **Paper light**: `#FAFAFA` / `#FFFFFF` / `#F4F4F5` surfaces, `#171717` primary ink and CTA (`#FFFFFF` button text), `#A85322` copper accent, and `#15803D` positive.
+  - Default **Graphite dark**: `#0F0F10` / `#141415` / `#19191B` / `#232325` surfaces, quiet `8%` hairlines, `#EDEDED` primary ink and CTA (`#141415` button text), single **Drafting Copper** accent (`#D48454`), and **Burnished Brass** proof (`#DFBC88`).
+  - Crisp **Paper light**: `#FAFAFA` / `#FFFFFF` / `#F4F4F5` surfaces, `#171717` primary ink and CTA (`#FFFFFF` button text), `#A85322` copper accent, and **Deep Umber Bronze** proof (`#7C5321`).
   - Strictly **`Geist`** (`400;500;600`) and **`Geist Mono`** (`400;500`), weights `400`–`500` (rare `600`; zero `700`/`800`/`900`), sentence case everywhere, zero trailing periods on headlines/labels/buttons/captions, `4px` spacing scale, nested radius math (`16/12/8/6/4px`), single easing `cubic-bezier(0.22, 1, 0.36, 1)` (`140/200/360ms`), zero glows/gradients/emojis/ambient canvas rays.
   - All **10 quietened themes synced** across CSS `[data-theme]`, `theme.js`, and `terminal.js` `THEME_MAP` (`dark`, `light`, `tokyo-night`, `catppuccin`, `nord`, `everforest`, `retro-82`, `rose-pine`, `hackerman`, `gruvbox`); WCAG AA verified (`>= 4.67:1` across all 8 ink/muted/faint/accent/btn/proof pairs).
 - **Single-Source Data Registry ([`src/scripts/data/projects.js`](src/scripts/data/projects.js)):**
