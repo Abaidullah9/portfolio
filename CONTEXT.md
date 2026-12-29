@@ -1,17 +1,17 @@
 # CONTEXT.md — Live Project Handoff State
 
-> **Last Verified:** 2026-12-27  
+> **Last Verified:** 2026-12-29  
 > **Live URL:** https://abaid-ullah-portfolio.onrender.com/
 
 ---
 
-## 1. Currently Completed — Editorial Graphite & Paper Overhaul
-- **Visual System ([`src/styles/litho-design-system.css`](src/styles/litho-design-system.css)):**
-  - Converted from the earlier Obsidian Foundry cyan aesthetic to the **Editorial Graphite & Paper** system (`79,716` bytes, `509/509` balanced braces).
-  - Default **Graphite dark**: `#0F0F10` / `#141415` / `#19191B` / `#232325` surfaces, quiet `8%` hairlines, `#EDEDED` primary ink and CTA (`#141415` button text), single **Drafting Copper** accent (`#D48454`), and **Burnished Brass** proof (`#DFBC88`).
-  - Crisp **Paper light**: `#FAFAFA` / `#FFFFFF` / `#F4F4F5` surfaces, `#171717` primary ink and CTA (`#FFFFFF` button text), `#A85322` copper accent, and **Deep Umber Bronze** proof (`#7C5321`).
+## 1. Currently Completed — OKLCH Color System & Ultra-Responsive Editorial Overhaul
+- **OKLCH 2-Tier Color System ([`src/styles/litho-design-system.css`](src/styles/litho-design-system.css)):**
+  - Replaced ad-hoc hex literals with 4 perceptually uniform, sRGB gamut-safe OKLCH primitive ramps in `:root` (**Warm Mineral Stone** `H=55°`, **Architectural Copper** `H=44°`, **Burnished Brass** `H=78°`, **Garnet Danger** `H=20°`) mapped strictly into semantic tokens (`0` raw hex literals in component selectors, `0` green proof tokens).
+  - Verified both **WCAG 2.1** and **APCA 0.0.98G-4g** across dark (`#141211` / `#1B1917` / `#F0EDEB` / `#EFA788` / `#E2BE87` / `#EE9292`), light (`#FCFAF8` / `#FFFFFF` / `#141211` / `#883E1A` / `#745213` / `#8A232D`), and separate dark/light `@media (prefers-contrast: more)` blocks.
+  - Ultra-responsive polish (`320px`–`1920px+`): `dvh` units (`0` `vh` hits), `viewport-fit=cover` + `env(safe-area-inset-*)`, `overscroll-behavior: contain`, `touch-action: manipulation`, `@media (hover: none)` guards, `text-wrap: balance/pretty`, header collapse at `<= 920px` with `44×44` `#mobile-cmdk-open-btn` search trigger, wrapped filter/tab rows on touch screens, compact 3-column PaySplit ledger (`<= 480px`), stacked education/timeline headers (`<= 640px`), and `>= 44px` mobile touch targets.
   - Strictly **`Geist`** (`400;500;600`) and **`Geist Mono`** (`400;500`), weights `400`–`500` (rare `600`; zero `700`/`800`/`900`), sentence case everywhere, zero trailing periods on headlines/labels/buttons/captions, `4px` spacing scale, nested radius math (`16/12/8/6/4px`), single easing `cubic-bezier(0.22, 1, 0.36, 1)` (`140/200/360ms`), zero glows/gradients/emojis/ambient canvas rays.
-  - All **10 quietened themes synced** across CSS `[data-theme]`, `theme.js`, and `terminal.js` `THEME_MAP` (`dark`, `light`, `tokyo-night`, `catppuccin`, `nord`, `everforest`, `retro-82`, `rose-pine`, `hackerman`, `gruvbox`); WCAG AA verified (`>= 4.67:1` across all 8 ink/muted/faint/accent/btn/proof pairs).
+  - All **10 quietened themes synced** across CSS `[data-theme]`, `theme.js`, and `terminal.js` `THEME_MAP` (`dark`, `light`, `tokyo-night`, `catppuccin`, `nord`, `everforest`, `retro-82`, `rose-pine`, `hackerman`, `gruvbox`).
 - **Single-Source Data Registry ([`src/scripts/data/projects.js`](src/scripts/data/projects.js)):**
   - 10 ES module exports: `PROFILE_INFO`, `PROOF_METRICS`, `ROLE_TRACKS`, `RESUMES_DATA`, `WORKBENCH_DATA`, `ARCHITECTURE_BLUEPRINTS`, `FYP_DATA`, `INTERNSHIPS_DATA`, `CERTIFICATIONS_DATA`, `PROJECTS_DATA`.
   - Unslopped sentence-case copy (`headline: "Ledgers, compilers, and production APIs"`), zero emojis, zero hype words, zero fabricated stars/forks/counts (`testCount` strictly PaySplit `447 tests`, Humify `380 tests`, HomeLedger `105 tests`).
@@ -49,9 +49,9 @@
 ---
 
 ## 4. Build & Verification Status
-- **`pnpm run build` (`vite v6.4.6`):** **PASS** (`2026-12-27`, built in `234ms`, exit `0`):
-  - `dist/index.html`: `37.55 kB` (gzip `7.84 kB`)
-  - `dist/assets/index-B3rAwT70.css`: `61.46 kB` (gzip `11.21 kB`)
-  - `dist/assets/index-DoZjLVix.js`: `117.34 kB` (gzip `32.89 kB`)
-- **Static Hard-Ban Audit:** **0 hits** across `index.html`, CSS, JS, `projects.js`, and `favicon.svg`.
-- **Headless Chrome E2E & Visual QA:** **26/26 PASS**, `0` console/page/log errors, `0` horizontal overflow at `1440/1024/768/390/360`, and 6 screenshots visually approved (see [`TESTING.md`](TESTING.md)).
+- **`pnpm run build` (`vite v6.4.6`):** **PASS** (`2026-12-29`, built in `231ms`, exit `0`):
+  - `dist/index.html`: `38.06 kB` (gzip `7.88 kB`)
+  - `dist/assets/index-D00EABZf.css`: `67.48 kB` (gzip `12.44 kB`)
+  - `dist/assets/index-yWYlOnNc.js`: `117.53 kB` (gzip `32.93 kB`)
+- **Static & Color Audits:** **0 raw hex literals in components**, **0 `vh` hits**, **0 banned/green hits**, **100% WCAG 2.1 + APCA PASS** across dark, light, and `prefers-contrast: more`.
+- **Headless Chrome 6-Viewport QA:** `0` console/page errors, `0` horizontal overflow at `1440/1024/768/414/375/320`, all mobile touch targets `>= 44px`, and 6 screenshots visually inspected (see [`TESTING.md`](TESTING.md)).

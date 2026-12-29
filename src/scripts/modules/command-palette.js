@@ -162,6 +162,7 @@ export function initCommandPalette() {
   const results = document.getElementById("cmdk-results");
   const closeBtn = document.getElementById("cmdk-close");
   const openBtn = document.getElementById("cmdk-open-btn");
+  const mobileOpenBtn = document.getElementById("mobile-cmdk-open-btn");
 
   if (!overlay || !dialog || !input || !results) return;
 
@@ -310,6 +311,10 @@ export function initCommandPalette() {
 
   if (openBtn) {
     openBtn.addEventListener("click", () => openCommandPalette());
+  }
+
+  if (mobileOpenBtn) {
+    mobileOpenBtn.addEventListener("click", () => openCommandPalette());
   }
 
   document.querySelectorAll("[data-cmdk-open]").forEach((btn) => {

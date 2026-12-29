@@ -1,20 +1,19 @@
 # TESTING.md — Verification, Hard-Ban Audit & Results
 
-## 1. Production Build (Verified 2026-12-27)
-- **Command:** `pnpm run build` (`vite v6.4.6`, exit `0`, built in `234ms`, zero errors/warnings):
-  - `dist/index.html`: `37.55 kB` (gzip `7.84 kB`)
-  - `dist/assets/index-B3rAwT70.css`: `61.46 kB` (gzip `11.21 kB`)
-  - `dist/assets/index-DoZjLVix.js`: `117.34 kB` (gzip `32.89 kB`)
+## 1. Production Build (Verified 2026-12-29)
+- **Command:** `pnpm run build` (`vite v6.4.6`, exit `0`, built in `231ms`, zero errors/warnings):
+  - `dist/index.html`: `38.06 kB` (gzip `7.88 kB`)
+  - `dist/assets/index-D00EABZf.css`: `67.48 kB` (gzip `12.44 kB`)
+  - `dist/assets/index-yWYlOnNc.js`: `117.53 kB` (gzip `32.93 kB`)
 
 ---
 
-## 2. Static Hard-Ban & Contract Audit (`0` hits)
+## 2. Static, OKLCH, APCA & Hard-Ban Audit (`0` hits)
 Verified across `index.html`, `src/styles/litho-design-system.css`, `src/scripts/main.js`, `src/scripts/modules/*`, `src/scripts/data/projects.js`, and `public/favicon.svg`:
-- Zero banned colors (`#38BDF8`, `#08090D`, `#000000`), gradients, glows, `hero-ray-canvas`, `<canvas>` elements, `transition: all`, `hover:scale`, `uppercase`, `Bricolage`/`Plus Jakarta`/`JetBrains`/`Inter`, font weights `700`–`900`, `kanagawa`, `marketplace.lithomd.tech`, hype words, or emojis.
-- Exact 10 themes synced across CSS `[data-theme]`, `theme.js`, and `terminal.js` `THEME_MAP` (WCAG AA `>= 4.67:1`).
+- **0 raw hex literals** in component CSS selectors; **0 `vh` hits** (`100%` `dvh`); **0 banned/green proof hits** (`#38BDF8`, `#08090D`, `#000000`, `#4CC38A`, `#15803D`, `Bricolage`, `Plus Jakarta`, `JetBrains`, `hero-ray-canvas`, `transition: all`, `animate-pulse`, `kanagawa`, `marketplace.lithomd.tech`).
+- **OKLCH + WCAG 2.1 + APCA 0.0.98G-4g:** `ALL PASS: true` across dark (`19/19`), light (`19/19`), and separate `prefers-contrast: more` blocks (`8/8`).
+- Exact 10 themes synced across CSS `[data-theme]`, `theme.js`, and `terminal.js` `THEME_MAP`.
 - `toast.js` verified as strict no-op `showToast()` (ADR-004).
-- All 3 PaySplit `WORKBENCH_DATA` modes (`equal`, `shares`, `exact`) verified: `sum(allocations.minor) === 480000`, `sum(drMinor) - sum(crMinor) === 0`.
-- `9/9` local `public/` assets verified.
 
 ---
 
@@ -30,8 +29,8 @@ Executed via Node 22 WebSocket CDP + headless Chrome against `vite preview` (`0`
 | Editorial flagship rows (`01`–`04`) | PASS | Border-top hairline rows with `01`–`04` tabular index; Litho's 5 action buttons fit on one row at `1440px` |
 | Role Lens & Catalog | PASS | Filters, `.is-role-match`, CV CTA update, search (`kafka`=2), `backend`=3, Split View (16 items), zero dead links |
 | Modals, `⌘K` & Terminal | PASS | Project, Resume (3 PDFs), Credential Lightbox, `⌘K` palette, Terminal + `nord` reload persistence, inline `Copied` with zero toasts |
-| Images & Responsive | PASS | `5/5` above-fold/key `<img>` loaded; zero horizontal overflow at `1440`, `1024`, `768`, `390`, `360` |
-| Visual screenshots (6 PNGs) | PASS | Inspected desktop dark hero + PaySplit workbench, dark flagship rows, light hero + flagship, mobile `390px` dark, Litho proof paper, and Humify RBAC trace |
+| Images & Responsive (6 viewports) | PASS | `0` horizontal overflow at `1440×900` (`1425<=1440`), `1024×768` (`1009<=1024`), `768×1024`, `414×896`, `375×812`, `320×568`; all mobile `375px` touch targets `>= 44px`; PaySplit `Entry` col hidden `<= 480px`; `#mobile-cmdk-open-btn` opens palette |
+| Visual screenshots (6 PNGs) | PASS | Inspected `1440×900` dark & light, `768×1024` tablet dark, `375×812` mobile dark, `320×568` hero & education (`CGPA 3.351 / 4.00` in Burnished Brass, zero clipping) |
 
 ---
 

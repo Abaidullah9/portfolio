@@ -95,7 +95,7 @@ function renderPaySplitStage(stageEl, data) {
         <thead>
           <tr>
             <th scope="col">Account</th>
-            <th scope="col">Entry</th>
+            <th scope="col" class="wb-col-entry">Entry</th>
             <th scope="col" class="num">DR (${escapeHtml(data.currency)})</th>
             <th scope="col" class="num">CR (${escapeHtml(data.currency)})</th>
           </tr>
@@ -106,7 +106,7 @@ function renderPaySplitStage(stageEl, data) {
               (row) => `
                 <tr>
                   <td>${escapeHtml(row.account)}</td>
-                  <td class="wb-meta-label">${escapeHtml(row.memo)}</td>
+                  <td class="wb-meta-label wb-col-entry">${escapeHtml(row.memo)}</td>
                   <td class="num dr">${row.drMinor ? escapeHtml(formatMinorUnits(row.drMinor)) : "—"}</td>
                   <td class="num cr">${row.crMinor ? escapeHtml(formatMinorUnits(row.crMinor)) : "—"}</td>
                 </tr>
@@ -116,7 +116,8 @@ function renderPaySplitStage(stageEl, data) {
         </tbody>
         <tfoot>
           <tr class="wb-total-row ${balanced ? "is-balanced" : ""}">
-            <td colspan="2">Balance check (DR − CR = ${escapeHtml(formatMinorUnits(delta))})</td>
+            <td class="wb-total-label">Balance check (DR − CR = ${escapeHtml(formatMinorUnits(delta))})</td>
+            <td class="wb-col-entry"></td>
             <td class="num">${escapeHtml(formatMinorUnits(totalDr))}</td>
             <td class="num">${escapeHtml(formatMinorUnits(totalCr))}</td>
           </tr>

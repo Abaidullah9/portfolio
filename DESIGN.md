@@ -10,22 +10,28 @@
 
 ---
 
-## 2. Color Tokens & 10 Quietened Themes
-- **Graphite Dark (default `[data-theme="dark"]`):**
-  - Surfaces: `#0F0F10` (recessed/terminal), `#141415` (`--bg`), `#19191B` (panel), `#232325` (elevated)
-  - Hairlines: `rgba(237, 237, 237, 0.08)` (`--border`)
-  - Text: `#EDEDED` (primary), `#A1A1A6` (secondary), `#85858B` (muted)
-  - Primary CTA: `#EDEDED` background with `#141415` ink
-  - Single Accent: **Drafting Copper `#D48454`** · Proof / Verified: **Burnished Brass `#DFBC88`** · Muted Danger: `#E06C65`
-- **Paper Light (`[data-theme="light"]`):**
-  - Surfaces: `#FAFAFA` (`--bg`), `#FFFFFF` (panel), `#F4F4F5` (elevated)
-  - Hairlines: `rgba(23, 23, 23, 0.08)`
-  - Text: `#171717` (primary), `#525252` (secondary), `#737373` (muted)
-  - Primary CTA: `#171717` background with `#FFFFFF` ink
-  - Single Accent: **Drafting Copper `#A85322`** · Proof / Verified: **Deep Umber Bronze `#7C5321`** · Muted Danger: `#B91C1C`
-- **10 Synced Theme IDs** (WCAG AA `>= 4.67:1`, zero glows/gradients/neon borders across all palettes):
+## 2. OKLCH 2-Tier Color Tokens & 10 Quietened Themes
+Built from 4 perceptually uniform, sRGB gamut-safe OKLCH primitive ramps in `:root` (never consumed directly by component selectors; zero raw hex literals in component CSS):
+- **Warm Mineral Stone** (`H=55°`, subtle chroma `0.003–0.006`): `--stone-50` `#FCFAF8` → `--stone-950` `#0E0C0B`
+- **Architectural Copper** (`H=44°`, `34°` from Brass, `24°` from Crimson): `--copper-50` `#FFF2ED` → `--copper-950` `#27140C`
+- **Burnished Brass** (`H=78°`, zero green proof tokens): `--brass-50` `#FDF4E7` → `--brass-950` `#21180A`
+- **Garnet Danger** (`H=20°`, `24°` from Copper): `--crimson-50` `#FFF1F0` → `--crimson-950` `#270F0F`
+
+Measured semantic mappings (verified against actual rendered containers with both **WCAG 2.1** and **APCA 0.0.98G-4g**):
+- **Dark (`[data-theme="dark"]`):**
+  - Surfaces: `--bg-deep` `#0E0C0B`, `--bg` `#141211`, `--surface` `#1B1917`, `--surface-elevated` `#252221`
+  - Text: `--text` `#F0EDEB` (`16.03:1` / `Lc -95.8` on `--bg`), `--muted` `#C2BEBC` (`10.13:1` / `Lc -67.3`), `--faint` `#9D9A98` (`6.68:1` / `Lc -47.4`)
+  - Primary CTA: `#F0EDEB` fill with `#0E0C0B` ink (`16.74:1` / `Lc 95.3`)
+  - Accent: `--copper-300` `#EFA788` (`9.39:1` / `Lc -63.4`) · Proof: `--brass-300` `#E2BE87` (`10.63:1` / `Lc -70.0`) · Danger: `--crimson-300` `#EE9292` (`8.15:1` / `Lc -56.5`)
+- **Light (`[data-theme="light"]`):**
+  - Surfaces: `--bg-deep` `#F0EDEB`, `--bg` `#FCFAF8`, `--surface` `#FFFFFF`, `--surface-elevated` `#F0EDEB`
+  - Text: `--text` `#141211` (`18.68:1` / `Lc 105.2` on `--surface`), `--muted` / `--faint` `#676461` (`5.88:1` / `Lc 79.4`)
+  - Primary CTA: `#141211` fill with `#FFFFFF` ink (`18.68:1` / `Lc -107.3`)
+  - Accent: `--copper-700` `#883E1A` (`7.63:1` / `Lc 86.0`) · Proof: `--brass-700` `#745213` (`7.10:1` / `Lc 84.4`) · Danger: `--crimson-700` `#8A232D` (`8.90:1` / `Lc 89.3`)
+- **Increased Contrast (`@media (prefers-contrast: more)`):** Separate dark and light overrides widening contrast cleanly (dark text `18.74:1` / `Lc -104.5`, light text `19.52:1` / `Lc 105.7`).
+- **10 Synced Theme IDs** (zero glows/gradients/neon borders/green proof tokens across all palettes):
   `dark`, `light`, `tokyo-night`, `catppuccin`, `nord`, `everforest`, `retro-82`, `rose-pine`, `hackerman`, `gruvbox`.
-- **Banned Patterns:** `#38BDF8`, `#08090D`, `#000000`, `radial-gradient`, hue `linear-gradient`, gradient text, colored glows/shadows, `#hero-ray-canvas`, `backdrop-filter` neon glass, pulsing dot animations, `transition: all`, `hover:scale`, emojis.
+- **Banned Patterns:** `#38BDF8`, `#08090D`, `#000000`, green proof tokens (`#4CC38A`, `#15803D`), raw hex literals in components, `vh` units (use `dvh`), `radial-gradient`, hue `linear-gradient`, gradient text, colored glows/shadows, `#hero-ray-canvas`, `backdrop-filter` neon glass, pulsing dot animations, `transition: all`, `hover:scale`, emojis.
 
 ---
 
@@ -42,7 +48,7 @@
 - **Nested Radius Math:** Panels `16px` · cards `12px` · buttons/inputs `8px` · tags/keycaps `4px–6px`. Zero gratuitous `999px` full pills.
 - **Icons:** Uniform `16px` stroke `1.5` monochrome inline SVGs taking text-role color (`20px` flat brand glyph in header).
 - **Motion:** Single curve `cubic-bezier(0.22, 1, 0.36, 1)` at `140ms` / `200ms` / `360ms`, animating only `color`, `background-color`, `border-color`, `opacity`, and `transform`; subtle `:active scale(0.98)`; full `@media (prefers-reduced-motion: reduce)`.
-- **Responsive Floor:** Clean single-column collapse below `768px`, `44px` mobile touch targets, zero horizontal overflow down to `360px`.
+- **Responsive Floor (`320px`–`1920px+`):** Header collapses cleanly at `<= 920px` with a `44×44` `#mobile-cmdk-open-btn` search trigger; `100%` `dvh` sizing (zero `vh`); `env(safe-area-inset-*)` and `overscroll-behavior: contain` on drawers/modals/scroll panes; `touch-action: manipulation` and `>= 44px` touch targets on `<= 768px` and `@media (pointer: coarse)`; `text-wrap: balance/pretty`; wrapped Role Lens / Category / Resume tab rows (`<= 768px`); PaySplit ledger compacts cleanly to 3 columns (`Account | DR | CR`) on `<= 480px`; education/timeline headers stack cleanly on `<= 640px`; zero horizontal overflow down to `320px`.
 
 ---
 
