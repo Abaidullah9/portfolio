@@ -1,10 +1,22 @@
 # TESTING.md — Verification, WebGL2 & Multi-Viewport QA Results
 
 ## 1. Production Build (Verified 2026-12-31)
-- **Command:** `pnpm run build` (`vite v6.4.6`, exit `0`, built in `329ms`, zero errors/warnings):
-  - `dist/index.html`: `48.65 kB` (gzip `10.33 kB`)
-  - `dist/assets/index-CYkcRoys.css`: `91.32 kB` (gzip `16.91 kB`)
-  - `dist/assets/index-Znhvq2d7.js`: `173.88 kB` (gzip `51.21 kB`)
+- **Command:** `pnpm run build` (`vite v6.4.6`, exit `0`, built in `378ms`, zero errors/warnings):
+  - `dist/index.html`: `48.32 kB` (gzip `10.23 kB`)
+  - `dist/assets/index-DU4v0WHh.css`: `91.61 kB` (gzip `16.95 kB`)
+  - `dist/assets/index-pnoSfQTX.js`: `173.54 kB` (gzip `51.12 kB`)
+
+---
+
+## 2. Zero-Gap 11-Stop Scroll Sweep (Verified 2026-12-31)
+Executed via Node WebSocket CDP + headless `google-chrome-stable` (`qa_zero_gap.mjs`):
+- `proofGone: true` (`#story-beat-proof` completely removed)
+- `trackH: 2610` (`290dvh` desktop / `260dvh` mobile; tightened from `4302px`)
+- `chapterCount: 3` (`Intro`, `Litho`, `Workbench` + `Skip`)
+- `allStopsOk: true` — `maxOp: 1` at **every** stop `p ∈ {0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0}` (`revHero: 1` on reverse scroll)
+- `overflow: false` across all 6 viewports (`1440×900`, `1024×768`, `768×1024`, `414×896`, `375×812`, `320×568`)
+- `consoleErrors: []`, `pageErrors: []`, `failedRequests: []`
+- Visually inspected `desktop-p00-hero.png`, `desktop-p30-handoff.png`, `desktop-p50-litho.png`, `desktop-p70-handoff.png`, `desktop-p90-workbench.png`, `mobile-375-p50-litho.png`, and `mobile-375-p95-workbench.png`: frameless radial backdrop shows zero box edge over the hourglass, vertical-reel handoffs avoid both empty gaps and double-exposed text.
 
 ---
 

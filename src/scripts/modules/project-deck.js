@@ -1,9 +1,9 @@
 /**
  * Curved 3D Interactive Project Dossier Shelf (#showcase)
  *
- * Adapted from MotionSites Shelf Hero (CSS 3D perspective arc, spring physics,
- * 90-degree center cover reveal, pointer-fine cover tilt, mask-slide captions,
- * and WAAPI clip-path full-screen dossier sheet expansion).
+ * Pure CSS 3D perspective arc with spring physics, 90-degree center cover reveal,
+ * pointer-fine cover tilt, mask-slide captions, and WAAPI clip-path full-screen
+ * dossier sheet expansion.
  *
  * Zero dependencies. Strictly preserves vertical page scroll (touch-action: pan-y;
  * wheel captures horizontal swipes only).

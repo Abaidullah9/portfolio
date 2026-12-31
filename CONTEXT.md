@@ -9,12 +9,11 @@
 - **Act 1 — WebGL2 Light-Fibre Scroll Story ([`src/scripts/modules/fibre-stage.js`](src/scripts/modules/fibre-stage.js)):**
   - Full-viewport sticky stage (`#story-track` → `#story-stage`) driven by bidirectional smoothed scroll (`95ms` exponential follow) mapped piecewise-linearly (`s → τ`) through monotone cubic (Fritsch–Carlson) keyframe tracks.
   - Pure GLSL ES 3.00 pipeline (zero external media, zero extra runtime dependencies): instanced 96-segment strands with DoF blur + alpha conservation, 2-level separable 9-tap Gaussian bloom (`1/4` + `1/8` res), exponential tone curve (`1 - exp(-c*0.95)`), anti-banding dither, automatic `RGBA16F` → `RGBA8` FBO fallback, `webglcontextlost` handling, CSS/SVG fallback artwork, and `IntersectionObserver` + `visibilitychange` loop pausing.
-  - **4 choreographed beats:**
-    1. `Beat 0 (Hero)`: 300-strand gold fibre fan + drifting bokeh + wall beads, crisp `Geist` H1 (`Ledgers, compilers, and production APIs`), ivory/gold CTA pill + frosted resume pill, and `#hero-metrics-strip`.
-    2. `Beat 1 (Proof)`: Push-in node stem → 460-strand brush framing `930+ automated tests. Four live deployments.`
-    3. `Beat 2 (Litho)`: 250-strand horn twisting into a 72-angle woven hourglass framing `Markdown to LaTeX, lossless round-trip.`
-    4. `Beat 3 (Workbench)`: Braided Catmull-Rom satin tube opening into a 720-strand radial iris behind the 3D perspective-tilted (`48° → 0°`) rising Interactive Engineering Workbench (`#blueprint-card`: `01 PaySplit`, `02 Litho`, `03 Humify`).
-  - Includes right-edge (desktop) / bottom-pill (mobile) `#story-chapter-rail` with 4 beat jump buttons + `Skip` anchor to `#showcase`, fast wall-clock scramble typography (`0.011s/glyph`), and full `prefers-reduced-motion: reduce` static stacked fallback.
+  - **3 continuous zero-gap vertical-reel beats (`trackH: 2610px`, `allStopsOk: true` across `p = 0.0 → 1.0`):**
+    1. `Beat 0 (Hero)`: 300-strand gold fibre fan, drifting bokeh, and wall beads framing identity pill, headline, CTAs, and proof strip.
+    2. `Beat 1 (Litho)`: Frameless editorial spotlight over the 72-angle woven hourglass (`Markdown to LaTeX, lossless round-trip.`) with direct links to `lithomd.tech` and `lithomd.tech/marketplace` — slides vertically up right as Hero exits (zero empty gap, zero double-exposure).
+    3. `Beat 2 (Workbench)`: 3D perspective-tilted (`38° → 0°`) Interactive Engineering Workbench (`#blueprint-card`: `01 PaySplit`, `02 Litho`, `03 Humify`) rising smoothly beneath the braided Catmull-Rom satin tube and 720-strand radial iris.
+  - Includes 3-chapter `#story-chapter-rail` (`Intro`, `Litho`, `Workbench`) + `Skip` anchor to `#showcase`, fast wall-clock scramble typography (`0.011s/glyph`), and full `prefers-reduced-motion: reduce` static stacked fallback. Removed the old floating `930+` proof card (`#story-beat-proof`).
 - **Act 2 — Curved 3D Interactive Project Dossier Shelf ([`src/scripts/modules/project-deck.js`](src/scripts/modules/project-deck.js)):**
   - Pure CSS 3D (`perspective: 1400px`) curved arc showcasing 10 flagship/verified systems from `PROJECTS_DATA` with `3×` wraparound (`30` virtual dossiers), spring physics, `90°` center cover reveal (hiding off-center covers and active spines cleanly), pointer-fine cursor tilt, horizontal drag/wheel/button/ruler controls (`touch-action: pan-y` — never traps vertical scrolling), masked-line caption swaps, and a **WAAPI `clip-path` full-screen dossier sheet** (`#deck-sheet`).
 - **Palette & Themes ([`src/styles/litho-design-system.css`](src/styles/litho-design-system.css), [`src/scripts/modules/theme.js`](src/scripts/modules/theme.js), [`public/favicon.svg`](public/favicon.svg)):**
@@ -33,8 +32,8 @@
 ---
 
 ## 3. Build & Verification Status
-- **`pnpm run build` (`vite v6.4.6`):** **PASS** (`2026-12-31`, built in `329ms`, exit `0`):
-  - `dist/index.html`: `48.65 kB` (gzip `10.33 kB`)
-  - `dist/assets/index-CYkcRoys.css`: `91.32 kB` (gzip `16.91 kB`)
-  - `dist/assets/index-Znhvq2d7.js`: `173.88 kB` (gzip `51.21 kB`)
-- **Headless Chrome WebGL2 + 6-Viewport QA:** `0` console errors, `0` page errors, `0` failed requests, `Geist` + `Geist Mono` loaded, WebGL2 `stageAttr: "active"`, bidirectional scroll verified (Beat 0 → 1 → 2 → 3 → reverse to Beat 0), Workbench balanced (`DR − CR = 0.00`), 3D deck + WAAPI `#deck-sheet` verified, `badge-proof` rendered warm copper (`rgb(229, 150, 116)` — zero green), `overflow: false` across all 6 viewports (`1440/1024/768/414/375/320`), and `prefers-reduced-motion: reduce` verified (see [`TESTING.md`](TESTING.md)).
+- **`pnpm run build` (`vite v6.4.6`):** **PASS** (`2026-12-31`, built in `378ms`, exit `0`):
+  - `dist/index.html`: `48.32 kB` (gzip `10.23 kB`)
+  - `dist/assets/index-DU4v0WHh.css`: `91.61 kB` (gzip `16.95 kB`)
+  - `dist/assets/index-pnoSfQTX.js`: `173.54 kB` (gzip `51.12 kB`)
+- **Zero-Gap 11-Stop Scroll QA:** `proofGone: true`, `trackH: 2610`, `chapterCount: 3`, `allStopsOk: true` (`maxOp: 1` at every single stop `p = 0.0, 0.1, ..., 1.0`), `revHero: 1`, `overflow: false` across all 6 viewports (`1440/1024/768/414/375/320`), `0` console/page/network errors (see [`TESTING.md`](TESTING.md)).

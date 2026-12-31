@@ -12,11 +12,11 @@
  * Strictly degrades cleanly under prefers-reduced-motion or missing WebGL2.
  */
 
-const TAU_SCROLL_S = [0, 2.5, 3.0, 10.5, 11.1, 18.0];
-const TAU_SCROLL_T = [3.2, 5.7, 7.0, 14.5, 15.7, 22.6];
+const TAU_SCROLL_S = [0, 4.5, 9.0, 12.6, 15.8, 18.0];
+const TAU_SCROLL_T = [3.2, 6.4, 14.3, 18.6, 21.8, 22.6];
 
-// Story beat jump targets (s values along [0..18])
-const BEAT_S_TARGETS = [0, 2.1, 10.55, 18.0];
+// Story beat jump targets (normalized progress p in [0..1])
+const BEAT_P_TARGETS = [0.0, 0.48, 0.94];
 
 // Seeded PRNG (mulberry32) so fibre geometry is deterministic and art-directed
 function mulberry32(seed) {
@@ -1191,10 +1191,10 @@ export function syncFibreTheme(themeId) {
 export function jumpToStoryBeat(beatIndex) {
   const track = document.getElementById("story-track");
   if (!track) return;
-  const clamped = clamp(Number(beatIndex) || 0, 0, BEAT_S_TARGETS.length - 1);
-  const s = BEAT_S_TARGETS[clamped];
+  const clamped = clamp(Number(beatIndex) || 0, 0, BEAT_P_TARGETS.length - 1);
+  const p = BEAT_P_TARGETS[clamped];
   const maxScroll = Math.max(0, track.offsetHeight - window.innerHeight);
-  const targetTop = track.offsetTop + (s / 18) * maxScroll;
+  const targetTop = track.offsetTop + p * maxScroll;
   window.scrollTo({ top: targetTop, behavior: "smooth" });
 }
 
@@ -1205,7 +1205,6 @@ export function initFibreStage() {
   if (!track || !stage || !canvas) return null;
 
   const beatHero = document.getElementById("story-beat-hero");
-  const beatProof = document.getElementById("story-beat-proof");
   const beatCompiler = document.getElementById("story-beat-compiler");
   const wbWrap = document.getElementById("story-workbench-wrap");
   const heroCta = document.getElementById("story-hero-cta");
@@ -1214,7 +1213,6 @@ export function initFibreStage() {
   const chapterBtns = Array.from(document.querySelectorAll("[data-story-jump]"));
 
   const heroScramble = createScrambler(document.getElementById("story-hero-title"), 0.08);
-  const proofScramble = createScrambler(document.getElementById("story-proof-title"), 0.0);
   const compScramble = createScrambler(document.getElementById("story-compiler-title"), 0.0);
 
   const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -1724,17 +1722,15 @@ export function initFibreStage() {
     gl.bindVertexArray(null);
   }
 
-  // DOM choreography synced to tau (wall-clock scramblers never stall on slower GPUs)
-  let proofEntered = false;
+  // DOM choreography driven continuously by normalized scroll pSm in [0..1]
+  // Overlapping crossfades guarantee ZERO empty scroll frames anywhere in #story-track.
   let compEntered = false;
-  let proofStartMs = 0;
   let compStartMs = 0;
 
-  function applyDomChoreography(tau, tSec, _dt) {
+  function applyDomChoreography(pSm, tSec) {
     const nowMs = performance.now();
     if (reducedMotion) {
       heroScramble.finish();
-      proofScramble.finish();
       compScramble.finish();
       if (beatHero) {
         beatHero.style.opacity = "1";
@@ -1766,77 +1762,56 @@ export function initFibreStage() {
       heroSecondary.style.opacity = String(smoothstep(0.75, 1.15, tSec));
     }
 
-    // Beat 0: Hero
+    // Beat 0: Hero (physical vertical reel glide up — never overlaps Litho, never blank)
     if (beatHero) {
-      const out = smoothstep(3.5, 4.05, tau);
-      const op = 1 - out;
+      const out = smoothstep(0.18, 0.34, pSm);
+      const op = 1 - smoothstep(0.28, 0.36, pSm);
       beatHero.style.opacity = op.toFixed(3);
-      beatHero.style.transform = `translate3d(0, ${(-out * 52).toFixed(1)}px, 0)`;
-      beatHero.style.pointerEvents = op > 0.25 ? "auto" : "none";
+      beatHero.style.transform = `translate3d(0, ${(-out * 102).toFixed(2)}dvh, 0)`;
+      beatHero.style.pointerEvents = out < 0.25 ? "auto" : "none";
       beatHero.style.visibility = op <= 0.01 ? "hidden" : "visible";
     }
 
-    // Beat 1: Proof (Node brush)
-    if (beatProof) {
-      const pIn = smoothstep(4.65, 5.15, tau);
-      const pOut = smoothstep(7.05, 7.85, tau);
-      const op = pIn * (1 - pOut);
-      if (pIn > 0.1 && !proofEntered) {
-        proofEntered = true;
-        proofStartMs = nowMs;
-        proofScramble.reset();
-      } else if (pIn <= 0.02) {
-        proofEntered = false;
-      }
-      if (proofEntered) {
-        proofScramble.update((nowMs - proofStartMs) / 1000);
-      }
-      const ySlide = (1 - pIn) * 26 - pOut * 54;
-      beatProof.style.opacity = op.toFixed(3);
-      beatProof.style.transform = `translate3d(0, ${ySlide.toFixed(1)}px, 0)`;
-      beatProof.style.pointerEvents = op > 0.25 ? "auto" : "none";
-      beatProof.style.visibility = op <= 0.01 ? "hidden" : "visible";
-    }
-
-    // Beat 2: Compiler / Hourglass
+    // Beat 1: Litho Compiler Spotlight (slides cleanly from +102dvh -> 0 -> -102dvh)
     if (beatCompiler) {
-      const cIn = smoothstep(13.65, 14.15, tau);
-      const cOut = smoothstep(15.65, 16.35, tau);
-      const op = cIn * (1 - cOut);
-      if (cIn > 0.1 && !compEntered) {
+      const cIn = smoothstep(0.18, 0.34, pSm);
+      const cOut = smoothstep(0.59, 0.74, pSm);
+      const opIn = smoothstep(0.16, 0.24, pSm);
+      const opOut = 1 - smoothstep(0.68, 0.76, pSm);
+      const op = opIn * opOut;
+      if (cIn > 0.05 && !compEntered) {
         compEntered = true;
         compStartMs = nowMs;
         compScramble.reset();
-      } else if (cIn <= 0.02) {
+      } else if (cIn <= 0.01) {
         compEntered = false;
       }
       if (compEntered) {
         compScramble.update((nowMs - compStartMs) / 1000);
       }
-      const ySlide = (1 - cIn) * 24 - cOut * 48;
+      const yDvh = (1 - cIn) * 102 - cOut * 102;
       beatCompiler.style.opacity = op.toFixed(3);
-      beatCompiler.style.transform = `translate3d(0, ${ySlide.toFixed(1)}px, 0)`;
-      beatCompiler.style.pointerEvents = op > 0.25 ? "auto" : "none";
+      beatCompiler.style.transform = `translate3d(0, ${yDvh.toFixed(2)}dvh, 0)`;
+      beatCompiler.style.pointerEvents = cIn > 0.7 && cOut < 0.25 ? "auto" : "none";
       beatCompiler.style.visibility = op <= 0.01 ? "hidden" : "visible";
     }
 
-    // Beat 3: Rising 3D Workbench
+    // Beat 2: Rising 3D Workbench (slides continuously up right beneath Litho)
     if (wbWrap) {
-      const wp = TRACKS.wbProgress(tau);
-      const tilt = (1 - wp) * 48;
-      const liftY = (1 - wp) * 56;
-      const op = smoothstep(0.0, 0.28, wp);
+      const wp = smoothstep(0.59, 0.84, pSm);
+      const op = smoothstep(0.57, 0.65, pSm);
+      const tilt = (1 - wp) * 38;
+      const liftY = (1 - wp) * 96;
       wbWrap.style.opacity = op.toFixed(3);
       wbWrap.style.transform = `translate3d(0, ${liftY.toFixed(2)}dvh, 0) perspective(1400px) rotateX(${tilt.toFixed(2)}deg)`;
-      wbWrap.style.pointerEvents = tau >= 20.5 ? "auto" : "none";
+      wbWrap.style.pointerEvents = pSm >= 0.74 ? "auto" : "none";
       wbWrap.style.visibility = op <= 0.01 ? "hidden" : "visible";
     }
 
-    // Active chapter indicator
+    // Active chapter indicator (3 beats: 0 Intro, 1 Litho, 2 Workbench)
     let activeBeat = 0;
-    if (tau >= 18.8) activeBeat = 3;
-    else if (tau >= 12.2) activeBeat = 2;
-    else if (tau >= 4.2) activeBeat = 1;
+    if (pSm >= 0.72) activeBeat = 2;
+    else if (pSm >= 0.31) activeBeat = 1;
     chapterBtns.forEach((btn) => {
       const idx = Number(btn.getAttribute("data-story-jump"));
       const active = idx === activeBeat;
@@ -1874,8 +1849,9 @@ export function initFibreStage() {
       sSm = Math.abs(sTarget - sSm) > 6 ? sTarget : sTarget + (sSm - sTarget) * Math.exp(-dt / 0.095);
     }
     const tau = scrollToTau(sSm);
+    const pSm = clamp(sSm / 18, 0, 1);
 
-    applyDomChoreography(tau, tSec, dt);
+    applyDomChoreography(pSm, tSec);
     if (webglAlive) {
       renderWebGL(tau, tSec);
     }
@@ -1905,7 +1881,7 @@ export function initFibreStage() {
     "scroll",
     () => {
       if (reducedMotion) {
-        applyDomChoreography(scrollToTau(computeScrollS()), 5, 0.016);
+        applyDomChoreography(clamp(computeScrollS() / 18, 0, 1), 5);
       } else {
         scheduleLoop();
       }
@@ -1932,13 +1908,13 @@ export function initFibreStage() {
 
   reducedMotionQuery.addEventListener("change", (e) => {
     reducedMotion = e.matches;
-    applyDomChoreography(scrollToTau(computeScrollS()), 5, 0.016);
+    applyDomChoreography(clamp(computeScrollS() / 18, 0, 1), 5);
     if (webglAlive) renderWebGL(scrollToTau(computeScrollS()), 5);
     if (!reducedMotion) scheduleLoop();
   });
 
   // Initial synchronous frame (eliminates any flash on load)
-  applyDomChoreography(scrollToTau(sSm), 0.12, 0.016);
+  applyDomChoreography(clamp(sSm / 18, 0, 1), 0.12);
   if (webglAlive) renderWebGL(scrollToTau(sSm), 0.12);
   if (!reducedMotion) scheduleLoop();
 
