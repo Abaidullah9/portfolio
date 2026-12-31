@@ -14,10 +14,10 @@ export const PROFILE_INFO = {
   github: "https://github.com/Abaidullah9",
   linkedin: "https://www.linkedin.com/in/abaidullah-bhatti-579b98290",
   availability: "Abaid Ullah Bhatti · Lahore · Open to software engineering roles",
-  eyebrow: "Software engineer · Backend, systems, and full-stack · UET Lahore",
-  headline: "Ledgers, compilers, and production APIs",
-  title: "Ledgers, compilers, and production APIs",
-  bio: "B.S. Computer Science senior at UET Lahore (7th semester, CGPA 3.351/4.00) and former software engineering intern at Quaid Ventures and Tracking. Compiler lead on Litho (FYP) with shipped engineering work across PaySplit Ledger, Humify, and Shop.co.",
+  eyebrow: "Software engineer · Full-stack, AI, and Flutter · UET Lahore",
+  headline: "Building reliable web, mobile & AI apps",
+  title: "Full-stack, mobile & AI engineer",
+  bio: "B.S. Computer Science senior at UET Lahore (7th semester, CGPA 3.351/4.00) with software engineering internships at Quaid Ventures, Tracking, and iCodeGuru × Pak Angels. Built PaySplit, Humify HR, Shop.co, and Litho.",
   education: {
     institution: "University of Engineering and Technology (UET), Lahore",
     degree: "B.S. in Computer Science (7th semester)",
@@ -198,10 +198,10 @@ export const ROLE_TRACKS = [
   },
   {
     id: "ai-systems",
-    label: "AI & compilers",
+    label: "AI & systems",
     catalogCategory: "ai-systems",
     resumeTrack: "ai",
-    summary: "AST-to-LaTeX compiler, Tectonic, RAG, B2B automation, and C++",
+    summary: "RAG pipelines, MCP servers, B2B AI automation, and document engines",
     highlightIds: [
       "litho-ecosystem",
       "locallead-ai",
@@ -246,7 +246,7 @@ export const RESUMES_DATA = [
     shortLabel: "AI & systems",
     pdfUrl: "/Abaid_Ullah_AI_Resume.pdf",
     filename: "Abaid_Ullah_AI_Resume.pdf",
-    bestFor: "AI engineering, LLM/RAG, compiler, and Python/C++ roles",
+    bestFor: "AI engineering, LLM/RAG, MCP, and Python/C++ systems roles",
     highlights: [
       "Top performer — iCodeGuru × Pak Angels GenAI",
       "Litho AST-to-LaTeX compiler and Tectonic TeX fork",

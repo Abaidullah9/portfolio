@@ -1,10 +1,14 @@
 # TESTING.md — Verification, WebGL2 & Multi-Viewport QA Results
 
 ## 1. Production Build (Verified 2026-12-31)
-- **Command:** `pnpm run build` (`vite v6.4.6`, exit `0`, built in `392ms`, zero errors/warnings):
-  - `dist/index.html`: `47.92 kB` (gzip `10.17 kB`)
+- **Command:** `pnpm run build` (`vite v6.4.6`, exit `0`, built in `394ms`, zero errors/warnings):
+  - `dist/index.html`: `47.87 kB` (gzip `10.19 kB`)
   - `dist/assets/index-BgKSekx9.css`: `91.19 kB` (gzip `16.89 kB`)
-  - `dist/assets/index-DHuJMy0h.js`: `176.35 kB` (gzip `52.04 kB`)
+  - `dist/assets/index-C_RXZGVC.js`: `176.36 kB` (gzip `52.05 kB`)
+
+### Simplified Copy & 11-Stop Scroll QA (`qa_zero_gap.mjs`)
+- Hero (`Building reliable web, mobile & AI apps`) and Beat 1 (`Clean architecture, tested end to end.`) verified visually on `1440×900` and `375×812`.
+- `proofGone: true`, `trackH: 2610`, `chapterCount: 3`, `allStopsOk: true` (`maxOp: 1` at `p = 0.0..1.0`), `revHero: 1`, `overflow: false` across all 6 viewports (`1440/1024/768/414/375/320`), `consoleErrors: []`, `pageErrors: []`, `failedRequests: []`.
 
 ### Automatic Beat-to-Beat Scroll Advance QA (`qa_autoscroll.mjs`)
 - `skipGone: true` (`.chapter-skip` removed; 3 symmetrical dots verified visually on `1440×900` & `375×812`)
