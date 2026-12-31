@@ -1189,13 +1189,16 @@ export function syncFibreTheme(themeId) {
 }
 
 export function jumpToStoryBeat(beatIndex) {
+  if (controllerRef && typeof controllerRef.goToStop === "function") {
+    controllerRef.goToStop(beatIndex);
+    return;
+  }
   const track = document.getElementById("story-track");
   if (!track) return;
   const clamped = clamp(Number(beatIndex) || 0, 0, BEAT_P_TARGETS.length - 1);
   const p = BEAT_P_TARGETS[clamped];
   const maxScroll = Math.max(0, track.offsetHeight - window.innerHeight);
-  const targetTop = track.offsetTop + p * maxScroll;
-  window.scrollTo({ top: targetTop, behavior: "smooth" });
+  window.scrollTo({ top: track.offsetTop + p * maxScroll, behavior: "smooth" });
 }
 
 export function initFibreStage() {
@@ -1913,6 +1916,194 @@ export function initFibreStage() {
     if (!reducedMotion) scheduleLoop();
   });
 
+  // ========================================================================
+  // Automatic beat-to-beat scroll advance (wheel, touch swipe, keyboard)
+  // Beats 0 (Intro) -> 1 (Litho) -> 2 (Workbench) -> 3 (#showcase exit)
+  // ========================================================================
+  let autoRafId = 0;
+  let autoLockUntil = 0;
+
+  function getMaxTrackScroll() {
+    return Math.max(1, track.offsetHeight - window.innerHeight);
+  }
+
+  function getStopY(stopIndex) {
+    const idx = clamp(Number(stopIndex) || 0, 0, 3);
+    if (idx < 3) {
+      const targetP = idx === 2 ? 0.96 : BEAT_P_TARGETS[idx];
+      return Math.round(track.offsetTop + targetP * getMaxTrackScroll());
+    }
+    const showcase = document.getElementById("showcase");
+    if (showcase) {
+      return Math.max(0, Math.round(showcase.offsetTop - 64));
+    }
+    return Math.round(track.offsetTop + track.offsetHeight);
+  }
+
+  function getCurrentBeatIndex() {
+    const p = clamp((window.scrollY - track.offsetTop) / getMaxTrackScroll(), 0, 1);
+    if (p < 0.24) return 0;
+    if (p < 0.72) return 1;
+    return 2;
+  }
+
+  function cancelAutoScroll() {
+    if (autoRafId) {
+      window.cancelAnimationFrame(autoRafId);
+      autoRafId = 0;
+    }
+  }
+
+  function animateScrollTo(targetY, durationMs = 680) {
+    cancelAutoScroll();
+    if (reducedMotion || durationMs <= 0) {
+      window.scrollTo({ top: targetY, behavior: "instant" });
+      autoLockUntil = 0;
+      return;
+    }
+    const startY = window.scrollY;
+    const delta = targetY - startY;
+    if (Math.abs(delta) < 2) {
+      window.scrollTo({ top: targetY, behavior: "instant" });
+      return;
+    }
+    const startTime = performance.now();
+    autoLockUntil = startTime + durationMs + 140;
+
+    function tick(now) {
+      const t = clamp((now - startTime) / durationMs, 0, 1);
+      const eased = 1 - Math.pow(1 - t, 3);
+      window.scrollTo({ top: startY + delta * eased, behavior: "instant" });
+      scheduleLoop();
+      if (t < 1) {
+        autoRafId = window.requestAnimationFrame(tick);
+      } else {
+        autoRafId = 0;
+      }
+    }
+    autoRafId = window.requestAnimationFrame(tick);
+  }
+
+  function goToStop(stopIndex) {
+    animateScrollTo(getStopY(stopIndex), 680);
+  }
+
+  function canInterceptStoryScroll() {
+    if (reducedMotion) return false;
+    if (document.body.style.overflow === "hidden") return false;
+    if (document.querySelector(".modal-overlay.open, .deck-sheet.open, .mobile-nav-drawer.open")) {
+      return false;
+    }
+    const trackEndY = track.offsetTop + Math.max(0, track.offsetHeight - window.innerHeight);
+    return window.scrollY <= trackEndY + 12;
+  }
+
+  function cardCanScroll(target, dir) {
+    if (!(target instanceof Element)) return false;
+    const card = target.closest(".story-workbench-card");
+    if (!card) return false;
+    if (card.scrollHeight <= card.clientHeight + 2) return false;
+    if (dir > 0) return card.scrollTop + card.clientHeight < card.scrollHeight - 2;
+    return card.scrollTop > 2;
+  }
+
+  function stepStory(dir) {
+    const cur = getCurrentBeatIndex();
+    const next = clamp(cur + dir, 0, 3);
+    if (next === cur && dir < 0) return false;
+    goToStop(next);
+    return true;
+  }
+
+  window.addEventListener(
+    "wheel",
+    (e) => {
+      if (!canInterceptStoryScroll()) return;
+      if (Math.abs(e.deltaY) <= Math.abs(e.deltaX) || Math.abs(e.deltaY) < 8) return;
+      const dir = e.deltaY > 0 ? 1 : -1;
+      const cur = getCurrentBeatIndex();
+      if (cur === 0 && dir < 0) return;
+      if (cardCanScroll(e.target, dir)) return;
+
+      e.preventDefault();
+      if (performance.now() < autoLockUntil) return;
+      stepStory(dir);
+    },
+    { passive: false }
+  );
+
+  let touchStartY = 0;
+  let touchStartX = 0;
+  let touchTarget = null;
+  let touchActive = false;
+
+  stage.addEventListener(
+    "touchstart",
+    (e) => {
+      if (!canInterceptStoryScroll() || e.touches.length !== 1) {
+        touchActive = false;
+        return;
+      }
+      touchActive = true;
+      touchStartY = e.touches[0].clientY;
+      touchStartX = e.touches[0].clientX;
+      touchTarget = e.target;
+    },
+    { passive: true }
+  );
+
+  stage.addEventListener(
+    "touchend",
+    (e) => {
+      if (!touchActive || !canInterceptStoryScroll()) {
+        touchActive = false;
+        return;
+      }
+      touchActive = false;
+      const t = e.changedTouches[0];
+      if (!t) return;
+      const dy = touchStartY - t.clientY;
+      const dx = touchStartX - t.clientX;
+      if (Math.abs(dy) < 36 || Math.abs(dy) <= Math.abs(dx) * 1.2) return;
+      const dir = dy > 0 ? 1 : -1;
+      if (getCurrentBeatIndex() === 0 && dir < 0) return;
+      if (cardCanScroll(touchTarget, dir)) return;
+      if (performance.now() < autoLockUntil) return;
+      stepStory(dir);
+    },
+    { passive: true }
+  );
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      cancelAutoScroll();
+      return;
+    }
+    if (!canInterceptStoryScroll()) return;
+    const active = document.activeElement;
+    if (active && active instanceof HTMLElement) {
+      const tag = active.tagName.toLowerCase();
+      if (tag === "input" || tag === "textarea" || tag === "select" || active.isContentEditable) {
+        return;
+      }
+      if (active.closest("#contact-form, #terminal-form")) return;
+    }
+    if (e.key === "ArrowDown" || e.key === "PageDown") {
+      e.preventDefault();
+      if (performance.now() >= autoLockUntil) stepStory(1);
+    } else if (e.key === "ArrowUp" || e.key === "PageUp") {
+      if (getCurrentBeatIndex() === 0) return;
+      e.preventDefault();
+      if (performance.now() >= autoLockUntil) stepStory(-1);
+    }
+  });
+
+  document.addEventListener("click", (e) => {
+    if (e.target instanceof Element && e.target.closest('a[href^="#"]')) {
+      cancelAutoScroll();
+    }
+  });
+
   // Initial synchronous frame (eliminates any flash on load)
   applyDomChoreography(clamp(sSm / 18, 0, 1), 0.12);
   if (webglAlive) renderWebGL(scrollToTau(sSm), 0.12);
@@ -1922,9 +2113,10 @@ export function initFibreStage() {
     requestSingleFrame: () => {
       if (webglAlive) renderWebGL(scrollToTau(sSm), (performance.now() - startTs) / 1000);
     },
-    jumpToStoryBeat
+    jumpToStoryBeat: goToStop,
+    goToStop
   };
 
-  window.jumpToStoryBeat = jumpToStoryBeat;
+  window.jumpToStoryBeat = goToStop;
   return controllerRef;
 }

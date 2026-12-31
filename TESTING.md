@@ -1,10 +1,16 @@
 # TESTING.md — Verification, WebGL2 & Multi-Viewport QA Results
 
 ## 1. Production Build (Verified 2026-12-31)
-- **Command:** `pnpm run build` (`vite v6.4.6`, exit `0`, built in `378ms`, zero errors/warnings):
-  - `dist/index.html`: `48.32 kB` (gzip `10.23 kB`)
-  - `dist/assets/index-DU4v0WHh.css`: `91.61 kB` (gzip `16.95 kB`)
-  - `dist/assets/index-pnoSfQTX.js`: `173.54 kB` (gzip `51.12 kB`)
+- **Command:** `pnpm run build` (`vite v6.4.6`, exit `0`, built in `392ms`, zero errors/warnings):
+  - `dist/index.html`: `47.92 kB` (gzip `10.17 kB`)
+  - `dist/assets/index-BgKSekx9.css`: `91.19 kB` (gzip `16.89 kB`)
+  - `dist/assets/index-DHuJMy0h.js`: `176.35 kB` (gzip `52.04 kB`)
+
+### Automatic Beat-to-Beat Scroll Advance QA (`qa_autoscroll.mjs`)
+- `skipGone: true` (`.chapter-skip` removed; 3 symmetrical dots verified visually on `1440×900` & `375×812`)
+- Real CDP `mouseWheel` down sequence: `0 → 821` (`lithoOp: 1`) → `1642` (`wbOp: 1`) → `2546` (`showcaseTop: 64`) → `2796` (`+250px` free scroll inside `#showcase`)
+- Reverse wheel up sequence: `1642 → 821` (`lithoOp: 1`) → `0` (`heroOp: 1`)
+- `mobileOverflow: false`, `consoleErrors: []`, `pageErrors: []`, `failedRequests: []`
 
 ---
 

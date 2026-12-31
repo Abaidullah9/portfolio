@@ -13,7 +13,7 @@
     1. `Beat 0 (Hero)`: 300-strand gold fibre fan, drifting bokeh, and wall beads framing identity pill, headline, CTAs, and proof strip.
     2. `Beat 1 (Litho)`: Frameless editorial spotlight over the 72-angle woven hourglass (`Markdown to LaTeX, lossless round-trip.`) with direct links to `lithomd.tech` and `lithomd.tech/marketplace` — slides vertically up right as Hero exits (zero empty gap, zero double-exposure).
     3. `Beat 2 (Workbench)`: 3D perspective-tilted (`38° → 0°`) Interactive Engineering Workbench (`#blueprint-card`: `01 PaySplit`, `02 Litho`, `03 Humify`) rising smoothly beneath the braided Catmull-Rom satin tube and 720-strand radial iris.
-  - Includes 3-chapter `#story-chapter-rail` (`Intro`, `Litho`, `Workbench`) + `Skip` anchor to `#showcase`, fast wall-clock scramble typography (`0.011s/glyph`), and full `prefers-reduced-motion: reduce` static stacked fallback. Removed the old floating `930+` proof card (`#story-beat-proof`).
+  - Includes minimal 3-dot `#story-chapter-rail` (`Intro`, `Litho`, `Workbench`; Skip button removed), **automatic beat-to-beat scroll advance** (`wheel`, `touchstart`/`touchend` swipe, `Arrow`/`Page` keys smoothly stepping `Intro → Litho → Workbench → #showcase`, then releasing into normal free scrolling below, with scrollable-card & modal guards), fast wall-clock scramble typography (`0.011s/glyph`), and full `prefers-reduced-motion: reduce` static stacked fallback. Removed the old floating `930+` proof card (`#story-beat-proof`).
 - **Act 2 — Curved 3D Interactive Project Dossier Shelf ([`src/scripts/modules/project-deck.js`](src/scripts/modules/project-deck.js)):**
   - Pure CSS 3D (`perspective: 1400px`) curved arc showcasing 10 flagship/verified systems from `PROJECTS_DATA` with `3×` wraparound (`30` virtual dossiers), spring physics, `90°` center cover reveal (hiding off-center covers and active spines cleanly), pointer-fine cursor tilt, horizontal drag/wheel/button/ruler controls (`touch-action: pan-y` — never traps vertical scrolling), masked-line caption swaps, and a **WAAPI `clip-path` full-screen dossier sheet** (`#deck-sheet`).
 - **Palette & Themes ([`src/styles/litho-design-system.css`](src/styles/litho-design-system.css), [`src/scripts/modules/theme.js`](src/scripts/modules/theme.js), [`public/favicon.svg`](public/favicon.svg)):**
@@ -32,8 +32,8 @@
 ---
 
 ## 3. Build & Verification Status
-- **`pnpm run build` (`vite v6.4.6`):** **PASS** (`2026-12-31`, built in `378ms`, exit `0`):
-  - `dist/index.html`: `48.32 kB` (gzip `10.23 kB`)
-  - `dist/assets/index-DU4v0WHh.css`: `91.61 kB` (gzip `16.95 kB`)
-  - `dist/assets/index-pnoSfQTX.js`: `173.54 kB` (gzip `51.12 kB`)
-- **Zero-Gap 11-Stop Scroll QA:** `proofGone: true`, `trackH: 2610`, `chapterCount: 3`, `allStopsOk: true` (`maxOp: 1` at every single stop `p = 0.0, 0.1, ..., 1.0`), `revHero: 1`, `overflow: false` across all 6 viewports (`1440/1024/768/414/375/320`), `0` console/page/network errors (see [`TESTING.md`](TESTING.md)).
+- **`pnpm run build` (`vite v6.4.6`):** **PASS** (`2026-12-31`, built in `392ms`, exit `0`):
+  - `dist/index.html`: `47.92 kB` (gzip `10.17 kB`)
+  - `dist/assets/index-BgKSekx9.css`: `91.19 kB` (gzip `16.89 kB`)
+  - `dist/assets/index-DHuJMy0h.js`: `176.35 kB` (gzip `52.04 kB`)
+- **Auto-Scroll & Zero-Gap QA:** `skipGone: true`, real CDP `mouseWheel` verified `0 → 821 (Litho) → 1642 (Workbench) → 2546 (#showcase, top 64px) → 2796 (free scroll)` and reverse `1642 → 821 → 0`, `mobileOverflow: false`, `0` console/page/network errors (see [`TESTING.md`](TESTING.md)).

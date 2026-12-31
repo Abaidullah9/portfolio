@@ -5019,28 +5019,12 @@ kbd {
   box-shadow: 0 0 10px color-mix(in srgb, var(--accent) 65%, transparent);
 }
 
-.chapter-skip {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  margin-top: 4px;
-  padding: 5px 7px;
-  border-top: 1px solid var(--border);
-  font-family: var(--font-mono);
-  font-size: 9.5px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--muted);
-  transition: color 180ms var(--ease);
-}
-
 @media (hover: hover) {
   .story-chapter-rail:hover .chapter-label {
     display: inline;
   }
 
-  .chapter-btn:hover,
-  .chapter-skip:hover {
+  .chapter-btn:hover {
     color: var(--heading);
   }
 }
@@ -5784,15 +5768,6 @@ kbd {
     min-width: 36px;
     min-height: 36px;
     justify-content: center;
-  }
-
-  .chapter-skip {
-    margin-top: 0;
-    margin-left: 4px;
-    border-top: none;
-    border-left: 1px solid var(--border);
-    padding: 6px 8px;
-    min-height: 36px;
   }
 
   .story-workbench-wrap {
