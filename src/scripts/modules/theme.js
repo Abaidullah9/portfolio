@@ -11,18 +11,18 @@ const SCROLL_LOCK_KEY = "theme-picker";
 export const THEMES = [
   {
     id: "dark",
-    name: "Graphite dark",
-    shortName: "Dark",
-    bg: "#141211",
-    panel: "#1B1917",
-    panel2: "#252221",
-    accent: "#EFA788",
-    accentContrast: "#0E0C0B",
-    proof: "#E2BE87",
-    heading: "#F0EDEB",
-    text: "#F0EDEB",
-    muted: "#C2BEBC",
-    desc: "Warm mineral stone and copper"
+    name: "Obsidian gold",
+    shortName: "Obsidian",
+    bg: "#0E0904",
+    panel: "#17120D",
+    panel2: "#221A13",
+    accent: "#E7BD64",
+    accentContrast: "#0E0904",
+    proof: "#E59674",
+    heading: "#F5F4F7",
+    text: "#F5F4F7",
+    muted: "#BFB8AE",
+    desc: "Warm obsidian and burnished gold"
   },
   {
     id: "light",

@@ -29,7 +29,8 @@ function isEditableElement(el) {
 
 function buildCommands() {
   const navItems = [
-    ["#hero", "Top and workbench", "Jump"],
+    ["#story-track", "Scroll story and workbench", "Jump"],
+    ["#showcase", "3D interactive project deck", "Jump"],
     ["#work", "Selected case studies", "Jump"],
     ["#fyp", "Capstone FYP (Litho)", "Jump"],
     ["#catalog", "Systems registry (16 repos)", "Jump"],

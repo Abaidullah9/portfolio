@@ -1,37 +1,22 @@
-# DESIGN.md — Editorial Graphite & Paper Design System & Contracts
+# DESIGN.md — Obsidian Gold WebGL2 & 3D Archive Design System
 
 ## 1. Visual Direction & Character
 - **Product:** Personal engineering dossier of Abaid Ullah Bhatti (UET Lahore CS '27; Quaid Ventures / Tracking intern) showcasing double-entry financial ledgers, a Markdown-to-LaTeX compiler, and multi-tenant APIs.
-- **Character:** `editorial, exact, unhurried`.
-- **Reference World:** Typesetting proof sheets, accounting khata ledgers, and compiler build logs — neutral graphite dark and crisp paper light separated by quiet `8%` hairlines.
+- **Character:** `cinematic, exact, unhurried`.
 - **Signature Moments:**
-  1. Hero **Interactive Product Proof Workbench** (`PaySplit` live integer journal, `Litho` split Markdown → tactile white LaTeX proof paper, `Humify` `AsyncLocalStorage` RBAC trace).
-  2. Real scanned credentials framed flat without glowing borders, paired with quiet `⌘` `K` keycaps and muted tabular indices (`01`–`04`).
+  1. **Scroll-Driven WebGL2 Light-Fibre Story (`#story-track`):** Pure GLSL ES 3.00 warm gold fibres morphing bidirectionally with scroll (fan → particle wall → brush → 72-angle woven hourglass → Catmull-Rom braided tube → 720-fibre radial iris) into the **3D perspective-tilted (`48° → 0°`) rising Interactive Workbench** (`PaySplit`, `Litho`, `Humify`).
+  2. **Curved 3D Interactive Project Dossier Shelf (`#showcase`):** Pure CSS 3D (`perspective: 1400px`) bowl arc with spring physics, `90°` center cover reveal, pointer-fine tilt, horizontal drag/wheel/ruler navigation, and WAAPI `clip-path` full-screen dossier expansion.
+  3. **Editorial Systems & Credentials Below:** Unboxed hairline rows, searchable 16-repo registry (Cards + Split views), real scanned credentials in warm architectural copper accents (zero green proof badges), and 3-track ATS resumes.
 
 ---
 
-## 2. OKLCH 2-Tier Color Tokens & 10 Quietened Themes
-Built from 4 perceptually uniform, sRGB gamut-safe OKLCH primitive ramps in `:root` (never consumed directly by component selectors; zero raw hex literals in component CSS):
-- **Warm Mineral Stone** (`H=55°`, subtle chroma `0.003–0.006`): `--stone-50` `#FCFAF8` → `--stone-950` `#0E0C0B`
-- **Architectural Copper** (`H=44°`, `34°` from Brass, `24°` from Crimson): `--copper-50` `#FFF2ED` → `--copper-950` `#27140C`
-- **Burnished Brass** (`H=78°`, zero green proof tokens): `--brass-50` `#FDF4E7` → `--brass-950` `#21180A`
-- **Garnet Danger** (`H=20°`, `24°` from Copper): `--crimson-50` `#FFF1F0` → `--crimson-950` `#270F0F`
-
-Measured semantic mappings (verified against actual rendered containers with both **WCAG 2.1** and **APCA 0.0.98G-4g**):
-- **Dark (`[data-theme="dark"]`):**
-  - Surfaces: `--bg-deep` `#0E0C0B`, `--bg` `#141211`, `--surface` `#1B1917`, `--surface-elevated` `#252221`
-  - Text: `--text` `#F0EDEB` (`16.03:1` / `Lc -95.8` on `--bg`), `--muted` `#C2BEBC` (`10.13:1` / `Lc -67.3`), `--faint` `#9D9A98` (`6.68:1` / `Lc -47.4`)
-  - Primary CTA: `#F0EDEB` fill with `#0E0C0B` ink (`16.74:1` / `Lc 95.3`)
-  - Accent: `--copper-300` `#EFA788` (`9.39:1` / `Lc -63.4`) · Proof: `--brass-300` `#E2BE87` (`10.63:1` / `Lc -70.0`) · Danger: `--crimson-300` `#EE9292` (`8.15:1` / `Lc -56.5`)
-- **Light (`[data-theme="light"]`):**
-  - Surfaces: `--bg-deep` `#F0EDEB`, `--bg` `#FCFAF8`, `--surface` `#FFFFFF`, `--surface-elevated` `#F0EDEB`
-  - Text: `--text` `#141211` (`18.68:1` / `Lc 105.2` on `--surface`), `--muted` / `--faint` `#676461` (`5.88:1` / `Lc 79.4`)
-  - Primary CTA: `#141211` fill with `#FFFFFF` ink (`18.68:1` / `Lc -107.3`)
-  - Accent: `--copper-700` `#883E1A` (`7.63:1` / `Lc 86.0`) · Proof: `--brass-700` `#745213` (`7.10:1` / `Lc 84.4`) · Danger: `--crimson-700` `#8A232D` (`8.90:1` / `Lc 89.3`)
-- **Increased Contrast (`@media (prefers-contrast: more)`):** Separate dark and light overrides widening contrast cleanly (dark text `18.74:1` / `Lc -104.5`, light text `19.52:1` / `Lc 105.7`).
-- **10 Synced Theme IDs** (zero glows/gradients/neon borders/green proof tokens across all palettes):
-  `dark`, `light`, `tokyo-night`, `catppuccin`, `nord`, `everforest`, `retro-82`, `rose-pine`, `hackerman`, `gruvbox`.
-- **Banned Patterns:** `#38BDF8`, `#08090D`, `#000000`, green proof tokens (`#4CC38A`, `#15803D`), raw hex literals in components, `vh` units (use `dvh`), `radial-gradient`, hue `linear-gradient`, gradient text, colored glows/shadows, `#hero-ray-canvas`, `backdrop-filter` neon glass, pulsing dot animations, `transition: all`, `hover:scale`, emojis.
+## 2. Default Palette — Obsidian Gold (Zero Green, Zero Cyan, Zero Purple)
+- **Anti-Flash First Rule:** `html, body { background: #0e0904; color: #f5f4f7; }`
+- **Warm Obsidian Neutral:** `#080502`, `#0E0904` (primary stage), `#17120D` (surface), `#221A13` (elevated), `#BFB8AE` (muted), `#F5F4F7` (ink).
+- **Burnished Gold Accent:** `#F7E6C4` (highlight), `#E7BD64` (primary gold), `#A56E36` (deep amber).
+- **Architectural Copper Proof:** `#E59674` (dark proof badges & debit/credit accent), `#773619` (light proof ink).
+- **Light Paper Mode (`[data-theme="light"]`):** `#FAF6F0` / `#FCFAF8` warm archival paper with deep bronze-copper WebGL2 fibres and obsidian ink.
+- **10 Synced Theme IDs:** `dark`, `light`, `tokyo-night`, `catppuccin`, `nord`, `everforest`, `retro-82`, `rose-pine`, `hackerman`, `gruvbox` (synced across CSS, `theme.js`, `terminal.js`, and live WebGL2 shader uniforms via `"themechange"`).
 
 ---
 

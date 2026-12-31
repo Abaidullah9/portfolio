@@ -1,10 +1,13 @@
 /**
  * Application Entry Point
- * Orchestrates portfolio modules with zero runtime frameworks.
+ * Orchestrates scroll-driven WebGL2 fibre story, curved 3D project deck,
+ * and all portfolio modules with zero runtime frameworks.
  */
 
 import { PROFILE_INFO } from "./data/projects.js";
 import { initTheme } from "./modules/theme.js";
+import { initFibreStage } from "./modules/fibre-stage.js";
+import { initProjectDeck } from "./modules/project-deck.js";
 import { initBlueprint } from "./modules/blueprint.js";
 import { initCatalog } from "./modules/catalog.js";
 import { initSections } from "./modules/sections.js";
@@ -14,15 +17,54 @@ import { initTerminal } from "./modules/terminal.js";
 import { initMobileNav } from "./modules/mobile-nav.js";
 import { copyWithInlineFeedback, ICONS } from "./modules/dom-utils.js";
 
+function initHeaderScrollState() {
+  const header = document.getElementById("site-header");
+  if (!header) return;
+  const sync = () => {
+    header.classList.toggle("is-scrolled", window.scrollY > 28);
+  };
+  sync();
+  window.addEventListener("scroll", sync, { passive: true });
+}
+
+function initScrollReveals() {
+  const targets = Array.from(document.querySelectorAll(".reveal-item"));
+  if (targets.length === 0) return;
+
+  const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (prefersReduced || !("IntersectionObserver" in window)) {
+    targets.forEach((el) => el.classList.add("is-visible"));
+    return;
+  }
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.08, rootMargin: "0px 0px -40px 0px" }
+  );
+
+  targets.forEach((el) => observer.observe(el));
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   initTheme();
+  initHeaderScrollState();
   initProjectModal();
   initCatalog();
   initSections();
   initBlueprint();
+  initFibreStage();
+  initProjectDeck();
   initCommandPalette();
   initTerminal();
   initMobileNav();
+  initScrollReveals();
 
   // Inline clipboard copy buttons (ADR-004: strictly no toast notifications)
   document.addEventListener("click", (e) => {
@@ -92,6 +134,14 @@ document.addEventListener("DOMContentLoaded", () => {
     anchor.addEventListener("click", (e) => {
       const targetId = anchor.getAttribute("href");
       if (!targetId || targetId === "#") return;
+      if (targetId === "#story-track" || targetId === "#hero") {
+        e.preventDefault();
+        if (typeof window.closeMobileNav === "function") {
+          window.closeMobileNav();
+        }
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        return;
+      }
       let targetEl = null;
       try {
         targetEl = document.querySelector(targetId);

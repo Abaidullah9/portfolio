@@ -54,15 +54,17 @@ Zero-backend, zero-framework static client-side application bundled with Vite (`
     │       ├── catalog.js           # 16-project search, filter, sort, Cards & Split
     │       ├── command-palette.js   # Global Cmd/Ctrl+K command palette
     │       ├── dom-utils.js         # escapeHtml, safeUrl, ICONS, formatMinorUnits
+    │       ├── fibre-stage.js       # WebGL2 light-fibre scroll story engine
     │       ├── mobile-nav.js        # Mobile slide-out drawer & resize/Escape guards
     │       ├── modal.js             # Project, Multi-Track Resume & Credential modals
-    │       ├── ray-canvas.js        # Intentional no-op stub (canvas removed)
+    │       ├── project-deck.js      # Curved CSS 3D dossier shelf & WAAPI sheet
+    │       ├── ray-canvas.js        # Intentional no-op stub (legacy canvas removed)
     │       ├── sections.js          # Dynamic renderer for editorial sections
     │       ├── terminal.js          # Interactive CLI emulator & quick chips
-    │       ├── theme.js             # 10 quietened themes, theme-color sync
+    │       ├── theme.js             # 10 synced themes + themechange broadcast
     │       └── toast.js             # Strict no-op stub (ADR-004)
     └── styles/
-        └── litho-design-system.css  # Editorial Graphite & Paper CSS (10 themes)
+        └── litho-design-system.css  # Obsidian Gold WebGL2 & 3D CSS (10 themes)
 ```
 
 ---

@@ -3,16 +3,16 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#141211" />
+  <meta name="theme-color" content="#0e0904" />
   <title>Abaid Ullah Bhatti — Ledgers, compilers, and production APIs</title>
-  <meta name="description" content="Engineering dossier of Abaid Ullah Bhatti — CS undergraduate at UET Lahore, compiler lead on Litho (FYP), and builder of PaySplit Ledger, Humify, and Shop.co." />
+  <meta name="description" content="Cinematic engineering portfolio of Abaid Ullah Bhatti — CS undergraduate at UET Lahore, compiler lead on Litho (FYP), and builder of PaySplit Ledger, Humify, and Shop.co." />
 
   <!-- Open Graph / Twitter -->
   <link rel="canonical" href="https://abaid-ullah-portfolio.onrender.com/" />
   <meta property="og:url" content="https://abaid-ullah-portfolio.onrender.com/" />
   <meta property="og:site_name" content="Abaid Ullah Bhatti" />
   <meta property="og:title" content="Abaid Ullah Bhatti — Ledgers, compilers, and production APIs" />
-  <meta property="og:description" content="Double-entry financial ledgers, a Markdown-to-LaTeX compiler, and multi-tenant APIs by Abaid Ullah Bhatti at UET Lahore." />
+  <meta property="og:description" content="Scroll-driven showcase of double-entry financial ledgers, a Markdown-to-LaTeX compiler, and multi-tenant APIs by Abaid Ullah Bhatti." />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="/profile.png" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -40,27 +40,38 @@
   </script>
 </head>
 <body>
-  <a class="skip-link" href="#work">Skip to selected work</a>
+  <a class="skip-link" href="#showcase">Skip to 3D project showcase</a>
 
-  <!-- Site header (60px quiet chrome) -->
-  <header id="site-header" class="site-header">
+  <!-- Subtle fixed tactile grain -->
+  <div class="film-grain-overlay" aria-hidden="true"></div>
+
+  <!-- Floating frosted obsidian header -->
+  <header id="site-header" class="site-header site-header--cinema">
     <div class="container header-inner">
-      <a class="brand-link" href="#hero" aria-label="Abaid Ullah Bhatti — Back to top">
-        <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true">
-            <rect x="2.5" y="2.5" width="19" height="19" rx="4" />
-            <path d="M12 7l-4.5 10M12 7l4.5 10M9.2 14h5.6" stroke-linecap="round" />
-            <line x1="8" y1="19" x2="16" y2="19" stroke="var(--accent)" stroke-width="1.75" stroke-linecap="round" />
+      <a class="brand-link" href="#story-track" aria-label="Abaid Ullah Bhatti — Back to top">
+        <span class="brand-mark brand-mark--bars" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="brandGoldBars" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#f7e6c4" />
+                <stop offset="55%" stop-color="#e7bd64" />
+                <stop offset="100%" stop-color="#a56e36" />
+              </linearGradient>
+            </defs>
+            <path d="M4.5 19.5L8.2 4.5H11.1L7.4 19.5H4.5Z" fill="url(#brandGoldBars)" />
+            <path d="M10.1 19.5L13.8 4.5H16.7L13 19.5H10.1Z" fill="url(#brandGoldBars)" fill-opacity="0.82" />
+            <path d="M15.7 19.5L18.1 9.8H20.6L18.2 19.5H15.7Z" fill="url(#brandGoldBars)" fill-opacity="0.56" />
           </svg>
         </span>
         <span class="brand-text">Abaid Ullah</span>
       </a>
 
       <nav class="header-nav" aria-label="Primary navigation">
+        <a class="nav-link" href="#story-track">Story</a>
+        <a class="nav-link" href="#showcase">Showcase</a>
         <a class="nav-link" href="#work">Work</a>
         <a class="nav-link" href="#catalog">Registry</a>
         <a class="nav-link" href="#experience">Experience</a>
-        <a class="nav-link" href="#resume">Resumes</a>
         <a class="nav-link" href="#contact">Contact</a>
       </nav>
 
@@ -81,8 +92,10 @@
             <circle cx="12" cy="12" r="9"></circle>
             <path d="M12 3a9 9 0 0 0 0 18V3z" fill="currentColor" fill-opacity="0.18"></path>
           </svg>
-          <span id="theme-label">Dark</span>
+          <span id="theme-label">Obsidian</span>
         </button>
+
+        <button class="header-resume-pill" type="button" data-open-resume="fullstack">Resumes</button>
 
         <div class="mobile-header-actions">
           <button id="mobile-cmdk-open-btn" class="btn-icon mobile-cmdk-btn" type="button" aria-label="Search portfolio" aria-haspopup="dialog" aria-controls="cmdk-dialog">
@@ -97,7 +110,7 @@
               <circle cx="12" cy="12" r="9"></circle>
               <path d="M12 3a9 9 0 0 0 0 18V3z" fill="currentColor" fill-opacity="0.18"></path>
             </svg>
-            <span id="mobile-theme-label">Dark</span>
+            <span id="mobile-theme-label">Obsidian</span>
           </button>
 
           <button id="mobile-menu-toggle" class="mobile-menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav-drawer">
@@ -124,14 +137,16 @@
     <p class="mobile-nav-status">Lahore · Open to software engineering roles</p>
 
     <nav class="mobile-nav-links" aria-label="Mobile section navigation">
-      <a class="mobile-nav-link" href="#work"><span class="mobile-nav-num">01</span><span>Selected work</span></a>
-      <a class="mobile-nav-link" href="#fyp"><span class="mobile-nav-num">02</span><span>Litho FYP</span></a>
-      <a class="mobile-nav-link" href="#catalog"><span class="mobile-nav-num">03</span><span>Systems registry</span></a>
-      <a class="mobile-nav-link" href="#experience"><span class="mobile-nav-num">04</span><span>Experience and certs</span></a>
-      <a class="mobile-nav-link" href="#resume"><span class="mobile-nav-num">05</span><span>Resumes</span></a>
-      <a class="mobile-nav-link" href="#skills"><span class="mobile-nav-num">06</span><span>Technical skills</span></a>
-      <a class="mobile-nav-link" href="#terminal"><span class="mobile-nav-num">07</span><span>Terminal</span></a>
-      <a class="mobile-nav-link" href="#contact"><span class="mobile-nav-num">08</span><span>Contact</span></a>
+      <a class="mobile-nav-link" href="#story-track"><span class="mobile-nav-num">01</span><span>Scroll story</span></a>
+      <a class="mobile-nav-link" href="#showcase"><span class="mobile-nav-num">02</span><span>3D project deck</span></a>
+      <a class="mobile-nav-link" href="#work"><span class="mobile-nav-num">03</span><span>Selected work</span></a>
+      <a class="mobile-nav-link" href="#fyp"><span class="mobile-nav-num">04</span><span>Litho FYP</span></a>
+      <a class="mobile-nav-link" href="#catalog"><span class="mobile-nav-num">05</span><span>Systems registry</span></a>
+      <a class="mobile-nav-link" href="#experience"><span class="mobile-nav-num">06</span><span>Experience and certs</span></a>
+      <a class="mobile-nav-link" href="#resume"><span class="mobile-nav-num">07</span><span>Resumes</span></a>
+      <a class="mobile-nav-link" href="#skills"><span class="mobile-nav-num">08</span><span>Technical skills</span></a>
+      <a class="mobile-nav-link" href="#terminal"><span class="mobile-nav-num">09</span><span>Terminal</span></a>
+      <a class="mobile-nav-link" href="#contact"><span class="mobile-nav-num">10</span><span>Contact</span></a>
     </nav>
 
     <div class="mobile-nav-footer">
@@ -150,53 +165,128 @@
   </aside>
 
   <main id="main-content">
-    <!-- Hero: Asymmetric copy + Interactive product proof workbench -->
-    <section id="hero" class="hero-section">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <div class="hero-portrait-row">
-            <img class="hero-avatar" src="/profile.png" alt="Abaid Ullah Bhatti" width="32" height="32" decoding="async" fetchpriority="high" />
-            <p class="hero-identity-text">Abaid Ullah Bhatti · Lahore · Open to software engineering roles</p>
-          </div>
+    <!-- =================================================================
+         ACT 1: SCROLL-DRIVEN WEBGL2 LIGHT-FIBRE STORY & RISING WORKBENCH
+         ================================================================= -->
+    <section id="story-track" class="story-track" aria-label="Interactive scroll story">
+      <div id="story-stage" class="story-stage" data-webgl="pending">
+        <canvas id="fibre-canvas" class="fibre-canvas" aria-hidden="true"></canvas>
 
-          <h1 class="hero-title">Ledgers, compilers, and production APIs</h1>
+        <!-- Clean CSS/SVG fallback artwork shown only if WebGL2 is unavailable -->
+        <div class="fibre-fallback-art" aria-hidden="true">
+          <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" class="fibre-fallback-svg">
+            <defs>
+              <radialGradient id="fbGlow" cx="76%" cy="50%" r="58%">
+                <stop offset="0%" stop-color="#e7bd64" stop-opacity="0.34" />
+                <stop offset="48%" stop-color="#a56e36" stop-opacity="0.14" />
+                <stop offset="100%" stop-color="#0e0904" stop-opacity="0" />
+              </radialGradient>
+              <linearGradient id="fbStrand" x1="1" y1="0.5" x2="0" y2="0.5">
+                <stop offset="0%" stop-color="#f7e6c4" stop-opacity="0.82" />
+                <stop offset="50%" stop-color="#e7bd64" stop-opacity="0.45" />
+                <stop offset="100%" stop-color="#a56e36" stop-opacity="0" />
+              </linearGradient>
+            </defs>
+            <rect width="1440" height="900" fill="url(#fbGlow)" />
+            <g fill="none" stroke="url(#fbStrand)" stroke-width="1.2">
+              <path d="M1480 460 C1120 440, 860 220, 420 120" />
+              <path d="M1480 468 C1100 458, 820 310, 380 260" />
+              <path d="M1480 476 C1090 472, 790 400, 360 390" />
+              <path d="M1480 484 C1110 492, 820 490, 400 520" />
+              <path d="M1480 492 C1130 515, 860 590, 460 660" />
+              <path d="M1480 500 C1150 538, 900 680, 520 790" />
+              <path d="M1480 455 C1140 390, 920 160, 540 60" opacity="0.6" />
+              <path d="M1480 506 C1180 590, 960 760, 620 860" opacity="0.55" />
+            </g>
+          </svg>
+        </div>
 
-          <p class="hero-lead">
-            Computer science undergraduate at UET Lahore (CGPA 3.351) and former intern at Quaid Ventures and Tracking. Compiler lead on Litho (FYP) and builder of PaySplit Ledger, Humify, and Shop.co.
-          </p>
+        <!-- Edge-blend scrim to guarantee strong AA/AAA contrast over golden fibres -->
+        <div class="story-scrim" aria-hidden="true"></div>
 
-          <div class="hero-cta-row">
-            <a class="btn btn-primary" href="#work">View selected work</a>
-            <button class="btn btn-secondary" type="button" onclick="window.openResumeModal('fullstack')">Inspect resumes</button>
-          </div>
+        <!-- Beat 0: Hero -->
+        <div id="story-beat-hero" class="story-beat story-beat--hero">
+          <div class="story-hero-inner">
+            <div class="story-identity-pill">
+              <img class="hero-avatar" src="/profile.png" alt="Abaid Ullah Bhatti" width="32" height="32" decoding="async" fetchpriority="high" />
+              <span>Abaid Ullah Bhatti · UET Lahore · Open to SWE roles</span>
+            </div>
 
-          <div class="hero-metrics-strip" id="hero-metrics-strip" aria-label="Verified engineering metrics">
-            <div class="proof-metric-card">
-              <span class="proof-metric-val">930+</span>
-              <span class="proof-metric-label">Automated tests</span>
-              <span class="proof-metric-detail">447 PaySplit · 380 Humify · 105 HomeLedger</span>
+            <div class="story-eyebrow">
+              <span class="eyebrow-ring" aria-hidden="true"></span>
+              <span>SYSTEMS &amp; COMPILER ENGINEERING</span>
             </div>
-            <div class="proof-metric-card">
-              <span class="proof-metric-val">4</span>
-              <span class="proof-metric-label">Live deployments</span>
-              <span class="proof-metric-detail">PaySplit · Litho · Shop.co · AMS</span>
+
+            <h1 id="story-hero-title" class="story-h1">
+              <span class="scramble-line" data-text="Ledgers, compilers,">Ledgers, compilers,</span>
+              <span class="scramble-line" data-text="and production APIs">and production APIs</span>
+            </h1>
+
+            <p id="story-hero-lead" class="story-lead">
+              Computer science undergraduate at UET Lahore (CGPA 3.351) and former intern at Quaid Ventures and Tracking. Compiler lead on Litho (FYP) and builder of PaySplit Ledger, Humify, and Shop.co.
+            </p>
+
+            <div class="story-cta-row">
+              <a id="story-hero-cta" class="pill-cta pill-cta--light" href="#showcase">
+                <span>Explore work</span>
+                <span class="pill-cta-disc" aria-hidden="true">
+                  <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3.5 8h9M8.5 4l4 4-4 4" />
+                  </svg>
+                </span>
+              </a>
+              <button id="story-hero-secondary" class="pill-cta pill-cta--glass" type="button" data-open-resume="fullstack">
+                <span>Inspect resumes</span>
+              </button>
             </div>
-            <div class="proof-metric-card">
-              <span class="proof-metric-val">3</span>
-              <span class="proof-metric-label">Verified credentials</span>
-              <span class="proof-metric-detail">Quaid Ventures · Tracking · Pak Angels</span>
-            </div>
-            <div class="proof-metric-card">
-              <span class="proof-metric-val">24+</span>
-              <span class="proof-metric-label">Open-source repos</span>
-              <span class="proof-metric-detail">Full-stack, systems, AI, and mobile</span>
-            </div>
+
+            <div class="hero-metrics-strip story-metrics" id="hero-metrics-strip" aria-label="Verified engineering metrics"></div>
           </div>
         </div>
 
-        <!-- Interactive product proof workbench -->
-        <div class="hero-visual">
-          <div id="blueprint-card" class="blueprint-card workbench-card" aria-label="Interactive product proof workbench">
+        <!-- Beat 1: Node Brush — Production Proof -->
+        <div id="story-beat-proof" class="story-beat story-beat--proof" aria-live="polite">
+          <div class="story-beat-inner">
+            <div class="story-eyebrow">
+              <span class="eyebrow-ring" aria-hidden="true"></span>
+              <span>VERIFIED IN PRODUCTION</span>
+            </div>
+            <h2 id="story-proof-title" class="story-h2">
+              <span class="scramble-line" data-text="930+ automated tests.">930+ automated tests.</span>
+              <span class="scramble-line" data-text="Four live deployments.">Four live deployments.</span>
+            </h2>
+            <p class="story-lead">
+              PaySplit double-entry integer ledger (447 tests), Humify multi-tenant RBAC payroll (380 tests), HomeLedger mobile (105 tests), and Shop.co Stripe checkout — engineered to hold under real traffic.
+            </p>
+          </div>
+        </div>
+
+        <!-- Beat 2: Woven Hourglass — Compiler Architecture -->
+        <div id="story-beat-compiler" class="story-beat story-beat--compiler" aria-live="polite">
+          <div class="story-beat-inner story-beat-inner--center">
+            <div class="story-eyebrow story-eyebrow--center">
+              <span class="eyebrow-ring" aria-hidden="true"></span>
+              <span>COMPILER ARCHITECTURE</span>
+            </div>
+            <h2 id="story-compiler-title" class="story-h2 story-h2--center">
+              <span class="scramble-line" data-text="Markdown to LaTeX,">Markdown to LaTeX,</span>
+              <span class="scramble-line" data-text="lossless round-trip.">lossless round-trip.</span>
+            </h2>
+            <p class="story-lead story-lead--center">
+              Compiler and LaTeX backend lead on Litho (F4–F6, F22): cutting Tectonic builds by &gt;40% and embedding XMP source recovery inside every compiled PDF.
+            </p>
+          </div>
+        </div>
+
+        <!-- Beat 3: Rising 3D Interactive Engineering Workbench -->
+        <div id="story-workbench-wrap" class="story-workbench-wrap">
+          <div class="story-workbench-header">
+            <div class="story-eyebrow story-eyebrow--center">
+              <span class="eyebrow-ring" aria-hidden="true"></span>
+              <span>LIVE ENGINEERING WORKBENCH · INTERACTIVE</span>
+            </div>
+          </div>
+          <div id="blueprint-card" class="blueprint-card workbench-card story-workbench-card" aria-label="Interactive product proof workbench">
             <div class="blueprint-head">
               <div id="blueprint-tabs" class="blueprint-tabs" role="tablist" aria-label="Workbench artifacts"></div>
             </div>
@@ -205,6 +295,90 @@
             <div id="blueprint-invariants" class="blueprint-invariants"></div>
             <div id="blueprint-actions" class="blueprint-actions"></div>
           </div>
+        </div>
+
+        <!-- Quiet Chapter Scrubber Rail -->
+        <nav id="story-chapter-rail" class="story-chapter-rail" aria-label="Story chapters">
+          <button type="button" class="chapter-btn is-active" data-story-jump="0" aria-current="step">
+            <span class="chapter-dot" aria-hidden="true"></span>
+            <span class="chapter-label">Intro</span>
+          </button>
+          <button type="button" class="chapter-btn" data-story-jump="1" aria-current="false">
+            <span class="chapter-dot" aria-hidden="true"></span>
+            <span class="chapter-label">Proof</span>
+          </button>
+          <button type="button" class="chapter-btn" data-story-jump="2" aria-current="false">
+            <span class="chapter-dot" aria-hidden="true"></span>
+            <span class="chapter-label">Litho</span>
+          </button>
+          <button type="button" class="chapter-btn" data-story-jump="3" aria-current="false">
+            <span class="chapter-dot" aria-hidden="true"></span>
+            <span class="chapter-label">Workbench</span>
+          </button>
+          <a class="chapter-skip" href="#showcase" aria-label="Skip scroll story to 3D project showcase">
+            <span>Skip</span>
+            <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M8 3.5v9M4 8.5l4 4 4-4" />
+            </svg>
+          </a>
+        </nav>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         ACT 2: CURVED 3D INTERACTIVE PROJECT DOSSIER SHELF
+         ================================================================= -->
+    <section id="showcase" class="section deck-section" aria-label="Interactive 3D project dossier showcase">
+      <div class="container">
+        <div class="section-head deck-head">
+          <div>
+            <div class="story-eyebrow deck-eyebrow">
+              <span class="eyebrow-ring" aria-hidden="true"></span>
+              <span>INTERACTIVE 3D ARCHIVE</span>
+            </div>
+            <h2 class="section-title">Featured system dossiers</h2>
+            <p class="section-sub">Drag horizontally, tap any spine, or use arrows to turn a system forward and inspect its full engineering brief</p>
+          </div>
+          <a class="section-link" href="#catalog">Browse all 16 systems</a>
+        </div>
+      </div>
+
+      <!-- Invisible probe measuring responsive --deck-H cleanly -->
+      <div id="deck-size-probe" class="deck-size-probe" aria-hidden="true"></div>
+
+      <div class="deck-stage-wrap">
+        <div class="deck-floor-shadow" aria-hidden="true"></div>
+        <div id="deck-shelf" class="deck-shelf" role="region" aria-roledescription="carousel" aria-label="Curved 3D project dossier shelf">
+          <div id="deck-stage" class="deck-stage"></div>
+        </div>
+      </div>
+
+      <div class="container deck-controls-container">
+        <div class="deck-caption-row">
+          <button id="deck-prev-btn" class="deck-arrow" type="button" aria-label="Previous project dossier">
+            <svg viewBox="0 0 24 12" width="22" height="12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 1L1 6l5 5M1 6h22" />
+            </svg>
+          </button>
+
+          <div class="deck-caption" aria-live="polite">
+            <div id="deck-caption-title" class="deck-mask deck-caption-title"></div>
+            <div id="deck-caption-sub" class="deck-mask deck-caption-sub"></div>
+            <div class="deck-caption-rule" aria-hidden="true"></div>
+            <div id="deck-caption-meta" class="deck-mask deck-caption-meta"></div>
+            <div id="deck-caption-action" class="deck-caption-action"></div>
+          </div>
+
+          <button id="deck-next-btn" class="deck-arrow" type="button" aria-label="Next project dossier">
+            <svg viewBox="0 0 24 12" width="22" height="12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 1l5 5-5 5M23 6H1" />
+            </svg>
+          </button>
+        </div>
+
+        <div id="deck-ruler" class="deck-ruler" role="group" aria-label="Jump to dossier index">
+          <div class="deck-ruler-track" aria-hidden="true"></div>
+          <div id="deck-ruler-dot" class="deck-ruler-dot" aria-hidden="true"></div>
         </div>
       </div>
     </section>
@@ -219,7 +393,7 @@
     </section>
 
     <!-- Selected work (editorial hairline rows) -->
-    <section id="work" class="section">
+    <section id="work" class="section reveal-item">
       <div class="container">
         <div class="section-head">
           <div>
@@ -234,7 +408,7 @@
     </section>
 
     <!-- Capstone FYP: Litho publishing ecosystem -->
-    <section id="fyp" class="section">
+    <section id="fyp" class="section reveal-item">
       <div class="container">
         <div class="section-head">
           <div>
@@ -275,7 +449,7 @@
     </section>
 
     <!-- 16-project systems registry -->
-    <section id="catalog" class="section">
+    <section id="catalog" class="section reveal-item">
       <div class="container">
         <div class="section-head">
           <div>
@@ -334,7 +508,7 @@
     </section>
 
     <!-- Experience, credentials, and education -->
-    <section id="experience" class="section">
+    <section id="experience" class="section reveal-item">
       <div class="container">
         <div class="section-head">
           <div>
@@ -391,7 +565,7 @@
     </section>
 
     <!-- Multi-track resume hub (3-row structured list) -->
-    <section id="resume" class="section">
+    <section id="resume" class="section reveal-item">
       <div class="container">
         <div class="section-head">
           <div>
@@ -405,7 +579,7 @@
     </section>
 
     <!-- Technical skills (2-column definition grid) -->
-    <section id="skills" class="section">
+    <section id="skills" class="section reveal-item">
       <div class="container">
         <div class="section-head">
           <div>
@@ -419,7 +593,7 @@
     </section>
 
     <!-- Interactive CLI terminal -->
-    <section id="terminal" class="section">
+    <section id="terminal" class="section reveal-item">
       <div class="container">
         <div class="section-head">
           <div>
@@ -461,7 +635,7 @@
     </section>
 
     <!-- Contact -->
-    <section id="contact" class="section">
+    <section id="contact" class="section reveal-item">
       <div class="container">
         <div class="section-head">
           <div>
@@ -559,12 +733,12 @@
     <div class="container">
       <div class="footer-grid">
         <div class="footer-summary">
-          <a class="brand-link" href="#hero" aria-label="Back to top">
-            <span class="brand-mark" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true">
-                <rect x="2.5" y="2.5" width="19" height="19" rx="4" />
-                <path d="M12 7l-4.5 10M12 7l4.5 10M9.2 14h5.6" stroke-linecap="round" />
-                <line x1="8" y1="19" x2="16" y2="19" stroke="var(--accent)" stroke-width="1.75" stroke-linecap="round" />
+          <a class="brand-link" href="#story-track" aria-label="Back to top">
+            <span class="brand-mark brand-mark--bars" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden="true">
+                <path d="M4.5 19.5L8.2 4.5H11.1L7.4 19.5H4.5Z" fill="#e7bd64" />
+                <path d="M10.1 19.5L13.8 4.5H16.7L13 19.5H10.1Z" fill="#e7bd64" fill-opacity="0.8" />
+                <path d="M15.7 19.5L18.1 9.8H20.6L18.2 19.5H15.7Z" fill="#a56e36" />
               </svg>
             </span>
             <span class="brand-text">Abaid Ullah Bhatti</span>
@@ -574,11 +748,11 @@
 
         <nav class="footer-col" aria-label="Footer navigation">
           <h3 class="footer-heading">Navigate</h3>
+          <a class="footer-link" href="#story-track">Scroll story</a>
+          <a class="footer-link" href="#showcase">3D project deck</a>
           <a class="footer-link" href="#work">Selected work</a>
-          <a class="footer-link" href="#fyp">Litho FYP</a>
           <a class="footer-link" href="#catalog">Systems registry</a>
           <a class="footer-link" href="#experience">Experience and certs</a>
-          <a class="footer-link" href="#terminal">Terminal</a>
           <a class="footer-link" href="#contact">Contact</a>
         </nav>
 
@@ -601,13 +775,27 @@
     </div>
   </footer>
 
+  <!-- Full-screen WAAPI clip-path Dossier Sheet (from 3D shelf) -->
+  <div id="deck-sheet" class="deck-sheet" role="dialog" aria-modal="true" aria-label="Project dossier detail" aria-hidden="true" hidden>
+    <div class="deck-sheet-bar">
+      <button id="deck-sheet-close" class="deck-sheet-close" type="button" aria-label="Close dossier sheet">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+          <path d="M18 6 6 18M6 6l12 12" />
+        </svg>
+        <span>Close</span>
+      </button>
+      <span id="deck-sheet-index" class="deck-sheet-index">DOSSIER 01 / 10</span>
+    </div>
+    <div id="deck-sheet-body" class="deck-sheet-body"></div>
+  </div>
+
   <!-- Modal 1: Theme picker -->
   <div id="theme-picker-overlay" class="modal-overlay theme-picker-overlay" hidden>
     <div id="theme-picker" class="modal-dialog theme-picker" role="dialog" aria-modal="true" aria-labelledby="theme-picker-heading">
       <div class="modal-head">
         <div>
           <h3 id="theme-picker-heading">Color theme</h3>
-          <p class="modal-subtitle">Ten palettes synced across the interface, workbench, and terminal</p>
+          <p class="modal-subtitle">Ten palettes synced across the WebGL stage, workbench, and terminal</p>
         </div>
         <button id="theme-picker-close" class="btn-icon modal-close" type="button" aria-label="Close theme picker">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
@@ -687,7 +875,7 @@
         </div>
       </div>
       <div class="modal-body credential-modal-body">
-        <img id="credential-modal-img" class="credential-modal-img" src="" alt="Verified credential document" />
+        <img id="credential-modal-img" class="credential-modal-img" alt="Verified credential document" />
       </div>
     </div>
   </div>
@@ -700,7 +888,7 @@
           <circle cx="11" cy="11" r="7"></circle>
           <path d="m20 20-3.5-3.5"></path>
         </svg>
-        <input id="cmdk-input" class="cmdk-input" type="search" autocomplete="off" spellcheck="false" placeholder="Jump to section, project, theme, or resume" aria-label="Search commands" />
+        <input id="cmdk-input" class="cmdk-input" type="search" autocomplete="off" spellcheck="false" placeholder="Jump to story, 3D deck, project, theme, or resume" aria-label="Search commands" />
         <button id="cmdk-close" class="btn-icon cmdk-close" type="button" aria-label="Close command palette">
           <kbd class="cmdk-kbd">Esc</kbd>
         </button>

@@ -57,7 +57,14 @@ Do not reverse these intentional trade-offs without explicit user approval.
 - **Rejected:** Linking unauthenticated GitHub URLs that return HTTP 404 to recruiters, or fabricating mirror URLs.
 - **Why:** Preserves recruiter trust and stays strictly honest about repository visibility.
 
-## ADR-012: Editorial Graphite & Paper Conversion (`/taste-design` + `/unslop`)
+## ADR-012: Editorial Graphite & Paper Conversion *(superseded visually by ADR-013)*
+- **Original Decision:** Convert the portfolio to quiet Editorial Graphite & Paper tokens with `Geist` / `Geist Mono` and an interactive proof workbench.
+- **Current Status:** `Geist` / `Geist Mono`, 10-theme parity, anti-slop zero-green discipline, and the Interactive Product Proof Workbench are retained; the static hero frame was elevated to a scroll-driven WebGL2 fibre stage and curved 3D dossier deck under ADR-013.
+
+## ADR-013: Procedural WebGL2 Scroll Story & Pure CSS 3D Dossier Deck
+- **Chosen:** Building a pure GLSL ES 3.00 bidirectional scroll-driven light-fibre stage (`fibre-stage.js`) culminating in a 3D-tilted rising Interactive Workbench, followed by a pure CSS 3D curved project dossier shelf (`project-deck.js`) with WAAPI `clip-path` sheet expansion — zero runtime npm dependencies and zero external stock videos.
+- **Rejected:** Heavy third-party video backgrounds (buffering/mobile autoplay stalls, non-reversible scrubbing) or Three.js/React/GSAP bundles.
+- **Why:** Keeps the entire app self-contained, fast, deterministic, theme-synchronized (`Obsidian gold` + copper on `#0E0904`, bronze-copper ink on archival paper), reversible on scroll, scroll-safe on touch (`touch-action: pan-y`), and gracefully degraded under `prefers-reduced-motion` or missing WebGL2.
 - **Chosen:** Superseding ADR-008/009 visual details with an **Editorial Graphite & Paper** system: neutral graphite dark (`#141415`) and crisp paper light (`#FAFAFA`), single **Drafting Copper** accent (`#D48454` dark / `#A85322` light), **Burnished Brass** / **Deep Umber Bronze** proof tokens (`#DFBC88` dark / `#7C5321` light, replacing green proof accents), off-white/charcoal primary CTAs, `Geist` (`400;500;600`) + `Geist Mono` (`400;500`), weights `400`–`500`, sentence case everywhere, `4px` grid, nested radii (`16/12/8/6/4px`), single easing `cubic-bezier(0.22, 1, 0.36, 1)`, zero glows/gradients/emojis/ambient canvas rays (`#hero-ray-canvas` removed; `ray-canvas.js` stubbed), editorial hairline flagship rows, 3-row resume list, 2-column typographic skills rows, and the **Interactive Product Proof Workbench** (`WORKBENCH_DATA`: PaySplit integer ledger `Equal`/`Shares`/`Exact`, Litho Markdown → tactile white LaTeX proof paper, Humify `AsyncLocalStorage` RBAC trace).
 - **Rejected:** High-chroma cyan (`#38BDF8`) dark glass aesthetic, decorative canvas rays, uppercase wide-tracked eyebrow tags, bold `700/800` headings, box-in-box card walls, and pill clutter.
 - **Why:** Grounds the visual craft directly in Abaidullah's actual engineering domain — typesetting proof sheets, accounting ledgers, and compiler/API build logs — maximizing clarity, credibility, and restraint.

@@ -1,57 +1,40 @@
 # CONTEXT.md — Live Project Handoff State
 
-> **Last Verified:** 2026-12-29  
+> **Last Verified:** 2026-12-31  
 > **Live URL:** https://abaid-ullah-portfolio.onrender.com/
 
 ---
 
-## 1. Currently Completed — OKLCH Color System & Ultra-Responsive Editorial Overhaul
-- **OKLCH 2-Tier Color System ([`src/styles/litho-design-system.css`](src/styles/litho-design-system.css)):**
-  - Replaced ad-hoc hex literals with 4 perceptually uniform, sRGB gamut-safe OKLCH primitive ramps in `:root` (**Warm Mineral Stone** `H=55°`, **Architectural Copper** `H=44°`, **Burnished Brass** `H=78°`, **Garnet Danger** `H=20°`) mapped strictly into semantic tokens (`0` raw hex literals in component selectors, `0` green proof tokens).
-  - Verified both **WCAG 2.1** and **APCA 0.0.98G-4g** across dark (`#141211` / `#1B1917` / `#F0EDEB` / `#EFA788` / `#E2BE87` / `#EE9292`), light (`#FCFAF8` / `#FFFFFF` / `#141211` / `#883E1A` / `#745213` / `#8A232D`), and separate dark/light `@media (prefers-contrast: more)` blocks.
-  - Ultra-responsive polish (`320px`–`1920px+`): `dvh` units (`0` `vh` hits), `viewport-fit=cover` + `env(safe-area-inset-*)`, `overscroll-behavior: contain`, `touch-action: manipulation`, `@media (hover: none)` guards, `text-wrap: balance/pretty`, header collapse at `<= 920px` with `44×44` `#mobile-cmdk-open-btn` search trigger, wrapped filter/tab rows on touch screens, compact 3-column PaySplit ledger (`<= 480px`), stacked education/timeline headers (`<= 640px`), and `>= 44px` mobile touch targets.
-  - Strictly **`Geist`** (`400;500;600`) and **`Geist Mono`** (`400;500`), weights `400`–`500` (rare `600`; zero `700`/`800`/`900`), sentence case everywhere, zero trailing periods on headlines/labels/buttons/captions, `4px` spacing scale, nested radius math (`16/12/8/6/4px`), single easing `cubic-bezier(0.22, 1, 0.36, 1)` (`140/200/360ms`), zero glows/gradients/emojis/ambient canvas rays.
-  - All **10 quietened themes synced** across CSS `[data-theme]`, `theme.js`, and `terminal.js` `THEME_MAP` (`dark`, `light`, `tokyo-night`, `catppuccin`, `nord`, `everforest`, `retro-82`, `rose-pine`, `hackerman`, `gruvbox`).
-- **Single-Source Data Registry ([`src/scripts/data/projects.js`](src/scripts/data/projects.js)):**
-  - 10 ES module exports: `PROFILE_INFO`, `PROOF_METRICS`, `ROLE_TRACKS`, `RESUMES_DATA`, `WORKBENCH_DATA`, `ARCHITECTURE_BLUEPRINTS`, `FYP_DATA`, `INTERNSHIPS_DATA`, `CERTIFICATIONS_DATA`, `PROJECTS_DATA`.
-  - Unslopped sentence-case copy (`headline: "Ledgers, compilers, and production APIs"`), zero emojis, zero hype words, zero fabricated stars/forks/counts (`testCount` strictly PaySplit `447 tests`, Humify `380 tests`, HomeLedger `105 tests`).
-  - **16 verified repositories** (4 editorial flagship rows `01`–`04` + 12 catalog entries), **3 resume tracks** (`fullstack`, `ai`, `flutter`), `https://lithomd.tech/marketplace` live URL, and `repoPrivate: true` on `SplitWise`, `HomeLedger-Mobile`, and `Bitenow` (rendered as `Request code` / `Private repo · Request access` to `#contact`).
-- **Interactive Product Proof Workbench & Modules ([`src/scripts/main.js`](src/scripts/main.js), `src/scripts/modules/`):**
-  - **Workbench (`blueprint.js`):** Replaces `#hero-ray-canvas` (now removed; `ray-canvas.js` is a no-op stub) with 3 live interactive artifacts backed by `WORKBENCH_DATA`:
-    1. `01 PaySplit`: `#TX-R1` double-entry integer ledger (`480000` minor units, `Equal` / `Shares` / `Exact` recalculating `DR`/`CR` strictly to `0.00`).
-    2. `02 Litho`: split Markdown + YAML source pane → tactile white `.litho-paper-sheet` (`UET thesis` / `IEEE paper` templates with equations and XMP tags).
-    3. `03 Humify`: full-width `AsyncLocalStorage` `tenant-01` RBAC trace (`payroll:signoff`, `leave:approve`, `audit:export` showing `200 Allowed` and `403 Denied`) + illustrative Tax Year 2027 rows.
-  - **Editorial Sections (`sections.js`):** Unboxed 4-column `#hero-metrics-strip`, 5-role `#role-lens-bar`, border-top hairline flagship rows (`01`–`04`), 3-row horizontal `#resume-tracks-grid` list, and 2-column typographic `#skills-matrix-grid` definition rows (no pill walls).
-  - **Catalog (`catalog.js`), Modals (`modal.js`), Command Palette (`command-palette.js`), Terminal (`terminal.js`), Theme Picker (`theme.js`), Mobile Drawer (`mobile-nav.js`):** All updated to uniform `16px` stroke `1.5` monochrome SVG icons, zero emojis, inline `Copied` state, and strict no-op `toast.js` (ADR-004).
-- **Header & Brand Assets (`index.html`, `public/favicon.svg`):**
-  - Quiet `60px` header with flat mark + `Abaid Ullah`, 5 nav links (`Work`, `Registry`, `Experience`, `Resumes`, `Contact`), `Search` with `⌘`/`K` keycaps, and flat Graphite/Alabaster/Copper `public/favicon.svg` (`#141415` / `#EDEDED` / `#D48454`).
+## 1. Currently Completed — Scroll-Driven WebGL2 Story & Curved 3D Dossier Deck
+- **Act 1 — WebGL2 Light-Fibre Scroll Story ([`src/scripts/modules/fibre-stage.js`](src/scripts/modules/fibre-stage.js)):**
+  - Full-viewport sticky stage (`#story-track` → `#story-stage`) driven by bidirectional smoothed scroll (`95ms` exponential follow) mapped piecewise-linearly (`s → τ`) through monotone cubic (Fritsch–Carlson) keyframe tracks.
+  - Pure GLSL ES 3.00 pipeline (zero external media, zero extra runtime dependencies): instanced 96-segment strands with DoF blur + alpha conservation, 2-level separable 9-tap Gaussian bloom (`1/4` + `1/8` res), exponential tone curve (`1 - exp(-c*0.95)`), anti-banding dither, automatic `RGBA16F` → `RGBA8` FBO fallback, `webglcontextlost` handling, CSS/SVG fallback artwork, and `IntersectionObserver` + `visibilitychange` loop pausing.
+  - **4 choreographed beats:**
+    1. `Beat 0 (Hero)`: 300-strand gold fibre fan + drifting bokeh + wall beads, crisp `Geist` H1 (`Ledgers, compilers, and production APIs`), ivory/gold CTA pill + frosted resume pill, and `#hero-metrics-strip`.
+    2. `Beat 1 (Proof)`: Push-in node stem → 460-strand brush framing `930+ automated tests. Four live deployments.`
+    3. `Beat 2 (Litho)`: 250-strand horn twisting into a 72-angle woven hourglass framing `Markdown to LaTeX, lossless round-trip.`
+    4. `Beat 3 (Workbench)`: Braided Catmull-Rom satin tube opening into a 720-strand radial iris behind the 3D perspective-tilted (`48° → 0°`) rising Interactive Engineering Workbench (`#blueprint-card`: `01 PaySplit`, `02 Litho`, `03 Humify`).
+  - Includes right-edge (desktop) / bottom-pill (mobile) `#story-chapter-rail` with 4 beat jump buttons + `Skip` anchor to `#showcase`, fast wall-clock scramble typography (`0.011s/glyph`), and full `prefers-reduced-motion: reduce` static stacked fallback.
+- **Act 2 — Curved 3D Interactive Project Dossier Shelf ([`src/scripts/modules/project-deck.js`](src/scripts/modules/project-deck.js)):**
+  - Pure CSS 3D (`perspective: 1400px`) curved arc showcasing 10 flagship/verified systems from `PROJECTS_DATA` with `3×` wraparound (`30` virtual dossiers), spring physics, `90°` center cover reveal (hiding off-center covers and active spines cleanly), pointer-fine cursor tilt, horizontal drag/wheel/button/ruler controls (`touch-action: pan-y` — never traps vertical scrolling), masked-line caption swaps, and a **WAAPI `clip-path` full-screen dossier sheet** (`#deck-sheet`).
+- **Palette & Themes ([`src/styles/litho-design-system.css`](src/styles/litho-design-system.css), [`src/scripts/modules/theme.js`](src/scripts/modules/theme.js), [`public/favicon.svg`](public/favicon.svg)):**
+  - First CSS rule locks `html, body { background: #0e0904; color: #f5f4f7; }` (eliminates dark-mode load flash).
+  - Default `Obsidian gold` theme uses Warm Obsidian (`#0E0904`), Burnished Gold (`#E7BD64`), Highlight Ivory (`#F7E6C4`), Architectural Copper (`#E59674`), and Warm Ink (`#F5F4F7`) — **zero green proof badges**, **zero cyan**, **zero purple**.
+  - All 10 synced themes update both CSS tokens and WebGL2 fibre uniforms dynamically via `document` `"themechange"` events (including bronze-copper ink fibres on light archival paper!).
+- **Preserved Verified Systems & Assets:**
+  - Zero edits to [`src/scripts/data/projects.js`](src/scripts/data/projects.js) (10 exports, 16 verified repos, `https://lithomd.tech/marketplace`, `repoPrivate: true` guarded links) or `public/` assets (`profile.png`, `avatar.png`, 3 ATS resume PDFs, 3 credential scans).
+  - `toast.js` stays a strict no-op (ADR-004); `mailto:` contact form retained (ADR-005).
 
 ---
 
 ## 2. Active / In-Progress Work
-- None. Implementation, QA polish fixes, 26/26 E2E + hard-ban audit, and 6 screenshot inspections are complete; ready for final commit, push, and live Render check.
+- None. Implementation, look-and-fix visual polish across desktop (`1440×900`), light theme, and mobile (`375×812`, `320×568`), and headless Chrome QA are complete; committing and pushing to Render next.
 
 ---
 
-## 3. Resolved Issues & Remaining Known Notes
-### Resolved on 2026-12-27
-- Replaced old Obsidian Foundry cyan/glow/canvas styling with Editorial Graphite & Paper + Drafting Copper and `Geist` / `Geist Mono`.
-- Fixed Humify RBAC trace truncation (`403 Denied` + trace steps now render full-width with zero clipping).
-- Separated `#blueprint-invariants` invariant and fixture note onto distinct block rows and spanned `#blueprint-actions` top hairline full card width.
-- Rebalanced Litho flagship row so all 5 action buttons fit on one row at `1440px`.
-- Previous fixes retained: `kanagawa` mismatch resolved, `marketplace.lithomd.tech` (404) replaced with `https://lithomd.tech/marketplace` (200), and private repos guarded from dead 404 links.
-
-### Known Notes
-1. **No Package Test Script / Linter:** `package.json` ships `dev`, `build`, and `preview`; automated verification runs via headless Chrome CDP script outside the repo.
-2. **Windows-Only Resume Generator:** [`scripts/build_ats_resume.js`](scripts/build_ats_resume.js) hardcodes the Windows Edge executable path when regenerating PDFs locally.
-3. **Private Source Repos:** `Abaidullah9/SplitWise`, `Abaidullah9/HomeLedger-Mobile`, and `Abaidullah9/Bitenow` remain private on GitHub; walkthrough requests route to `#contact`.
-
----
-
-## 4. Build & Verification Status
-- **`pnpm run build` (`vite v6.4.6`):** **PASS** (`2026-12-29`, built in `231ms`, exit `0`):
-  - `dist/index.html`: `38.06 kB` (gzip `7.88 kB`)
-  - `dist/assets/index-D00EABZf.css`: `67.48 kB` (gzip `12.44 kB`)
-  - `dist/assets/index-yWYlOnNc.js`: `117.53 kB` (gzip `32.93 kB`)
-- **Static & Color Audits:** **0 raw hex literals in components**, **0 `vh` hits**, **0 banned/green hits**, **100% WCAG 2.1 + APCA PASS** across dark, light, and `prefers-contrast: more`.
-- **Headless Chrome 6-Viewport QA:** `0` console/page errors, `0` horizontal overflow at `1440/1024/768/414/375/320`, all mobile touch targets `>= 44px`, and 6 screenshots visually inspected (see [`TESTING.md`](TESTING.md)).
+## 3. Build & Verification Status
+- **`pnpm run build` (`vite v6.4.6`):** **PASS** (`2026-12-31`, built in `329ms`, exit `0`):
+  - `dist/index.html`: `48.65 kB` (gzip `10.33 kB`)
+  - `dist/assets/index-CYkcRoys.css`: `91.32 kB` (gzip `16.91 kB`)
+  - `dist/assets/index-Znhvq2d7.js`: `173.88 kB` (gzip `51.21 kB`)
+- **Headless Chrome WebGL2 + 6-Viewport QA:** `0` console errors, `0` page errors, `0` failed requests, `Geist` + `Geist Mono` loaded, WebGL2 `stageAttr: "active"`, bidirectional scroll verified (Beat 0 → 1 → 2 → 3 → reverse to Beat 0), Workbench balanced (`DR − CR = 0.00`), 3D deck + WAAPI `#deck-sheet` verified, `badge-proof` rendered warm copper (`rgb(229, 150, 116)` — zero green), `overflow: false` across all 6 viewports (`1440/1024/768/414/375/320`), and `prefers-reduced-motion: reduce` verified (see [`TESTING.md`](TESTING.md)).
